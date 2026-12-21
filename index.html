@@ -254,6 +254,22 @@ const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false
 const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;grp.add(pts);
 const gc=document.createElement('canvas');gc.width=gc.height=128;{const g=gc.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,246,228,1)');gr.addColorStop(.35,'rgba(255,240,215,.55)');gr.addColorStop(1,'rgba(255,240,215,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);}
 const sky=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));sky.position.set(0,56,0);sky.scale.set(32,32,1);grp.add(sky);
+/* deep-space clouds: a painted nebula sky far behind everything (wraps seamlessly around the view) */
+const neb=(()=>{const W=1536,H=768,c2=document.createElement('canvas');c2.width=W;c2.height=H;const g=c2.getContext('2d'),im=g.createImageData(W,H),d=im.data;
+ const hsh=(x,y,s)=>{let h=(x*374761393+y*668265263+s*982451653)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;};
+ const vn=(x,y,per,s)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),x0=((xi%per)+per)%per,x1=(x0+1)%per;
+  const a=hsh(x0,yi,s),b=hsh(x1,yi,s),c=hsh(x0,yi+1,s),e=hsh(x1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+e)*u*v;};
+ const fbm=(x,y,s)=>{let t=0,amp=.5;for(let o=0,per=5;o<6;o++,per*=2){t+=amp*vn(x*per,y*per*.5,per,s+o*17);amp*=.5;}return t/.985;};
+ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+ for(let j=0;j<H;j++){const v=j/H,pole=Math.pow(Math.sin(v*Math.PI),.6);for(let i=0;i<W;i++){const u=i/W;
+  const w=fbm(u,v,3),n=fbm(u+(w-.5)*.08,v+(w-.5)*.08,11),m=fbm(u,v,29);
+  const bc=.5+.13*Math.sin(u*6.2832+1.1),band=Math.exp(-Math.pow((v-bc)/.15,2));
+  let cl=ss(.38,.8,n)*(.3+.7*band);cl*=1-.65*ss(.55,.8,m)*band;          // dark dust lanes cut through the bright band
+  const k=(j*W+i)*4,t=ss(.3,.7,m),warm=ss(.62,.9,n)*band;
+  d[k]=(46+(92-46)*t+90*warm);d[k+1]=(104+(78-104)*t+40*warm);d[k+2]=(112+(150-112)*t-20*warm);d[k+3]=Math.min(255,cl*pole*255);}}
+ g.putImageData(im,0,0);const tx=new THREE.CanvasTexture(c2);tx.wrapS=THREE.RepeatWrapping;
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1500,48,24),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));
+ m.renderOrder=-1;m.rotation.z=.32;scene.add(m);return m;})();
 
 /* ---------- target helpers ---------- */
 let wi=0;
@@ -270,7 +286,7 @@ const shirt=(cx,cy,s,n,c,a,redLow)=>{let k=0;while(k<n){const x=(rnd()-.5)*24,y=
 // orbit rings: Muhammad ﷺ at the centre, each prophet on his own ring — Iso (a.s.) innermost, Odam (a.s.) outermost.
 // golden-angle spacing keeps neighbouring rings' planets far apart
 const ringR=i=>24+(23-i)*5.8;
-const PL=NAMES.map((n,i)=>{if(i===24)return{n,x:0,y:0,z:0,r:0,R:6,a0:0,w:0};const r=ringR(i),a=i*2.39996+.6;return{n,x:Math.cos(a)*r,y:0,z:Math.sin(a)*r,r,a0:a,w:.05*Math.pow(24/r,.85),R:n==='Odam'?4.2:2.2+((i*7)%9)*.2};});
+const PL=NAMES.map((n,i)=>{if(i===24)return{n,x:0,y:0,z:0,r:0,R:6,a0:0,w:0};const r=ringR(i),a=i*2.39996+.6;return{n,x:Math.cos(a)*r,y:0,z:Math.sin(a)*r,r,a0:a,w:.14*Math.pow(24/r,.85),R:n==='Odam'?4.2:2.2+((i*7)%9)*.2};});
 // each planet keeps orbiting its ring (slower further out); orbit time only runs while the galaxy is on screen
 let orbT=0,gPit=0,gPitT=0;const plRange=[];let plLoc=null;
 function orbitPos(){PL.forEach(p=>{if(!p.r)return;const a=p.a0+orbT*p.w;p.x=Math.cos(a)*p.r;p.z=Math.sin(a)*p.r;});}
@@ -289,7 +305,7 @@ const G={
   // faint disc dust, thinning toward the edge
   const dust=Math.floor(N*.08);for(let j=0;j<dust;j++){const a=rnd()*6.283,rr=10+Math.pow(rnd(),1.4)*165;put(Math.cos(a)*rr,(rnd()-.5)*4,Math.sin(a)*rr,rnd()<.5?TEAL:IV,.02+rnd()*.06);}
   // distant nebulae: slow, dim clouds far behind the system
-  [[-300,60,-330,150,TEAL,.08],[330,10,-300,130,DUSK,.06],[30,150,-420,180,TEAL,.045]].forEach(([cx,cy,cz,sp,c,f])=>{const n=Math.floor(N*f);for(let j=0;j<n;j++){const g=()=>rnd()+rnd()+rnd()-1.5;put(cx+g()*sp,cy+g()*sp*.5,cz+g()*sp*.5,c,.09+rnd()*.2);}});
+  [[-300,60,-330,150,TEAL,.05],[330,10,-300,130,DUSK,.04],[30,150,-420,180,TEAL,.03]].forEach(([cx,cy,cz,sp,c,f])=>{const n=Math.floor(N*f);for(let j=0;j<n;j++){const g=()=>rnd()+rnd()+rnd()-1.5;put(cx+g()*sp,cy+g()*sp*.5,cz+g()*sp*.5,c,.09+rnd()*.2);}});
   // a band of distant stars across the sky
   {const n=Math.floor(N*.08);for(let j=0;j<n;j++){const t=rnd()*6.283,w=(rnd()+rnd()-1)*.13,r=520+rnd()*260;const x=Math.cos(t)*r,y0=Math.sin(t)*r;put(x,y0*Math.sin(w+.35)*.4+Math.sin(w)*r*.3,-Math.abs(y0)*.9-160,IV,.05+rnd()*.2);}}
   bg(.8);},
@@ -576,13 +592,14 @@ const tmpC=new THREE.Vector3();let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  if(!introDone)intro();
  if(state==='planet'&&sel===YUSUF){for(let i=0;i<N;i++){const m=moonOf[i];if(m<0)continue;const c=moonPos(m),s=m===hovM?1.35:1;tP[i*3]=c.x+mLoc[i*3]*s;tP[i*3+1]=c.y+mLoc[i*3+1]*s;tP[i*3+2]=c.z+mLoc[i*3+2]*s;}}
- if(state==='galaxy'&&!RM&&plRange.length){orbT+=dt;orbitPos();PL.forEach((p,i)=>{if(!p.r)return;const[a,b]=plRange[i];for(let j=a;j<b;j++){tP[j*3]=p.x+plLoc[j*3];tP[j*3+2]=p.z+plLoc[j*3+2];}});}
+ if(state==='galaxy'&&!RM&&plRange.length){orbT+=dt;const ox=PL.map(p=>p.x),oz=PL.map(p=>p.z);orbitPos();PL.forEach((p,i)=>{if(!p.r)return;const dx=p.x-ox[i],dz=p.z-oz[i],[a,b]=plRange[i];for(let j=a;j<b;j++){tP[j*3]=p.x+plLoc[j*3];tP[j*3+2]=p.z+plLoc[j*3+2];P[j*3]+=dx;P[j*3+2]+=dz;}});}
  const k=1-Math.pow(.001,dt*speed*.35);
  for(let i=0;i<N*3;i++){P[i]+=(tP[i]-P[i])*k;C[i]+=(tC[i]-C[i])*k;}
  for(let i=0;i<N;i++)A[i]+=(tA[i]-A[i])*k;
  const uk=Math.min(1,dt*(flowT?.6:2.5));U.uFlowMix.value+=(flowT-U.uFlowMix.value)*uk;U.uDof.value+=(dofT-U.uDof.value)*uk;U.uSizeMul.value+=(sizeT-U.uSizeMul.value)*uk;U.uTime.value=clock;
   if(state==='point'||state==='sphere')grp.rotation.z+=dt*.03;else if(state==='tunnel')grp.rotation.z+=(camP.z*-.0025-grp.rotation.z)*Math.min(1,dt*4);else grp.rotation.z*=.95;
  if(state==='galaxy'){gPit+=(gPitT-gPit)*Math.min(1,dt*3);const el=.3+gPit*1.24,D=280+gPit*140;tcP.set(0,-8+Math.sin(el)*D,Math.cos(el)*D);tcL.set(0,-8,0);}
+ {const no=state==='galaxy'?.95:state==='planet'||state==='enter'?.5:0;neb.material.opacity+=(no-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;}
  if(state==='galaxy'&&!drag&&!RM)rotT+=dt*.015;
  if(state!=='galaxy')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);grp.rotation.y=rot;
  {const kk=Math.min(1,dt*4);if(state!=='story'){sRotT=0;sPitT=0;}sRot+=(sRotT-sRot)*kk;sPit+=(sPitT-sPit)*kk;
