@@ -1,0 +1,32 @@
+# Qur’oniy Atlas
+
+Qur’onda nomi zikr qilingan payg‘ambarlar qissalari haqidagi interaktiv hikoya sayti. Birinchi qissa — Yusuf surasi.
+
+## Tuzilishi
+
+- **Kirish** — matnsiz ochilish: nuqta → sfera → zarrachali tunnel. Aylantirganda savol-javoblar paydo bo‘ladi, so‘ng “Boshlaymiz”.
+- **Galaktika** — 25 payg‘ambar sayyora ko‘rinishida, chuqurlik effekti bilan. Pastda an’anaviy tartibdagi timeline (linza effekti). Muqobil “Ro‘yxat” ko‘rinishi.
+- **Payg‘ambar sayyorasi** — qissa voqealari yo‘ldoshlar ko‘rinishida (Yusuf surasida 8 voqea).
+- **Qissa sahnalari** — har bir voqea uchun zarrachali 3D sahna, sichqoncha bilan aylantirish mumkin.
+- **Tinglash** — oyatning arabcha matni, o‘zbekcha tarjimasi va tilovat audiosi.
+
+## Manbalar
+
+- Arabcha matn: Tanzil (Usmoniy yozuv).
+- O‘zbekcha tarjima: Shayx Muhammad Sodiq Muhammad Yusuf (Tanzil), kirilldan lotin yozuviga o‘girilgan, tafsir izohlari olib tashlangan.
+- Tilovat: Husayn Buxoriy. `audio/` papkasidagi qismlar to‘liq sura yozuvidan kesib olingan; oyat chegaralari avtomatik aniqlangan, tekshirib chiqish tavsiya etiladi.
+
+## Ishga tushirish
+
+Bitta statik sahifa — `index.html` va `audio/` papkasi. Mahalliy server orqali oching:
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+GitHub Pages’da ham ishlaydi: Settings → Pages → Branch: `main`, papka: `/ (root)`.
+
+## Texnologiyalar
+
+three.js (r128, CDN), WebGL shaderlar, oddiy HTML/CSS/JS — yig‘ish (build) talab qilinmaydi.
