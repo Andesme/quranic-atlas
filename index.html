@@ -43,16 +43,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 #hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(48*var(--u)) calc(72*var(--u)) 0;height:calc(96*var(--u));z-index:20;pointer-events:none;transition:opacity .5s}
 #hud.off{opacity:0}#hud.off *{pointer-events:none!important}
-#hud .brand{font-size:calc(16*var(--u));letter-spacing:.04em;color:var(--mut)}
+#hud .brand{pointer-events:auto;font-size:calc(16*var(--u));letter-spacing:.04em;color:var(--mut)}
 #hud .r{display:flex;gap:calc(28*var(--u));pointer-events:auto}
 .lnk{background:none;border:0;padding:4px 0;font-size:calc(16*var(--u));color:var(--mut)}.lnk:hover{color:var(--iv)}
 #views{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(48*var(--u));pointer-events:auto;padding:calc(4*var(--u));gap:calc(4*var(--u))}
 #views.on{display:flex}
 #views button{border:0;background:none;border-radius:999px;padding:calc(7*var(--u)) calc(16*var(--u));font-size:calc(14*var(--u))}
 #views button.sel{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 50%),#EFECE3;color:#080B0D}
+#tl{display:none!important}
 </style>
 <header id="hud">
-  <span class="brand">QUR’ONIY &nbsp;/&nbsp; ATLAS</span>
+  <span class="brand" id="brand" role="button" tabindex="0" title="Boshidan boshlash" style="cursor:pointer">QUR’ONIY &nbsp;/&nbsp; ATLAS</span>
   <div id="views" class="glass" role="tablist"><button id="vG" class="sel">Galaktika</button><button id="vL">Ro‘yxat</button></div>
   <div class="r"><button class="lnk" id="skip">Kirishni o‘tkazish</button><button class="lnk" id="snd" aria-pressed="false">Ovoz: o‘chiq</button></div>
 </header>
@@ -398,7 +399,16 @@ const camP=new THREE.Vector3(0,0,60),camL=new THREE.Vector3(0,0,0),tcP=camP.clon
 const layers={qa:$('qa'),gal:$('gal'),list:$('list'),pl:$('pl'),st:$('st'),au:$('au'),hint:$('hint')};
 const show=(...on)=>{for(const k in layers)layers[k].classList.toggle('on',on.includes(k));const inSt=on.includes('st');$('hud').classList.toggle('off',inSt);$('views').classList.toggle('on',on.includes('gal')||on.includes('list')||on.includes('pl'));};
 let flowT=0,dofT=0,sizeT=1;
-function go(s,sp=1.6){state=s;speed=sp;ptype=0;G[s]();ptype=0;aTy.needsUpdate=true;const t=s==='tunnel';flowT=t?1:0;dofT=0;sizeT=t?.6:1;}
+function go(s,sp=1.6){state=s;speed=sp;ptype=0;G[s]();ptype=0;aTy.needsUpdate=true;const t=s==='tunnel';flowT=t?1:0;dofT=0;sizeT=t?.6:1;save();}
+/* remember where the visitor is, so a reload or an update returns to the same place */
+const SK='atlas.place.v1';let restoring=false,view='G';
+function save(){if(restoring||!['galaxy','planet','story'].includes(state))return;const o={s:state,sel,m:curMoon,a:typeof curAudio!=='undefined'&&curAudio,v:view,t:Date.now()};
+ try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){}
+ try{const h=o.s==='galaxy'?(o.v==='L'?'royxat':'galaktika'):o.s==='planet'?'p/'+o.sel:(o.a?'a/':'s/')+o.sel+'/'+EV[o.m].id;history.replaceState(null,'','#'+h);}catch(e){}}
+function readPlace(){const h=(location.hash||'').slice(1);
+ if(h){const p=h.split('/');if(p[0]==='galaktika')return{s:'galaxy',sel:YUSUF,v:'G'};if(p[0]==='royxat')return{s:'galaxy',sel:YUSUF,v:'L'};
+  if(p[0]==='p')return{s:'planet',sel:+p[1]};if(p[0]==='s'||p[0]==='a'){const m=EV.findIndex(e=>e.id===p[2]);if(m>=0)return{s:'story',sel:+p[1],m,a:p[0]==='a'};}}
+ try{const o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&o.s&&Date.now()-o.t<12*3600e3)return o;}catch(e){}return null;}
 go('point',3);cam.position.copy(camP);
 
 /* intro */
@@ -444,7 +454,7 @@ namesEl.addEventListener('pointermove',e=>{lensX=e.clientX;lens();});
 namesEl.addEventListener('pointerleave',()=>{lensX=null;lens();});
 namesEl.addEventListener('click',e=>{const b=e.target.closest('.nm');if(b)select(+b.dataset.i);});
 addEventListener('keydown',e=>{if(!layers.gal.classList.contains('on'))return;if(e.key==='ArrowRight')select(Math.min(24,sel+1));if(e.key==='ArrowLeft')select(Math.max(0,sel-1));if(e.key==='Enter')openPlanet();});
-function select(i){sel=i;$('cn').innerHTML=i===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[i]+' (a.s.)';
+function select(i){sel=i;save();$('cn').innerHTML=i===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[i]+' (a.s.)';
  if(state==='galaxy')G.galaxy();if(state==='planet')openPlanet();
  const p=PL[i],a=Math.atan2(p.z,p.x);rotT=-a+Math.PI/2;nmEls[i].scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'});lens();}
 let rotT=0,rot=0,sRotT=0,sPitT=0,sRot=0,sPit=0,sVel=0;
@@ -452,7 +462,7 @@ let rotT=0,rot=0,sRotT=0,sPitT=0,sRot=0,sPit=0,sVel=0;
 /* list */
 $('lgrid').innerHTML=NAMES.map((n,i)=>`<button class="row ${i===YUSUF?'ok':''}" data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}${i===24?' <i style="font-family:Amiri;font-style:normal">ﷺ</i>':' (a.s.)'}</span><em>${i===YUSUF?'Qissa tayyor →':'Tez orada'}</em></button>`).join('');
 $('lgrid').onclick=e=>{const b=e.target.closest('.row');if(!b)return;sel=+b.dataset.i;setView('G');openPlanet();};
-function setView(v){$('vG').classList.toggle('sel',v==='G');$('vL').classList.toggle('sel',v==='L');if(v==='L')show('list');else if(state==='galaxy')show('gal');}
+function setView(v){view=v;save();$('vG').classList.toggle('sel',v==='G');$('vL').classList.toggle('sel',v==='L');if(v==='L')show('list');else if(state==='galaxy')show('gal');}
 $('vG').onclick=()=>setView('G');$('vL').onclick=()=>setView('L');
 
 /* planet */
@@ -486,13 +496,13 @@ let arW=[];
 function openAudio(){const e=EV[curMoon];const ar=$('arT');
  ar.innerHTML=e.ar?e.ar.split(' ').map(w=>`<span>${w}</span>`).join(' ')+(e.n?`<b class="ayn">${e.n}</b>`:''):'';arW=e.ar?[...ar.querySelectorAll('span')]:[];
  const tr=$('trT');tr.textContent=e.uz||'';tr.hidden=!e.uz;requestAnimationFrame(fitAr);
- curAudio=true;$('sPill').textContent='YUSUF '+e.ref;aT=0;show('st','au');$('st').classList.add('up','up2','aud');
+ curAudio=true;save();$('sPill').textContent='YUSUF '+e.ref;aT=0;show('st','au');$('st').classList.add('up','up2','aud');
  if(e.au){aud.src=e.au;aud.currentTime=0;aud.play().catch(()=>{playing=false;syncIcon();});}syncIcon();}
 function fitAr(){const ar=$('arT');ar.querySelectorAll('br').forEach(b=>b.remove());if(!arW.length||ar.scrollWidth<=ar.clientWidth+1)return;
  const k=Math.ceil(ar.scrollWidth/ar.clientWidth*1.08),tot=arW.reduce((a,w)=>a+w.textContent.length,0);let acc=0,line=1;
  for(const w of arW){acc+=w.textContent.length;if(line<k&&acc>=tot*line/k){w.after(document.createElement('br'));line++;}}}
 addEventListener('resize',()=>{if(layers.au.classList.contains('on'))fitAr();});
-function stopAudio(){aud.pause();curAudio=false;$('sPill').textContent='YUSUF SURASI · '+EV[curMoon].ref;playing=false;layers.au.classList.remove('on');$('st').classList.remove('aud');}
+function stopAudio(){aud.pause();curAudio=false;save();$('sPill').textContent='YUSUF SURASI · '+EV[curMoon].ref;playing=false;layers.au.classList.remove('on');$('st').classList.remove('aud');}
 function syncIcon(){$('pauseI').style.display=playing?'':'none';$('playI').style.display=playing?'none':'';$('pp').setAttribute('aria-label',playing?'To‘xtatish':'Davom ettirish');}
 $('listen').onclick=openAudio;$('pp').onclick=()=>{if(aud.ended)aud.currentTime=0;if(aud.paused)aud.play().catch(()=>{});else aud.pause();};
 $('auHide').onclick=()=>{stopAudio();show('st');};
@@ -558,6 +568,16 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  R.render(scene,cam);requestAnimationFrame(frame);}
 function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();U.uAspect.value=cam.aspect;U.uScale.value=innerHeight*.14;}
 addEventListener('resize',()=>{size();lens();});size();
+function restore(){const o=readPlace();if(!o)return;restoring=true;
+ introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
+ const i=Math.max(0,Math.min(24,o.sel|0));select(i);
+ if(o.s==='galaxy'){go('galaxy',1.3);U.uFar.value=280;tcP.set(0,58,165);tcL.set(0,0,0);camP.set(0,70,230);show('gal');setView(o.v==='L'?'L':'G');}
+ else if(o.s==='planet'||i!==YUSUF){camP.set(0,16,130);openPlanet();}
+ else{const m=Math.max(0,Math.min(EV.length-1,o.m|0));openStory(m);if(o.a)openAudio();}
+ restoring=false;save();}
+restore();
+$('brand').onclick=()=>{try{localStorage.removeItem(SK);history.replaceState(null,'',location.pathname+location.search);}catch(e){}location.reload();};
+$('brand').onkeydown=e=>{if(e.key==='Enter')$('brand').onclick();};
 lens();requestAnimationFrame(frame);
 }
 </script>
