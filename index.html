@@ -78,10 +78,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="sp" style="height:1400vh"></div>
 
 <style>
-#gal .card{position:fixed;display:flex;flex-direction:column;gap:calc(4*var(--u));transform:translate(0,-50%);align-items:flex-start}
+#gal .card{position:fixed;display:flex;flex-direction:column;gap:calc(4*var(--u));align-items:flex-start;left:calc(72*var(--u));bottom:calc(96*var(--u))}
+#mark{position:fixed;border:1px solid rgba(166,200,180,.75);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;transition:opacity .4s;box-shadow:0 0 calc(18*var(--u)) rgba(166,200,180,.25)}
 #gal .card .n{font-size:calc(44*var(--u));margin-bottom:calc(10*var(--u))}
 #gal .card .h{font:italic calc(20*var(--u)) var(--serif);color:var(--mut)}
 #gal .card .glass{font-size:calc(14*var(--u));padding:calc(8*var(--u)) calc(16*var(--u))}
+.cnav{display:flex;align-items:center;gap:calc(12*var(--u));margin:0 0 calc(14*var(--u))}
+.cnav .glass{width:calc(36*var(--u));height:calc(36*var(--u));padding:0;font-size:calc(20*var(--u));line-height:1;display:grid;place-items:center}
+.cnav .glass:disabled{opacity:.3;cursor:default}
+#cIdx{font:calc(13*var(--u)) var(--mono,monospace);letter-spacing:.08em;color:var(--mut)}
 #gal .tip{position:fixed;transform:translate(-50%,0);font-size:calc(14*var(--u))}
 #gal .ghint{position:fixed;top:calc(820*var(--u));left:0;right:0;text-align:center;font-size:calc(14*var(--u));color:var(--mut);margin:0}
 #tl{position:fixed;left:calc(72*var(--u));right:calc(72*var(--u));top:calc(952*var(--u));pointer-events:auto}
@@ -90,10 +95,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tl .nm.sel{color:var(--iv)}
 </style>
 <section id="gal" class="layer">
-  <div class="card" id="card"><span class="n serif" id="cn">Odam (a.s.)</span><button class="glass" id="enter">Qissalarni ko‘rish →</button></div>
-  <div class="tip" id="tip" hidden></div>
-  <p class="ghint">Galaktikani aylantirish uchun torting · Sayyorani tanlash uchun bosing</p>
-  <nav id="tl" aria-label="Payg‘ambarlar timeline (an’anaviy tartib)"><div class="names" id="names"></div></nav>
+  <div class="card" id="card"><span class="n serif" id="cn">Odam (a.s.)</span><div class="cnav"><button class="glass" id="pPrev" aria-label="Oldingi payg‘ambar">‹</button><span id="cIdx">01 / 25</span><button class="glass" id="pNext" aria-label="Keyingi payg‘ambar">›</button></div><button class="glass" id="enter">Qissalarni ko‘rish →</button></div>
+  <div class="tip" id="tip" hidden></div><div id="mark"></div>
+    <nav id="tl" aria-label="Payg‘ambarlar timeline (an’anaviy tartib)"><div class="names" id="names"></div></nav>
 </section>
 
 <style>
@@ -186,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 {
 const $=id=>document.getElementById(id);
-const SIL=[.80,.83,.86],IV=[.937,.925,.89],SAGE=[.65,.78,.71],GOLD=[.96,.8,.5],RED=[.86,.47,.42],DIMC=[.55,.58,.57];
+const SIL=[.80,.83,.86],IV=[.937,.925,.89],SAGE=[.65,.78,.71],GOLD=[.96,.8,.5],RED=[.86,.47,.42],DIMC=[.55,.58,.57],TEAL=[.36,.55,.56],DUSK=[.42,.47,.66];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N=innerWidth<700?30000:80000;
 const NAMES=['Odam','Idris','Nuh','Hud','Solih','Ibrohim','Lut','Ismoil','Ishoq','Ya’qub','Yusuf','Ayyub','Shuayb','Muso','Horun','Zulkifl','Dovud','Sulaymon','Ilyos','Alyasa’','Yunus','Zakariyo','Yahyo','Iso','Muhammad'];
@@ -263,16 +267,28 @@ const shirt=(cx,cy,s,n,c,a,redLow)=>{let k=0;while(k<n){const x=(rnd()-.5)*24,y=
 
 /* ---------- states ---------- */
 // one continuous spiral in traditional order: Odam (a.s.) on the outside, Muhammad ﷺ at the centre
-const spiral=t=>{const a=t*Math.PI*3.4,r=104-t*92;return{x:Math.cos(a)*r,z:Math.sin(a)*r};};
-const PL=NAMES.map((n,i)=>{const q=spiral(i/24);return{n,x:q.x,y:Math.sin(i*1.3)*1.5,z:q.z,R:(n==='Odam'||n==='Muhammad')?4.6:2.2+((i*7)%9)*.22};});
+// orbit rings: Muhammad ﷺ at the centre, each prophet on his own ring — Iso (a.s.) innermost, Odam (a.s.) outermost.
+// golden-angle spacing keeps neighbouring rings' planets far apart
+const ringR=i=>24+(23-i)*5.8;
+const PL=NAMES.map((n,i)=>{if(i===24)return{n,x:0,y:0,z:0,r:0,R:6};const r=ringR(i),a=i*2.39996+.6;return{n,x:Math.cos(a)*r,y:0,z:Math.sin(a)*r,r,R:n==='Odam'?4.2:2.2+((i*7)%9)*.2};});
 const G={
  point(){wi=0;for(let i=0;i<500;i++){const r=rnd()*.35;put((rnd()-.5)*r,(rnd()-.5)*r,(rnd()-.5)*r,IV,.9);}while(wi<N)put(0,0,0,IV,0);},
  sphere(){wi=0;sph(0,0,0,10,Math.floor(N*.75),IV,.75);while(wi<N){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=10*(1.05+Math.pow(rnd(),1.8)*1.8);put(s*Math.cos(t)*r,u*r,s*Math.sin(t)*r,IV,.25);}},
  tunnel(){wi=0;while(wi<N){const a=rnd()*6.283,r=4.2+Math.pow(rnd(),1.35)*20,z=30-rnd()*430;const c=rnd()<.15?IV:SIL;put(Math.cos(a)*r,Math.sin(a)*r,z,c,.3+rnd()*.55);}},
  chaos(){wi=0;while(wi<N)put((rnd()-.5)*320,(rnd()-.5)*200,(rnd()-.5)*320,IV,.12+rnd()*.3);},
- galaxy(){wi=0;PL.forEach((p,i)=>sph(p.x,p.y,p.z,p.R,Math.round(p.R*p.R*(N>30000?70:34)),i===sel?IV:IV,i===sel?.95:.75));
-  for(let i=0,n=Math.floor(N*.04);i<n;i++){const t=rnd(),q=spiral(t);put(q.x+(rnd()-.5)*.8,Math.sin(t*24*1.3)*1.5+(rnd()-.5)*.6,q.z+(rnd()-.5)*.8,SAGE,.22+rnd()*.2);}
-  const dust=Math.floor(N*.42);for(let i=0;i<dust;i++){const t=Math.pow(rnd(),.85),q=spiral(t),sp=(10-t*5)*(rnd()+rnd()-1),a=rnd()*6.283;put(q.x+Math.cos(a)*sp,(rnd()-.5)*(3-t*1.5),q.z+Math.sin(a)*sp,rnd()<.12?SAGE:IV,.08+rnd()*.25);}bg(.8);},
+ galaxy(){wi=0;const k=N>30000?70:34;PL.forEach((p,i)=>sph(p.x,p.y,p.z,p.R,Math.round(p.R*p.R*k),IV,i===sel?.95:.72));
+  // the centre: a soft, warm light that fades outward
+  {const n=Math.floor(N*.05);for(let j=0;j<n;j++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=6.3+Math.pow(rnd(),2.4)*26;put(s*Math.cos(t)*r,u*r*.55,s*Math.sin(t)*r,GOLD,(.34-r*.011)*(.45+rnd()*.55));}}
+  // rings: inner ones catch more of the light, outer ones fall into the dark
+  const sumR=PL.reduce((a,p)=>a+p.r,0),ringN=Math.floor(N*.15);
+  PL.forEach((p,i)=>{if(i===24)return;const on=i===sel,lit=i/23,n=Math.round(ringN*p.r/sumR*(on?1.6:1));for(let j=0;j<n;j++){const a=rnd()*6.283,rr=p.r+(rnd()-.5)*(on?.5:.3);put(Math.cos(a)*rr,(rnd()-.5)*.25,Math.sin(a)*rr,on?SAGE:(lit>.6?GOLD:IV),on?.32+rnd()*.25:(.04+lit*.09)*(.5+rnd()*.5));}});
+  // faint disc dust, thinning toward the edge
+  const dust=Math.floor(N*.08);for(let j=0;j<dust;j++){const a=rnd()*6.283,rr=10+Math.pow(rnd(),1.4)*165;put(Math.cos(a)*rr,(rnd()-.5)*4,Math.sin(a)*rr,rnd()<.5?TEAL:IV,.02+rnd()*.06);}
+  // distant nebulae: slow, dim clouds far behind the system
+  [[-300,60,-330,150,TEAL,.08],[330,10,-300,130,DUSK,.06],[30,150,-420,180,TEAL,.045]].forEach(([cx,cy,cz,sp,c,f])=>{const n=Math.floor(N*f);for(let j=0;j<n;j++){const g=()=>rnd()+rnd()+rnd()-1.5;put(cx+g()*sp,cy+g()*sp*.5,cz+g()*sp*.5,c,.09+rnd()*.2);}});
+  // a band of distant stars across the sky
+  {const n=Math.floor(N*.08);for(let j=0;j<n;j++){const t=rnd()*6.283,w=(rnd()+rnd()-1)*.13,r=520+rnd()*260;const x=Math.cos(t)*r,y0=Math.sin(t)*r;put(x,y0*Math.sin(w+.35)*.4+Math.sin(w)*r*.3,-Math.abs(y0)*.9-160,IV,.05+rnd()*.2);}}
+  bg(.8);},
  planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.33),IV,.8);
   for(let i=0;i<Math.floor(N*.05);i++){const a=rnd()*6.283;const m=moonPos(0,a);put(m.x,m.y,m.z,IV,.12);}
   if(sel===YUSUF){const per=Math.floor(N*.03);for(let m=0;m<EV.length;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=2.3*(1+(rnd()-.5)*.08);mLoc[wi*3]=s*Math.cos(t)*r;mLoc[wi*3+1]=u*r;mLoc[wi*3+2]=s*Math.sin(t)*r;const j=wi;put(0,0,0,m===EV.length-1?GOLD:IV,.85);moonOf[j]=m;}}
@@ -438,9 +454,9 @@ function qaScroll(){if(!introDone||state==='chaos'||state==='galaxy'||!$('sp').o
 addEventListener('scroll',qaScroll,{passive:true});
 
 /* galaxy */
-function startGalaxy(){document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
+function startGalaxy(){introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
  show();go('chaos',2.2);tcP.set(0,30,170);tcL.set(0,0,0);U.uFar.value=420;
- setTimeout(()=>{go('galaxy',.9);U.uFar.value=280;tcP.set(0,58,165);setTimeout(()=>show('gal'),900);},900);}
+ setTimeout(()=>{go('galaxy',.9);U.uFar.value=640;tcP.set(0,74,268);tcL.set(0,-8,0);setTimeout(()=>show('gal'),900);},900);}
 $('skip').onclick=startGalaxy;
 
 /* timeline lens */
@@ -454,7 +470,7 @@ namesEl.addEventListener('pointermove',e=>{lensX=e.clientX;lens();});
 namesEl.addEventListener('pointerleave',()=>{lensX=null;lens();});
 namesEl.addEventListener('click',e=>{const b=e.target.closest('.nm');if(b)select(+b.dataset.i);});
 addEventListener('keydown',e=>{if(!layers.gal.classList.contains('on'))return;if(e.key==='ArrowRight')select(Math.min(24,sel+1));if(e.key==='ArrowLeft')select(Math.max(0,sel-1));if(e.key==='Enter')openPlanet();});
-function select(i){sel=i;save();$('cn').innerHTML=i===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[i]+' (a.s.)';
+function select(i){sel=i;save();$('cIdx').textContent=String(i+1).padStart(2,'0')+' / 25';$('pPrev').disabled=i===0;$('pNext').disabled=i===24;$('cn').innerHTML=i===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[i]+' (a.s.)';
  if(state==='galaxy')G.galaxy();if(state==='planet')openPlanet();
  const p=PL[i],a=Math.atan2(p.z,p.x);rotT=-a+Math.PI/2;nmEls[i].scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'});lens();}
 let rotT=0,rot=0,sRotT=0,sPitT=0,sRot=0,sPit=0,sVel=0;
@@ -472,7 +488,8 @@ function openPlanet(){go('planet',1.4);rotT=0;tcP.set(0,12,88);tcL.set(0,0,0);U.
  $('pn').innerHTML=sel===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[sel]+' (a.s.)';
  const y=sel===YUSUF;$('pd').hidden=!y;$('soon').hidden=y;mlEls.forEach(e=>e.hidden=!y);show('pl');lens();}
 $('enter').onclick=openPlanet;
-$('toGal').onclick=()=>{go('galaxy',1.2);tcP.set(0,58,165);tcL.set(0,0,0);U.uFar.value=280;show('gal');};
+$('pPrev').onclick=()=>select(Math.max(0,sel-1));$('pNext').onclick=()=>select(Math.min(24,sel+1));
+$('toGal').onclick=()=>{go('galaxy',1.2);tcP.set(0,74,268);tcL.set(0,-8,0);U.uFar.value=640;show('gal');};
 $('mlabels').onclick=e=>{const b=e.target.closest('.ml');if(b)enterMoon(+b.dataset.m);};
 
 /* story */
@@ -552,9 +569,9 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  const ck=Math.min(1,dt*(state==='enter'?2.4:1.6));camP.lerp(tcP,ck);camL.lerp(tcL,ck);cam.position.copy(camP);cam.lookAt(camL);U.uCamZ.value=camP.z;
  grp.updateMatrixWorld();
  if(state==='galaxy'&&layers.gal.classList.contains('on')){hov=-1;let best=40;PL.forEach((p,i)=>{const s=scr(p.x,p.y,p.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best){best=d;hov=i;}});
-  const tip=$('tip');if(hov>=0&&hov!==sel){const p=PL[hov],s=scr(p.x,p.y-p.R-1,p.z);tip.hidden=false;tip.textContent=NAMES[hov];tip.style.left=s.x+'px';tip.style.top=(s.y-36)+'px';}else tip.hidden=true;
+  const tip=$('tip');if(hov>=0&&hov!==sel){const p=PL[hov],s=scr(p.x,p.y-p.R-1,p.z);tip.hidden=false;tip.innerHTML=String(hov+1).padStart(2,'0')+' · '+(hov===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[hov]+' (a.s.)');tip.style.left=s.x+'px';tip.style.top=(s.y-36)+'px';}else tip.hidden=true;
   cv.style.cursor=hov>=0?'pointer':(drag?'grabbing':'grab');
-  const p=PL[sel],s=scr(p.x,p.y,p.z),card=$('card');card.style.left=Math.min(innerWidth-260,s.x+PL[sel].R*8+40)+'px';card.style.top=Math.max(120,s.y)+'px';}
+  const p=PL[sel],s=scr(p.x,p.y,p.z),e2=scr(p.x,p.y+p.R,p.z),mk=$('mark'),d=Math.max(18,Math.hypot(e2.x-s.x,e2.y-s.y)*2+16);mk.style.left=s.x+'px';mk.style.top=s.y+'px';mk.style.width=mk.style.height=d+'px';}
  if(state==='planet'&&sel===YUSUF){hovM=-1;let best=48;for(let m=0;m<EV.length;m++){const c=moonPos(m),s=scr(c.x,c.y,c.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best){best=d;hovM=m;}const l=mlEls[m],sl=scr(c.x,c.y-3.4,c.z);l.style.left=sl.x+'px';l.style.top=sl.y+'px';l.style.opacity=s.z<.985?1:.4;}
   mlEls.forEach((l,m)=>l.classList.toggle('hov',m===hovM));const mc=$('mcard');
   if(hovM>=0){const c=moonPos(hovM),s=scr(c.x,c.y,c.z);mc.hidden=false;mc.style.left=(s.x+40)+'px';mc.style.top=s.y+'px';$('mr').textContent='YUSUF '+EV[hovM].ref;$('mt').textContent=EV[hovM].h;}else mc.hidden=true;
@@ -571,7 +588,7 @@ addEventListener('resize',()=>{size();lens();});size();
 function restore(){const o=readPlace();if(!o)return;restoring=true;
  introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
  const i=Math.max(0,Math.min(24,o.sel|0));select(i);
- if(o.s==='galaxy'){go('galaxy',1.3);U.uFar.value=280;tcP.set(0,58,165);tcL.set(0,0,0);camP.set(0,70,230);show('gal');setView(o.v==='L'?'L':'G');}
+ if(o.s==='galaxy'){go('galaxy',1.3);U.uFar.value=640;tcP.set(0,74,268);tcL.set(0,-8,0);camP.set(0,150,340);show('gal');setView(o.v==='L'?'L':'G');}
  else if(o.s==='planet'||i!==YUSUF){camP.set(0,16,130);openPlanet();}
  else{const m=Math.max(0,Math.min(EV.length-1,o.m|0));openStory(m);if(o.a)openAudio();}
  restoring=false;save();}
