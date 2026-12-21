@@ -270,13 +270,17 @@ const shirt=(cx,cy,s,n,c,a,redLow)=>{let k=0;while(k<n){const x=(rnd()-.5)*24,y=
 // orbit rings: Muhammad ﷺ at the centre, each prophet on his own ring — Iso (a.s.) innermost, Odam (a.s.) outermost.
 // golden-angle spacing keeps neighbouring rings' planets far apart
 const ringR=i=>24+(23-i)*5.8;
-const PL=NAMES.map((n,i)=>{if(i===24)return{n,x:0,y:0,z:0,r:0,R:6};const r=ringR(i),a=i*2.39996+.6;return{n,x:Math.cos(a)*r,y:0,z:Math.sin(a)*r,r,R:n==='Odam'?4.2:2.2+((i*7)%9)*.2};});
+const PL=NAMES.map((n,i)=>{if(i===24)return{n,x:0,y:0,z:0,r:0,R:6,a0:0,w:0};const r=ringR(i),a=i*2.39996+.6;return{n,x:Math.cos(a)*r,y:0,z:Math.sin(a)*r,r,a0:a,w:.05*Math.pow(24/r,.85),R:n==='Odam'?4.2:2.2+((i*7)%9)*.2};});
+// each planet keeps orbiting its ring (slower further out); orbit time only runs while the galaxy is on screen
+let orbT=0;const plRange=[];let plLoc=null;
+function orbitPos(){PL.forEach(p=>{if(!p.r)return;const a=p.a0+orbT*p.w;p.x=Math.cos(a)*p.r;p.z=Math.sin(a)*p.r;});}
 const G={
  point(){wi=0;for(let i=0;i<500;i++){const r=rnd()*.35;put((rnd()-.5)*r,(rnd()-.5)*r,(rnd()-.5)*r,IV,.9);}while(wi<N)put(0,0,0,IV,0);},
  sphere(){wi=0;sph(0,0,0,10,Math.floor(N*.75),IV,.75);while(wi<N){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=10*(1.05+Math.pow(rnd(),1.8)*1.8);put(s*Math.cos(t)*r,u*r,s*Math.sin(t)*r,IV,.25);}},
  tunnel(){wi=0;while(wi<N){const a=rnd()*6.283,r=4.2+Math.pow(rnd(),1.35)*20,z=30-rnd()*430;const c=rnd()<.15?IV:SIL;put(Math.cos(a)*r,Math.sin(a)*r,z,c,.3+rnd()*.55);}},
  chaos(){wi=0;while(wi<N)put((rnd()-.5)*320,(rnd()-.5)*200,(rnd()-.5)*320,IV,.12+rnd()*.3);},
- galaxy(){wi=0;const k=N>30000?70:34;PL.forEach((p,i)=>sph(p.x,p.y,p.z,p.R,Math.round(p.R*p.R*k),IV,i===sel?.95:.72));
+ galaxy(){wi=0;const k=N>30000?70:34;if(!plLoc)plLoc=new Float32Array(N*3);orbitPos();
+  PL.forEach((p,i)=>{const s0=wi;sph(p.x,p.y,p.z,p.R,Math.round(p.R*p.R*k),IV,i===sel?.95:.72);plRange[i]=[s0,wi];for(let j=s0;j<wi;j++){plLoc[j*3]=tP[j*3]-p.x;plLoc[j*3+1]=tP[j*3+1]-p.y;plLoc[j*3+2]=tP[j*3+2]-p.z;}});
   // the centre: a soft, warm light that fades outward
   {const n=Math.floor(N*.05);for(let j=0;j<n;j++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=6.3+Math.pow(rnd(),2.4)*26;put(s*Math.cos(t)*r,u*r*.55,s*Math.sin(t)*r,GOLD,(.34-r*.011)*(.45+rnd()*.55));}}
   // rings: inner ones catch more of the light, outer ones fall into the dark
@@ -530,11 +534,31 @@ function audioTick(dt){if(!layers.au.classList.contains('on'))return;DUR=aud.dur
  const r=p*arW.length;arW.forEach((w,k)=>w.style.color=lerpC(DM,LIT,Math.min(1,Math.max(0,r-k))));
  const ft=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');$('tm').textContent=ft(aT)+' / '+ft(aud.duration||0);}
 
-/* ambient sound */
-let ac=null,gain=null;
-$('snd').onclick=()=>{try{if(!ac){ac=new AudioContext();gain=ac.createGain();gain.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;lp.connect(gain);gain.connect(ac.destination);
-  [110,164.8,220.5].forEach((f,i)=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f;const g=ac.createGain();g.gain.value=[.5,.3,.12][i];const l=ac.createOscillator();l.frequency.value=.05+i*.03;const lg=ac.createGain();lg.gain.value=.15;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start();});}
- const on=gain.gain.value<.01;gain.gain.setTargetAtTime(on?.05:0,ac.currentTime,.8);if(on)ac.resume();$('snd').textContent=on?'Ovoz: yoqilgan':'Ovoz: o‘chiq';$('snd').setAttribute('aria-pressed',on);}catch(e){toast('Bu brauzerda ovoz yoqilmadi.');}};
+/* ambient sound: a deep, quiet space drone — slow beating low tones, a far-off "cosmic wind",
+   and rare soft chimes that fade into a long echo. It steps aside while the Qur'an recitation plays. */
+let ac=null,gain=null,sndOn=false,chimeT=null;
+function buildSpace(){ac=new AudioContext();gain=ac.createGain();gain.gain.value=0;
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-24;comp.ratio.value=3;gain.connect(comp);comp.connect(ac.destination);
+ const rv=ac.createConvolver(),len=ac.sampleRate*6,ib=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ib.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}rv.buffer=ib;
+ const wet=ac.createGain();wet.gain.value=.55;rv.connect(wet);wet.connect(gain);
+ const dry=ac.createGain();dry.gain.value=.6;dry.connect(gain);
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;lp.Q.value=.4;lp.connect(dry);lp.connect(rv);
+ const lfo=(f,amt,target)=>{const o=ac.createOscillator();o.frequency.value=f;const g=ac.createGain();g.gain.value=amt;o.connect(g);g.connect(target);o.start();};
+ [[55,.5],[82.4,.34],[110,.22],[130.8,.1],[164.8,.08]].forEach(([f,v],i)=>{[-1,1].forEach(sg=>{const o=ac.createOscillator();o.type=i<2?'sine':'triangle';o.frequency.value=f;o.detune.value=sg*(4+i*1.5);
+  const g=ac.createGain();g.gain.value=v*.5;lfo(.017+i*.011,v*.22,g.gain);o.connect(g);g.connect(lp);o.start();});});
+ lfo(.021,160,lp.frequency);
+ const nb=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),nd=nb.getChannelData(0);let p=0;for(let i=0;i<nd.length;i++){p=p*.985+(Math.random()*2-1)*.15;nd[i]=p;}
+ const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=380;bp.Q.value=1.6;
+ const ng=ac.createGain();ng.gain.value=.16;lfo(.013,260,bp.frequency);lfo(.03,.07,ng.gain);ns.connect(bp);bp.connect(ng);ng.connect(rv);ng.connect(dry);ns.start();
+ const notes=[440,523.3,587.3,659.3,784,880];
+ const chime=()=>{if(sndOn&&!playing){const t=ac.currentTime,f=notes[Math.floor(Math.random()*notes.length)];
+   [1,2.01].forEach((m,k)=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f*m;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k?.012:.05,t+2.4);g.gain.exponentialRampToValueAtTime(.0001,t+11);o.connect(g);g.connect(rv);o.start(t);o.stop(t+11.5);});}
+  chimeT=setTimeout(chime,9000+Math.random()*9000);};
+ chimeT=setTimeout(chime,4000);}
+function ambLevel(){if(!gain)return;const v=sndOn?(playing?0:.075):0;gain.gain.setTargetAtTime(v,ac.currentTime,playing?.6:2.2);}
+$('snd').onclick=()=>{try{if(!ac)buildSpace();sndOn=!sndOn;if(sndOn)ac.resume();ambLevel();$('snd').textContent=sndOn?'Ovoz: yoqilgan':'Ovoz: o‘chiq';$('snd').setAttribute('aria-pressed',sndOn);}catch(e){toast('Bu brauzerda ovoz yoqilmadi.');}};
+['play','pause','ended'].forEach(ev=>aud.addEventListener(ev,()=>setTimeout(ambLevel,0)));
 
 /* pointer: repel, drag, pick */
 const mouse={x:-9,y:-9,px:0,py:0};let drag=null,hov=-1,hovM=-1;
@@ -552,6 +576,7 @@ const tmpC=new THREE.Vector3();let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  if(!introDone)intro();
  if(state==='planet'&&sel===YUSUF){for(let i=0;i<N;i++){const m=moonOf[i];if(m<0)continue;const c=moonPos(m),s=m===hovM?1.35:1;tP[i*3]=c.x+mLoc[i*3]*s;tP[i*3+1]=c.y+mLoc[i*3+1]*s;tP[i*3+2]=c.z+mLoc[i*3+2]*s;}}
+ if(state==='galaxy'&&!RM&&plRange.length){orbT+=dt;orbitPos();PL.forEach((p,i)=>{if(!p.r)return;const[a,b]=plRange[i];for(let j=a;j<b;j++){tP[j*3]=p.x+plLoc[j*3];tP[j*3+2]=p.z+plLoc[j*3+2];}});}
  const k=1-Math.pow(.001,dt*speed*.35);
  for(let i=0;i<N*3;i++){P[i]+=(tP[i]-P[i])*k;C[i]+=(tC[i]-C[i])*k;}
  for(let i=0;i<N;i++)A[i]+=(tA[i]-A[i])*k;
