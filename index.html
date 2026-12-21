@@ -223,6 +223,7 @@ const P=new Float32Array(N*3),C=new Float32Array(N*3),A=new Float32Array(N),S=ne
 const TY=new Float32Array(N),SD=new Float32Array(N);for(let i=0;i<N;i++)SD[i]=Math.random();let ptype=0;
 const tP=new Float32Array(N*3),tC=new Float32Array(N*3),tA=new Float32Array(N);
 const moonOf=new Int16Array(N).fill(-1),mLoc=new Float32Array(N*3);
+const BA=new Float32Array(N),mVis=new Float32Array(16).fill(1);let pShell=0,pRing=0,pPit=0,pPitT=0;
 const rnd=Math.random;
 for(let i=0;i<N;i++){S[i]=.42+rnd()*.7;for(let k=0;k<3;k++)C[i*3+k]=IV[k];}
 const geo=new THREE.BufferGeometry();
@@ -309,10 +310,10 @@ const G={
   // a band of distant stars across the sky
   {const n=Math.floor(N*.08);for(let j=0;j<n;j++){const t=rnd()*6.283,w=(rnd()+rnd()-1)*.13,r=520+rnd()*260;const x=Math.cos(t)*r,y0=Math.sin(t)*r;put(x,y0*Math.sin(w+.35)*.4+Math.sin(w)*r*.3,-Math.abs(y0)*.9-160,IV,.05+rnd()*.2);}}
   bg(.8);},
- planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.33),IV,.8);
-  for(let i=0;i<Math.floor(N*.05);i++){const a=rnd()*6.283;const m=moonPos(0,a);put(m.x,m.y,m.z,IV,.12);}
+ planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.33),IV,.8);pShell=wi;
+  for(let i=0;i<Math.floor(N*.05);i++){const a=rnd()*6.283;const m=moonPos(0,a);put(m.x,m.y,m.z,IV,.12);}pRing=wi;
   if(sel===YUSUF){const per=Math.floor(N*.03);for(let m=0;m<EV.length;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=2.3*(1+(rnd()-.5)*.08);mLoc[wi*3]=s*Math.cos(t)*r;mLoc[wi*3+1]=u*r;mLoc[wi*3+2]=s*Math.sin(t)*r;const j=wi;put(0,0,0,m===EV.length-1?GOLD:IV,.85);moonOf[j]=m;}}
-  bg(1);},
+  bg(1);BA.set(tA);mVis.fill(1);},
  enter(){wi=0;const c=moonPos(curMoon);for(let i=0;i<N;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=26*(1+(rnd()-.5)*.1);put(c.x+s*Math.cos(t)*r,c.y+u*r,c.z+s*Math.sin(t)*r,IV,.55);}},
  story(){wi=0;const k=curMoon,id=EV[k].id,warm=id==='royob';if(id==='quduq'){well();bg(.12);return;}if(id==='yirtiq'){roomScene();return;}
   for(let i=0;i<Math.floor(N*.3);i++){const x=(rnd()-.5)*220,z=-90+rnd()*115;put(x,-17+Math.sin(x*.05+z*.03)*3+Math.sin(z*.08)*1.5,z,IV,.12+rnd()*.25);}
@@ -504,7 +505,7 @@ $('vG').onclick=()=>{focus=false;setView('G');};$('vL').onclick=()=>setView('L')
 /* planet */
 $('mlabels').innerHTML=EV.map((e,i)=>`<button class="ml" data-m="${i}">${String(i+1).padStart(2,'0')} · ${e.t}</button>`).join('');
 const mlEls=[...$('mlabels').children];
-function openPlanet(){go('planet',1.4);rotT=0;tcP.set(0,12,88);tcL.set(0,0,0);U.uFar.value=200;
+function openPlanet(){go('planet',1.4);rotT=0;pPitT=0;tcP.set(0,12,88);tcL.set(0,0,0);U.uFar.value=200;
  $('pn').innerHTML=sel===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[sel]+' (a.s.)';
  const y=sel===YUSUF;$('pd').hidden=!y;$('soon').hidden=y;mlEls.forEach(e=>e.hidden=!y);show('pl');lens();}
 $('enter').onclick=openPlanet;
@@ -513,7 +514,7 @@ $('toGal').onclick=()=>{go('galaxy',1.2);tcP.set(0,74,268);tcL.set(0,-8,0);U.uFa
 $('mlabels').onclick=e=>{const b=e.target.closest('.ml');if(b)enterMoon(+b.dataset.m);};
 
 /* story */
-function enterMoon(m){curMoon=m;go('enter',1.6);show();const c=moonPos(m);tcL.set(c.x,c.y,c.z);tcP.set(c.x*1.05,c.y+2,c.z+26);
+function enterMoon(m){curMoon=m;const c0=moonPos(m),c=new THREE.Vector3(c0.x,c0.y,c0.z).applyMatrix4(grp.matrixWorld);go('enter',1.6);show();tcL.copy(c);tcP.set(c.x*1.05,c.y+2,c.z+26);
  setTimeout(()=>openStory(m),1300);}
 function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].id==='quduq'){tcP.set(0,-12,15);tcL.set(2,34,4);U.uFar.value=200;}else if(EV[m].id==='yirtiq'){tcP.set(14,-12,-98);tcL.set(-10,-22,0);U.uFar.value=420;sizeT=1.35;}else{tcP.set(0,4,72);tcL.set(0,2,0);U.uFar.value=260;}
  const e=EV[m];$('sPill').textContent=(curAudio?'YUSUF ':'YUSUF SURASI · ')+e.ref;
@@ -582,6 +583,7 @@ const proj=new THREE.Vector3();
 const scr=(x,y,z,local=true)=>{proj.set(x,y,z);if(local)proj.applyMatrix4(grp.matrixWorld);proj.project(cam);return{x:(proj.x+1)/2*innerWidth,y:(1-proj.y)/2*innerHeight,z:proj.z};};
 cv.addEventListener('pointermove',e=>{mouse.px=e.clientX;mouse.py=e.clientY;U.uMouse.value.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));
  if(drag&&state==='galaxy'){rotT+=(e.clientX-drag.x)*.005;gPitT=Math.max(0,Math.min(1,gPitT+(e.clientY-drag.y)*.0035));drag.moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;}
+ if(drag&&state==='planet'){rotT+=(e.clientX-drag.x)*.005;pPitT=Math.max(-.45,Math.min(.75,pPitT+(e.clientY-drag.y)*.003));drag.moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;}
  if(drag&&state==='story'){sVel=(e.clientX-drag.x)*.006;sRotT+=sVel;sPitT=Math.max(-.45,Math.min(.45,sPitT+(e.clientY-drag.y)*.003));drag.moved+=Math.abs(e.clientX-drag.x);drag.x=e.clientX;drag.y=e.clientY;}});
 cv.addEventListener('pointerleave',()=>U.uMouse.value.set(9,9));
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};});
@@ -603,24 +605,32 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
    tcP.set(fv.x+dx*Math.cos(el)*D,fv.y+Math.sin(el)*D,fv.z+dz*Math.cos(el)*D);tcL.copy(fv);dofT=1;U.uFocus.value=D;}
   else{const D=280+gPit*140;tcP.set(0,-8+Math.sin(el)*D,Math.cos(el)*D);tcL.set(0,-8,0);dofT=0;}}
  {const no=state==='galaxy'?.95:state==='planet'||state==='enter'?.5:0;neb.material.opacity+=(no-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;}
- if(state!=='galaxy')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);grp.rotation.y=rot;
+ if(state!=='galaxy'&&state!=='planet'&&state!=='enter')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);grp.rotation.y=rot;
  {const kk=Math.min(1,dt*4);if(state!=='story'){sRotT=0;sPitT=0;}sRot+=(sRotT-sRot)*kk;sPit+=(sPitT-sPit)*kk;
   if(!drag&&Math.abs(sVel)>1e-4){sRotT+=sVel;sVel*=Math.pow(.9,dt*60);}
   if(state==='story'&&EV[curMoon].id==='yirtiq'){sRotT=Math.max(-.85,Math.min(.85,sRotT));sPitT=Math.max(-.25,Math.min(.2,sPitT));}
   if(state==='story'&&EV[curMoon].id==='quduq'){grp.rotation.y=0;grp.rotation.x=0;const h=-12+sPit*22;
    tcP.set(Math.sin(sRot)*15,h,Math.cos(sRot)*15);tcL.set(2,34,4);}
   else{if(state==='story')grp.rotation.y=sRot;grp.rotation.x=sPit;}}
+ if(state==='planet'||state==='enter'){pPit+=(pPitT-pPit)*Math.min(1,dt*4);grp.rotation.x=pPit;}else{pPit=pPitT=0;}
  aP.needsUpdate=aC.needsUpdate=aA.needsUpdate=true;
  const ck=Math.min(1,dt*(state==='enter'?2.4:(state==='galaxy'&&focus)?2.6:1.6));camP.lerp(tcP,ck);camL.lerp(tcL,ck);cam.position.copy(camP);cam.lookAt(camL);U.uCamZ.value=camP.z;
  grp.updateMatrixWorld();
+ if(state==='planet'&&pShell){const e=grp.matrixWorld.elements,cx=camP.x,cy=camP.y,cz=camP.z,R=15;
+  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  const occ=(x,y,z,soft)=>{const wx=e[0]*x+e[4]*y+e[8]*z,wy=e[1]*x+e[5]*y+e[9]*z,wz=e[2]*x+e[6]*y+e[10]*z,dx=wx-cx,dy=wy-cy,dz=wz-cz,L=Math.hypot(dx,dy,dz),t=-(cx*dx+cy*dy+cz*dz)/L;
+   if(L<=t)return 0;const px=cx+dx/L*t,py=cy+dy/L*t,pz=cz+dz/L*t;return ss(R+soft,R-soft*.6,Math.hypot(px,py,pz))*ss(0,5,L-t);};
+  for(let j=0;j<pShell;j++){const x=P[j*3],y=P[j*3+1],z=P[j*3+2],wx=e[0]*x+e[4]*y+e[8]*z,wy=e[1]*x+e[5]*y+e[9]*z,wz=e[2]*x+e[6]*y+e[10]*z,vx=cx-wx,vy=cy-wy,vz=cz-wz,f=(wx*vx+wy*vy+wz*vz)/(R*Math.hypot(vx,vy,vz));tA[j]=BA[j]*(.16+.84*ss(-.28,.3,f));}
+  for(let j=pShell;j<pRing;j++)tA[j]=BA[j]*(1-occ(P[j*3],P[j*3+1],P[j*3+2],1.2));
+  if(sel===YUSUF){for(let m=0;m<EV.length;m++){const c=moonPos(m);mVis[m]=1-occ(c.x,c.y,c.z,2.8);}for(let j=pRing;j<N;j++){const m=moonOf[j];if(m>=0)tA[j]=BA[j]*mVis[m];}}}
  if(state==='galaxy'&&layers.gal.classList.contains('on')){hov=-1;let best=40;PL.forEach((p,i)=>{const s=scr(p.x,p.y,p.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best){best=d;hov=i;}});
   const tip=$('tip');if(hov>=0&&hov!==sel){const p=PL[hov],s=scr(p.x,p.y-p.R-1,p.z);tip.hidden=false;tip.innerHTML=String(hov+1).padStart(2,'0')+' · '+(hov===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[hov]+' (a.s.)');tip.style.left=s.x+'px';tip.style.top=(s.y-36)+'px';}else tip.hidden=true;
   cv.style.cursor=hov>=0?'pointer':(drag?'grabbing':'grab');
   const p=PL[sel],s=scr(p.x,p.y,p.z),e2=scr(p.x,p.y+p.R,p.z),mk=$('mark'),d=Math.max(18,Math.hypot(e2.x-s.x,e2.y-s.y)*2+16);mk.style.left=s.x+'px';mk.style.top=s.y+'px';mk.style.width=mk.style.height=d+'px';}
- if(state==='planet'&&sel===YUSUF){hovM=-1;let best=48;for(let m=0;m<EV.length;m++){const c=moonPos(m),s=scr(c.x,c.y,c.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best){best=d;hovM=m;}const l=mlEls[m],sl=scr(c.x,c.y-3.4,c.z);l.style.left=sl.x+'px';l.style.top=sl.y+'px';l.style.opacity=s.z<.985?1:.4;}
+ if(state==='planet'&&sel===YUSUF){hovM=-1;let best=48;for(let m=0;m<EV.length;m++){const c=moonPos(m),s=scr(c.x,c.y,c.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best&&mVis[m]>.5){best=d;hovM=m;}const l=mlEls[m],sl=scr(c.x,c.y-3.4,c.z);l.style.left=sl.x+'px';l.style.top=sl.y+'px';l.style.opacity=mVis[m].toFixed(2);l.style.pointerEvents=mVis[m]<.4?'none':'';}
   mlEls.forEach((l,m)=>l.classList.toggle('hov',m===hovM));const mc=$('mcard');
   if(hovM>=0){const c=moonPos(hovM),s=scr(c.x,c.y,c.z);mc.hidden=false;mc.style.left=(s.x+40)+'px';mc.style.top=s.y+'px';$('mr').textContent='YUSUF '+EV[hovM].ref;$('mt').textContent=EV[hovM].h;}else mc.hidden=true;
-  cv.style.cursor=hovM>=0?'pointer':'default';}
+  cv.style.cursor=hovM>=0?'pointer':(drag?'grabbing':'grab');}
  else if(state==='story')cv.style.cursor=drag?'grabbing':'grab';
  else if(state!=='galaxy')cv.style.cursor='default';
  {const so=(state==='story'&&EV[curMoon].id==='quduq')?.7:0;sky.material.opacity+=(so-sky.material.opacity)*Math.min(1,dt*2);sky.visible=sky.material.opacity>.01;}
