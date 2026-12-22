@@ -150,8 +150,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 #st .qir{font-size:calc(15*var(--u));color:var(--mut);margin-right:calc(16*var(--u))}
 #toast{position:fixed;left:50%;bottom:calc(120*var(--u));transform:translateX(-50%);padding:12px 18px;border-radius:12px;background:rgba(15,19,22,.92);border:1px solid rgba(239,236,227,.12);font-size:14px;max-width:min(520px,90vw);text-align:center}
 </style>
+<style>
+#hpanel{position:fixed;right:calc(24*var(--u));bottom:calc(128*var(--u));width:calc(232*var(--u));z-index:30;padding:calc(8*var(--u));border-radius:calc(16*var(--u));background:rgba(15,19,22,.78);border:1px solid rgba(239,236,227,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#hcv{display:block;width:100%;height:auto;border-radius:calc(10*var(--u));background:#0b0e10}
+#hmsg{margin:calc(8*var(--u)) calc(4*var(--u)) calc(2*var(--u));font-size:max(12px,calc(13*var(--u)));color:var(--mut);line-height:1.35}
+#hclose{position:absolute;top:calc(14*var(--u));right:calc(14*var(--u));width:calc(30*var(--u));height:calc(30*var(--u));min-width:28px;min-height:28px;padding:0;justify-content:center;font-size:calc(18*var(--u))}
+#hdot{position:fixed;left:0;top:0;width:calc(34*var(--u));height:calc(34*var(--u));margin:calc(-17*var(--u)) 0 0 calc(-17*var(--u));border:1.5px solid rgba(166,200,180,.95);border-radius:50%;pointer-events:none;z-index:40;box-shadow:0 0 calc(14*var(--u)) rgba(166,200,180,.3);transition:background .15s}
+#hdot.on{background:rgba(166,200,180,.38)}
+#handB[aria-pressed=true]{background:rgba(166,200,180,.22);border-color:rgba(166,200,180,.6)}
+</style>
+<div id="hpanel" hidden><canvas id="hcv" width="240" height="180"></canvas><p id="hmsg"></p><button class="glass" id="hclose" aria-label="Qo‘l bilan boshqarishni o‘chirish">×</button></div>
+<video id="hvid" playsinline muted hidden></video><div id="hdot" hidden></div>
 <section id="st" class="layer">
-  <div class="top"><div class="grp"><button class="glass" id="sBack">‹ Orqaga</button><button class="glass" id="sHome">Asosiy oynaga qaytish</button></div><span class="glass spill" id="sPill">YUSUF 12:4</span><div class="hand"><span>Qo‘l bilan<br>boshqarish</span><button class="glass" id="handB" aria-label="Qo‘l bilan boshqarish"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button></div></div>
+  <div class="top"><div class="grp"><button class="glass" id="sBack">‹ Orqaga</button><button class="glass" id="sHome">Asosiy oynaga qaytish</button></div><span class="glass spill" id="sPill">YUSUF 12:4</span><div class="hand"><span>Qo‘l bilan<br>boshqarish</span><button class="glass" id="handB" aria-label="Qo‘l bilan boshqarish" aria-pressed="false"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button></div></div>
   <p class="drg">Sahnani aylantirish uchun torting</p>
   <div class="bot"><button class="glass" id="prev">‹ Oldingi voqea</button><div class="grp"><button class="glass" id="listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tinglash</button><button class="glass" id="next">Keyingi voqea ›</button></div></div>
 </section>
@@ -523,7 +534,7 @@ const step=d=>{const a=curAudio;openStory((curMoon+d+EV.length)%EV.length);if(a)
 $('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet();};
 $('sHome').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');$('toGal').onclick();};
 let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3600);};
-$('handB').onclick=()=>toast('Qo‘l bilan boshqarish saytning to‘liq versiyasida kamera orqali ishlaydi. Bu prototipda kamera ochilmaydi.');
+
 
 /* audio (simulated) */
 let DUR=1,aT=0,playing=false,curAudio=false;const aud=new Audio();aud.preload='auto';
@@ -647,6 +658,58 @@ function restore(){const o=readPlace();if(!o)return;restoring=true;
  else if(o.s==='planet'||i!==YUSUF){camP.set(0,16,130);openPlanet();}
  else{const m=Math.max(0,Math.min(EV.length-1,o.m|0));openStory(m);if(o.a)openAudio();}
  restoring=false;save();}
+/* hand control with the camera — Google MediaPipe Hand Landmarker. Everything runs on the visitor's device;
+   the video never leaves the browser. Open hand moves the pointer; pinch (thumb + index) grabs and turns
+   the scene; a short pinch selects whatever is under the pointer. */
+const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0',
+ HM='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+ HC=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+let hOn=false,hBusy=false,hLm=null,hStream=null,hRaf=0,hLastT=-1,hPinch=false,hDown=null,hLost=0;const hCur={x:0,y:0,ok:false};
+const hVid=$('hvid'),hCv=$('hcv'),hCx=hCv.getContext('2d'),hDot=$('hdot'),hMsg=t=>{$('hmsg').textContent=t;};
+async function handStart(){
+ if(hOn||hBusy)return handStop();hBusy=true;
+ $('handB').setAttribute('aria-pressed','true');$('hpanel').hidden=false;hMsg('Kamera ochilmoqda… Video qurilmangizdan chiqmaydi.');
+ try{hStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});hVid.srcObject=hStream;await hVid.play();}
+ catch(e){hBusy=false;handStop();toast(/github\.io$/.test(location.hostname)?'Kameraga ruxsat berilmadi. Brauzer sozlamalarida bu saytga kamerani yoqing.':'Bu oynada kamera ochilmaydi. Qo‘l bilan boshqarish saytning o‘zida ishlaydi: andesme.github.io/quranic-atlas');return;}
+ hOn=true;hBusy=false;
+ if(!hLm){hMsg('Qo‘l modeli yuklanmoqda…');
+  try{const v=await import(MP+'/vision_bundle.mjs'),fs=await v.FilesetResolver.forVisionTasks(MP+'/wasm');
+   const o=d=>({baseOptions:{modelAssetPath:HM,delegate:d},runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.6,minHandPresenceConfidence:.6,minTrackingConfidence:.5});
+   try{hLm=await v.HandLandmarker.createFromOptions(fs,o('GPU'));}catch(e){hLm=await v.HandLandmarker.createFromOptions(fs,o('CPU'));}}
+  catch(e){handStop();toast('Qo‘l modeli yuklanmadi. Internetni tekshirib, qaytadan urinib ko‘ring.');return;}}
+ if(!hOn)return;hMsg('Qo‘lingizni kameraga ko‘rsating');cancelAnimationFrame(hRaf);hLoop();}
+function handStop(){hOn=false;cancelAnimationFrame(hRaf);if(hPinch)hRelease();hPinch=false;hCur.ok=false;
+ if(hStream)hStream.getTracks().forEach(t=>t.stop());hStream=null;hVid.srcObject=null;
+ $('hpanel').hidden=true;hDot.hidden=true;$('handB').setAttribute('aria-pressed','false');}
+function hDraw(L){const w=hCv.width,h=hCv.height;hCx.save();hCx.clearRect(0,0,w,h);hCx.translate(w,0);hCx.scale(-1,1);
+ hCx.filter='grayscale(1)';hCx.globalAlpha=.5;if(hVid.readyState>=2)hCx.drawImage(hVid,0,0,w,h);hCx.filter='none';hCx.globalAlpha=1;
+ if(L){hCx.strokeStyle='rgba(166,200,180,.95)';hCx.lineWidth=1.6;hCx.beginPath();HC.forEach(([a,b])=>{hCx.moveTo(L[a].x*w,L[a].y*h);hCx.lineTo(L[b].x*w,L[b].y*h);});hCx.stroke();
+  hCx.fillStyle='#EFECE3';L.forEach((p,i)=>{hCx.beginPath();hCx.arc(p.x*w,p.y*h,i===4||i===8?3.2:2,0,6.283);hCx.fill();});}
+ hCx.restore();}
+const hEv=(t,tg)=>tg.dispatchEvent(new PointerEvent(t,{clientX:hCur.x,clientY:hCur.y,bubbles:true,pointerType:'mouse',isPrimary:true}));
+function hRelease(){const d=hDown;hDown=null;if(!d)return;const moved=Math.hypot(hCur.x-d.x,hCur.y-d.y);
+ if(d.el===cv){if(moved<40&&drag)drag.moved=0;hEv('pointerup',window);}
+ else if(moved<40){const b=d.el&&d.el.closest&&d.el.closest('button,a,[role=button]');if(b)b.click();}}
+function hStep(L){
+ if(!L){if(++hLost>4){hDot.hidden=true;if(hPinch){hPinch=false;hRelease();}hCur.ok=false;hMsg('Qo‘lingizni kameraga ko‘rsating');}return;}hLost=0;
+ // pointer sits between thumb and index tips, so it stays put while pinching; mirrored; the middle of the frame covers the whole screen
+ const px=(L[4].x+L[8].x)/2,py=(L[4].y+L[8].y)/2,tx=Math.max(0,Math.min(1,(.85-px)/.7))*innerWidth,ty=Math.max(0,Math.min(1,(py-.12)/.66))*innerHeight;
+ if(!hCur.ok){hCur.x=tx;hCur.y=ty;hCur.ok=true;}
+ const a=Math.min(1,.16+Math.hypot(tx-hCur.x,ty-hCur.y)/160);hCur.x+=(tx-hCur.x)*a;hCur.y+=(ty-hCur.y)*a; // calm when still, quick when moving
+ const size=Math.hypot(L[0].x-L[9].x,L[0].y-L[9].y)||.1,pd=Math.hypot(L[4].x-L[8].x,L[4].y-L[8].y)/size,was=hPinch;
+ if(!hPinch&&pd<.3)hPinch=true;else if(hPinch&&pd>.45)hPinch=false;
+ hDot.hidden=false;hDot.style.transform=`translate(${hCur.x}px,${hCur.y}px)`;hDot.classList.toggle('on',hPinch);
+ hEv('pointermove',cv);
+ if(hPinch&&!was){const el=document.elementFromPoint(hCur.x,hCur.y);hDown={x:hCur.x,y:hCur.y,el};if(el===cv)hEv('pointerdown',cv);}
+ if(!hPinch&&was)hRelease();
+ hMsg(hPinch?'Ushlab turibsiz — qo‘lni yurgizib aylantiring':'Chimdib tez qo‘yib yuboring — tanlash · Chimdib yurgizing — aylantirish');}
+function hLoop(){if(!hOn)return;hRaf=requestAnimationFrame(hLoop);
+ if(!hLm||hVid.readyState<2||hVid.currentTime===hLastT)return;hLastT=hVid.currentTime;
+ let L=null;try{const r=hLm.detectForVideo(hVid,performance.now());L=r.landmarks&&r.landmarks[0]||null;}catch(e){}
+ hDraw(L);hStep(L);}
+$('handB').onclick=handStart;$('hclose').onclick=handStop;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hOn)handStop();});
+
 restore();
 $('brand').onclick=()=>{try{localStorage.removeItem(SK);history.replaceState(null,'',location.pathname+location.search);}catch(e){}location.reload();};
 $('brand').onkeydown=e=>{if(e.key==='Enter')$('brand').onclick();};
