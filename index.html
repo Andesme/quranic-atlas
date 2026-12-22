@@ -278,10 +278,38 @@ const neb=(()=>{const W=1536,H=768,c2=document.createElement('canvas');c2.width=
   const bc=.5+.13*Math.sin(u*6.2832+1.1),band=Math.exp(-Math.pow((v-bc)/.15,2));
   let cl=ss(.38,.8,n)*(.3+.7*band);cl*=1-.65*ss(.55,.8,m)*band;          // dark dust lanes cut through the bright band
   const k=(j*W+i)*4,t=ss(.3,.7,m),warm=ss(.62,.9,n)*band;
-  d[k]=(46+(92-46)*t+90*warm);d[k+1]=(104+(78-104)*t+40*warm);d[k+2]=(112+(150-112)*t-20*warm);d[k+3]=Math.min(255,cl*pole*255);}}
+  d[k]=(52+(70-52)*t+60*warm);d[k+1]=(74+(84-74)*t+40*warm);d[k+2]=(110+(130-110)*t+10*warm);d[k+3]=Math.min(255,cl*pole*255);}}
  g.putImageData(im,0,0);const tx=new THREE.CanvasTexture(c2);tx.wrapS=THREE.RepeatWrapping;
  const m=new THREE.Mesh(new THREE.SphereGeometry(1500,48,24),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));
- m.renderOrder=-1;m.rotation.z=.32;scene.add(m);return m;})();
+ m.renderOrder=-2;m.rotation.z=.32;scene.add(m);return m;})();
+/* glittering nebula made of fine particles (filaments, knots and one ring-shaped cloud), far behind the system, low contrast */
+const nebP=(()=>{const M=innerWidth<700?65000:220000,pos=new Float32Array(M*3),col=new Float32Array(M*3),al=new Float32Array(M),sz=new Float32Array(M),sd=new Float32Array(M);let k=0;
+ const R=Math.random,G=()=>(R()+R()+R()+R()-2)*.87;
+ const P=(x,y,z,c,a,s)=>{if(k>=M)return;pos[k*3]=x;pos[k*3+1]=y;pos[k*3+2]=z;const j=.92+R()*.16;col[k*3]=c[0]*j;col[k*3+1]=c[1]*j;col[k*3+2]=c[2]*j;al[k]=a;sz[k]=s;sd[k]=R()*6.283;k++;};
+ const pal=[[.5,.64,.86],[.4,.6,.72],[.68,.76,.9],[.84,.87,.92],[.88,.78,.64]],pick=()=>{const r=R();return r<.4?pal[0]:r<.68?pal[1]:r<.87?pal[2]:r<.96?pal[3]:pal[4];};
+ const nrm=(x,y,z)=>{const l=Math.hypot(x,y,z);return[x/l,y/l,z/l];};
+ const cx=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ function complex(d,spread,n,ring){d=nrm(...d);const D=1080,C=d.map(v=>v*D),u=nrm(...cx(d,Math.abs(d[1])>.9?[1,0,0]:[0,1,0])),v=cx(d,u);
+  const at=(a,b,w,c,al,s)=>P(C[0]+u[0]*a+v[0]*b+d[0]*w,C[1]+u[1]*a+v[1]*b+d[1]*w,C[2]+u[2]*a+v[2]*b+d[2]*w,c,al,s);
+  // clouds built from clumps within clumps: dense cotton-like masses with fine sparkle (a ring leaves a dark hollow in the middle)
+  const K=ring?150:80,cl=[];let tw=0;
+  for(let i=0;i<K;i++){let a,b;if(ring){const t=R()*6.283,rr=spread*(.4+G()*.085);a=Math.cos(t)*rr;b=Math.sin(t)*rr;}else{a=G()*spread*.3;b=G()*spread*.3;}
+   const sg=spread*(.03+.09*R()),w=.15+Math.pow(R(),2),subs=[];for(let j=0;j<6;j++)subs.push([a+G()*sg,b+G()*sg,G()*sg*.8,sg*(.18+.32*R())]);
+   cl.push({a,b,sg,w,subs,c:pick(),hot:R()<.12});tw+=w;}
+  cl.forEach(o=>{const m=Math.round(n*.82*o.w/tw);for(let q=0;q<m;q++){const hz=R()<.28,sb=o.subs[Math.floor(R()*6)],ss=hz?o.sg:sb[3],c=R()<.7?o.c:pick();
+    at(sb[0]+G()*ss,sb[1]+G()*ss,sb[2]+G()*ss*.8,c,hz?.045+R()*.07:.07+Math.pow(R(),2)*.24,hz?1+R()*.6:1+R()*1.2);}
+   if(o.hot){const kn=20+R()*40;for(let q=0;q<kn;q++)at(o.a+G()*o.sg*.2,o.b+G()*o.sg*.2,G()*o.sg*.2,pal[R()<.6?3:2],.2+R()*.3,1.3+R()*1.5);}});
+  for(let q=0;q<n*.18;q++)at(G()*spread*.5,G()*spread*.5,G()*spread*.1,pal[R()<.5?0:1],.035+R()*.06,1+R()*.6);}
+ complex([.1,-.04,-1],1000,M*.36,true);complex([.95,.25,-.5],820,M*.13);complex([-1,-.05,-.4],820,M*.12);complex([.15,-.95,-.45],760,M*.1);complex([.1,-1,.3],800,M*.08);complex([.4,.3,1],760,M*.07);
+ // scattered far stars, a few brighter ones
+ while(k<M){const d=nrm(G(),G()*.8,G()),r=1150+R()*350,br=R()<.06;P(d[0]*r,d[1]*r,d[2]*r,pal[br?3:(R()<.5?2:0)],br?.35+R()*.5:.06+R()*.16,br?2+R()*2.2:1+R()*.8);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ g.setAttribute('aA',new THREE.BufferAttribute(al,1));g.setAttribute('aS',new THREE.BufferAttribute(sz,1));g.setAttribute('aD',new THREE.BufferAttribute(sd,1));
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uOp:{value:0},uPR:{value:Math.min(devicePixelRatio,2)},uT:{value:0}},
+  vertexShader:'attribute vec3 color;attribute float aA,aS,aD;uniform float uOp,uPR,uT;varying vec3 vC;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aS*uPR*(1100./-mv.z);vC=color;vA=aA*uOp*(aS>2.?.75+.25*sin(uT*.9+aD):1.);}',
+  fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.3,d));}'});
+ const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=-1;scene.add(p);return p;})();
+
 
 /* ---------- target helpers ---------- */
 let wi=0;
@@ -615,7 +643,8 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   if(focus){const p=PL[sel];fv.set(p.x,p.y,p.z).applyMatrix4(grp.matrixWorld);const D=24+p.R*7,h=Math.hypot(fv.x,fv.z),ux=h>1?fv.x/h:0,uz=h>1?fv.z/h:1,sw=.62,dx=ux*Math.cos(sw)-uz*Math.sin(sw),dz=ux*Math.sin(sw)+uz*Math.cos(sw);
    tcP.set(fv.x+dx*Math.cos(el)*D,fv.y+Math.sin(el)*D,fv.z+dz*Math.cos(el)*D);tcL.copy(fv);dofT=1;U.uFocus.value=D;}
   else{const D=280+gPit*140;tcP.set(0,-8+Math.sin(el)*D,Math.cos(el)*D);tcL.set(0,-8,0);dofT=0;}}
- {const no=state==='galaxy'?.95:state==='planet'||state==='enter'?.5:0;neb.material.opacity+=(no-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;}
+ {const no=state==='galaxy'?1:state==='planet'||state==='enter'?.55:0;neb.material.opacity+=(no*.38-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;
+  const nu=nebP.material.uniforms;nu.uOp.value+=(no-nu.uOp.value)*Math.min(1,dt*.8);nu.uT.value=clock;nebP.visible=nu.uOp.value>.01;nebP.rotation.y=rot*.35+clock*.002;}
  if(state!=='galaxy'&&state!=='planet'&&state!=='enter')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);grp.rotation.y=rot;
  {const kk=Math.min(1,dt*4);if(state!=='story'){sRotT=0;sPitT=0;}sRot+=(sRotT-sRot)*kk;sPit+=(sPitT-sPit)*kk;
   if(!drag&&Math.abs(sVel)>1e-4){sRotT+=sVel;sVel*=Math.pow(.9,dt*60);}
