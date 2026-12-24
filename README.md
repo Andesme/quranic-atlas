@@ -6,7 +6,7 @@ Qur’onda nomi zikr qilingan payg‘ambarlar qissalari haqidagi interaktiv hiko
 
 - **Kirish** — matnsiz ochilish: nuqta → sfera → zarrachali tunnel. Aylantirganda savol-javoblar paydo bo‘ladi, so‘ng “Boshlaymiz”.
 - **Galaktika** — 25 payg‘ambar sayyora ko‘rinishida, chuqurlik effekti bilan. Pastda an’anaviy tartibdagi timeline (linza effekti). Muqobil “Ro‘yxat” ko‘rinishi.
-- **Payg‘ambar sayyorasi** — qissa voqealari yo‘ldoshlar ko‘rinishida (Yusuf surasida 8 voqea).
+- **Payg‘ambar sayyorasi** — qissa voqealari yo‘ldoshlar ko‘rinishida (Yusuf surasida 18 voqea).
 - **Qissa sahnalari** — har bir voqea uchun zarrachali 3D sahna, sichqoncha bilan aylantirish mumkin.
 - **Tinglash** — oyatning arabcha matni, o‘zbekcha tarjimasi va tilovat audiosi.
 
@@ -14,7 +14,7 @@ Qur’onda nomi zikr qilingan payg‘ambarlar qissalari haqidagi interaktiv hiko
 
 - Arabcha matn: Tanzil (Usmoniy yozuv).
 - O‘zbekcha tarjima: Shayx Muhammad Sodiq Muhammad Yusuf (Tanzil), kirilldan lotin yozuviga o‘girilgan, tafsir izohlari olib tashlangan.
-- Tilovat: Husayn Buxoriy. `audio/` papkasidagi qismlar to‘liq sura yozuvidan kesib olingan; oyat chegaralari avtomatik aniqlangan, tekshirib chiqish tavsiya etiladi.
+- Tilovat: Husayn Buxoriy. `audio/` papkasidagi qismlar to‘liq sura yozuvidan kesib olingan; oyat chegaralari avtomatik aniqlangan, tekshirib chiqish tavsiya etiladi. 18 voqeadan 8 tasida tilovat bor; qolgan 10 tasida hozircha faqat oyat matni va tarjimasi. Tilovat qo‘shish uchun faylni `audio/` ga qo‘yib, `EV` ro‘yxatidagi voqeaga `au:'audio/12-13.mp3'` kabi yozing.
 
 ## Ishga tushirish
 

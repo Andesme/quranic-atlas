@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qur’oniy Atlas</title>
-<meta name="claude:search" content="Qur’onda nomi zikr qilingan payg‘ambarlar haqidagi interaktiv hikoya sayti prototipi. Zarrachalardan iborat nuqta, sfera va tunnel orqali kirish, aylantirganda savol-javoblar, so‘ng sayyoralar galaktikasi, timeline va Yusuf qissasining yetti voqeasi yo‘ldoshlar ko‘rinishida. Qorong‘i fon, fil suyagi rangidagi zarrachalar, serif sarlavhalar.">
+<meta name="claude:search" content="Qur’onda nomi zikr qilingan payg‘ambarlar haqidagi interaktiv hikoya sayti prototipi. Zarrachalardan iborat nuqta, sfera va tunnel orqali kirish, aylantirganda savol-javoblar, so‘ng sayyoralar galaktikasi, timeline va Yusuf qissasining o‘n sakkiz voqeasi yo‘ldoshlar ko‘rinishida. Qorong‘i fon, fil suyagi rangidagi zarrachalar, serif sarlavhalar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -130,13 +130,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pl .ttl #pd{font-size:calc(15*var(--u))}
 #pl .ml{position:fixed;transform:translate(-50%,0);font-size:calc(14*var(--u));color:var(--mut);white-space:nowrap;pointer-events:auto;background:none;border:0;padding:4px 8px}
 #pl .ml.hov{color:var(--iv)}
+#pl .ml span{display:inline-block;white-space:pre}
+#pl .ml.sm span{position:absolute;visibility:hidden}
 #mcard{position:fixed;padding:calc(14*var(--u)) calc(18*var(--u));border-radius:calc(14*var(--u));background:rgba(15,19,22,.88);border:1px solid rgba(239,236,227,.12);transform:translate(0,-50%);display:flex;flex-direction:column;gap:calc(4*var(--u))}
 #mcard small{font:calc(12*var(--u)) var(--mono);letter-spacing:.06em;color:var(--sage)}
 #mcard strong{font:400 calc(24*var(--u)) var(--serif)}
 #mcard span{font-size:calc(14*var(--u));color:var(--mut)}
 </style>
 <section id="pl" class="layer">
-  <div class="ttl"><button class="glass" id="toGal">‹ Galaktika</button><span class="n serif" id="pn">Yusuf (a.s.)</span><span class="mut" id="pd">Qissa 8 voqeada. Har bir yo‘ldosh — bitta voqea.</span></div>
+  <div class="ttl"><button class="glass" id="toGal">‹ Galaktika</button><span class="n serif" id="pn">Yusuf (a.s.)</span><span class="mut" id="pd">Qissa 18 voqeada. Har bir yo‘ldosh — bitta voqea.</span></div>
   <div id="mlabels"></div>
   <div id="mcard" hidden><small id="mr"></small><strong id="mt"></strong><span>Sahnaga kirish →</span></div>
 </section>
@@ -175,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="top"><div class="grp"><button class="glass" id="sBack">‹ Orqaga</button><button class="glass" id="sHome" aria-label="Asosiy oynaga qaytish"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="wd">Asosiy oynaga qaytish</span></button></div><span class="glass spill" id="sPill">YUSUF 12:4</span><div class="hand"><span>Qo‘l bilan<br>boshqarish</span><button class="glass" id="handB" aria-label="Qo‘l bilan boshqarish" aria-pressed="false"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button></div></div>
   <div id="lk" aria-live="polite"><p class="serif" id="lkT"></p><span id="lkS"></span></div>
   <p class="drg">Sahnani aylantirish uchun torting</p>
-  <div class="bot"><button class="glass" id="prev">‹ Oldingi<span class="wd">voqea</span></button><div class="grp"><button class="glass" id="listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tinglash</button><button class="glass" id="next">Keyingi<span class="wd">voqea</span> ›</button></div></div>
+  <div class="bot"><button class="glass" id="prev">‹ Oldingi<span class="wd">voqea</span></button><div class="grp"><button class="glass" id="listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="lisT">Tinglash</span></button><button class="glass" id="next">Keyingi<span class="wd">voqea</span> ›</button></div></div>
 </section>
 <div id="toast" hidden></div>
 
@@ -194,6 +196,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #au .meta small{font:calc(12*var(--u)) var(--mono);letter-spacing:.04em;color:var(--mut)}
 #au .meta i{font:italic calc(17*var(--u)) var(--serif);color:#CDCFCB}
 #au .hide{background:none;border:0;padding:0;color:var(--mut);text-decoration:underline;font-size:calc(13*var(--u));text-align:left;pointer-events:auto}
+#noT,#au.noau #tm,#au.noau #pp,#au.noau #wave{display:none}#au.noau #noT{display:block}
 #wave{width:calc(432*var(--u));height:calc(28*var(--u))}
 </style>
 <section id="au" class="layer">
@@ -202,7 +205,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="pl">
     <button class="ring" id="pp" aria-label="To‘xtatish"><svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="21" fill="none" stroke="#EFECE3" stroke-opacity=".16"/><circle id="arc" cx="24" cy="24" r="21" fill="none" stroke="#A6C8B4" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132" transform="rotate(-90 24 24)"/><g id="pauseI" stroke="#EFECE3" stroke-width="1.6" stroke-linecap="round"><path d="M20.5 18v12M27.5 18v12"/></g><path id="playI" d="M20 17l11 7-11 7z" fill="#EFECE3" style="display:none"/></svg></button>
     <svg id="wave" viewBox="0 0 432 28"></svg>
-    <div class="meta"><small id="tm">0:00 / 0:24</small><button class="hide" id="auHide">Matnni yashirish</button></div>
+    <div class="meta"><small id="tm">0:00 / 0:24</small><small id="noT">Tilovati hali qo‘shilmagan</small><button class="hide" id="auHide">Matnni yashirish</button></div>
     <button class="glass pri nx" id="auNext" hidden>Keyingi voqea →</button>
   </div>
   
@@ -213,6 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #end .el.up{transform:translate(-50%,-100%)}#end .el.lt{transform:translate(-100%,-50%);text-align:right}#end .el.rt{transform:translate(0,-50%)}
 #end .el.on{opacity:1}
 #end .el:last-child{color:#E8CF9A}
+@media(max-aspect-ratio:4/5),(max-width:900px){#end .el.mi{display:none}}
 #end .fin{position:fixed;left:0;right:0;bottom:calc(84*var(--u));padding:0 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(20*var(--u))}
 #end .fin>*{opacity:0;transition:opacity 2.6s ease}
 #end.said .ln,#end.said .src{opacity:1}#end.done .acts{opacity:1}
@@ -335,11 +339,21 @@ const QA=[
  ['Ularni qanday tanishimiz mumkin?','O‘qing. Tinglang. Tafakkur qiling. Oyatlarni toping, tilovatini tinglang va bir lahza o‘ylab ko‘ring.','']];
 const EV=[
  {id:'tush',t:'Tush',ref:'12:4',h:'Tush: o‘n bir yulduz, quyosh va oy',f:'Yusuf (a.s.) otasi Ya’qub (a.s.)ga tushida o‘n bir yulduz, quyosh va oyning unga sajda qilayotganini ko‘rganini aytdi.',ar:"إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَٰجِدِينَ",uz:"Yusuf otasiga: «Ey otajonim, men o‘n bitta yulduzni ham quyosh va oyni ko‘rdim, ularning menga sajda qilayotganlarini ko‘rdim», deganini esla.",n:"٤",au:'audio/12-4.mp3'},
+ {id:'bori',t:'Ota xavotiri',ref:'12:13',h:'Otaning xavotiri',f:'Ya’qub (a.s.) o‘g‘lini uzoqqa yuborishdan xavotir oldi: uni bo‘ri yeb ketishidan qo‘rqdi.',ar:"قَالَ إِنِّى لَيَحْزُنُنِىٓ أَن تَذْهَبُوا۟ بِهِۦ وَأَخَافُ أَن يَأْكُلَهُ ٱلذِّئْبُ وَأَنتُمْ عَنْهُ غَٰفِلُونَ",uz:"U: «Uni olib ketishingiz meni xafa qiladir. Siz undan g‘ofil qolsangiz, uni bo‘ri yeb ketishidan qo‘rqaman», dedi.",n:"١٣"},
  {id:'quduq',t:'Quduq',ref:'12:15',h:'Quduq',f:'Akalari uni quduq tubiga tashlashga kelishdilar. Alloh esa unga vahiy yubordi.',ar:"فَلَمَّا ذَهَبُوا۟ بِهِۦ وَأَجْمَعُوٓا۟ أَن يَجْعَلُوهُ فِى غَيَٰبَتِ ٱلْجُبِّ وَأَوْحَيْنَآ إِلَيْهِ لَتُنَبِّئَنَّهُم بِأَمْرِهِمْ هَٰذَا وَهُمْ لَا يَشْعُرُونَ",uz:"Uni olib ketib, quduq qa’riga tashlashga qaror qilganlarida, biz unga: «Sen, albatta, ularga bu qilmishlarining xabarini berasan, o‘shanda ular seni sezmaslar ham», deb vahiy qildik.",n:"١٥",au:'audio/12-15.mp3'},
  {id:'qon',t:'Qonli ko‘ylak',ref:'12:18',h:'Yolg‘on qonga bo‘yalgan ko‘ylak',f:'Akalari ko‘ylagini yolg‘on qon bilan olib kelishdi. Ya’qub (a.s.) chiroyli sabrni tanladi.',ar:"وَجَآءُو عَلَىٰ قَمِيصِهِۦ بِدَمٍ كَذِبٍ قَالَ بَلْ سَوَّلَتْ لَكُمْ أَنفُسُكُمْ أَمْرًا فَصَبْرٌ جَمِيلٌ وَٱللَّهُ ٱلْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",uz:"Va uning yolg‘on qonga bo‘yalgan ko‘ylagini keltirdilar. U: «Yo‘q! Sizga havoi nafsingiz biror ishni ziynatlab ko‘rsatibdi. Endi chiroyli sabr (dan boshqa choram yo‘q). Siz vasf qilayotgan narsada yordam so‘raladigan zot yolg‘iz Allohning O‘zi», dedi.",n:"١٨",au:'audio/12-18.mp3'},
+ {id:'karvon',t:'Karvon',ref:'12:19',h:'Quduq yonidagi karvon',f:'Yo‘lovchilarning suvchisi chelagini quduqqa tashladi va uni topib oldi.',ar:"وَجَآءَتْ سَيَّارَةٌ فَأَرْسَلُوا۟ وَارِدَهُمْ فَأَدْلَىٰ دَلْوَهُۥ قَالَ يَٰبُشْرَىٰ هَٰذَا غُلَٰمٌ وَأَسَرُّوهُ بِضَٰعَةً وَٱللَّهُ عَلِيمٌ بِمَا يَعْمَلُونَ",uz:"Va yo‘lovchilar kelib (quduqqa) suvchilarini yubordilar. Bas, u chelagini tashladi va: «Suyunchi beringlar! Bu bola-ku!», dedi. Uni tijorat moli sifatida yashirib qo‘ydilar. Zotan, Alloh ularning nima qilayotganlarini bilguvchi zotdir",n:"١٩"},
+ {id:'baho',t:'Arzon baho',ref:'12:20',h:'Sanoqli dirhamlar',f:'Uni arzon bahoga, sanoqli dirhamlarga sotishdi.',ar:"وَشَرَوْهُ بِثَمَنٍ بَخْسٍ دَرَٰهِمَ مَعْدُودَةٍ وَكَانُوا۟ فِيهِ مِنَ ٱلزَّٰهِدِينَ",uz:"Va uni arzon bahoga, sanoqli dirhamlarga sotdilar. Ular unga qiziqmagan edilar.",n:"٢٠"},
+ {id:'eshik',t:'Yopiq eshiklar',ref:'12:23',h:'Yopiq eshiklar',f:'Eshiklar berkitildi. Yusuf (a.s.) Allohdan panoh so‘radi.',ar:"وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ وَغَلَّقَتِ ٱلْأَبْوَٰبَ وَقَالَتْ هَيْتَ لَكَ قَالَ مَعَاذَ ٱللَّهِ إِنَّهُۥ رَبِّىٓ أَحْسَنَ مَثْوَاىَ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّٰلِمُونَ",uz:"U uyida bo‘lgan ayol undan nafsini xohladi. Eshiklarni berkitib: «Bu yoqqa kel!» dedi. U: «Alloh saqlasin! Axir, u joyimni yaxshilab bergan xo‘jam-ku! Albatta, zolimlar najot topmaslar», dedi.",n:"٢٣"},
  {id:'yirtiq',t:'Yirtilgan ko‘ylak',ref:'12:25',h:'Orqadan yirtilgan ko‘ylak',f:'Yusuf (a.s.) eshik tomon qochdi, ko‘ylagi esa orqasidan yirtildi.',ar:"وَٱسْتَبَقَا ٱلْبَابَ وَقَدَّتْ قَمِيصَهُۥ مِن دُبُرٍ وَأَلْفَيَا سَيِّدَهَا لَدَا ٱلْبَابِ قَالَتْ مَا جَزَآءُ مَنْ أَرَادَ بِأَهْلِكَ سُوٓءًا إِلَّآ أَن يُسْجَنَ أَوْ عَذَابٌ أَلِيمٌ",uz:"Ikkovlari eshik tomon chopishdi. Xotin uning ko‘ylagini orqasidan yulib oldi. Eshik oldida u(xotin)ning xo‘jayiniga duch kelishdi. U (xotin): «Sening ahlingga yomonlik xohlaganning jazosi faqatgina qamalmoq yoki alamli azobdir», dedi.",n:"٢٥",au:'audio/12-25.mp3'},
  {id:'zindon',t:'Zindon',ref:'12:36',h:'Zindondagi ikki tush',f:'Zindonda ikki yigit unga tushlarini aytib, ta’birini so‘radilar.',ar:"وَدَخَلَ مَعَهُ ٱلسِّجْنَ فَتَيَانِ قَالَ أَحَدُهُمَآ إِنِّىٓ أَرَىٰنِىٓ أَعْصِرُ خَمْرًا وَقَالَ ٱلْءَاخَرُ إِنِّىٓ أَرَىٰنِىٓ أَحْمِلُ فَوْقَ رَأْسِى خُبْزًا تَأْكُلُ ٱلطَّيْرُ مِنْهُ نَبِّئْنَا بِتَأْوِيلِهِۦٓ إِنَّا نَرَىٰكَ مِنَ ٱلْمُحْسِنِينَ",uz:"U bilan qamoqqa ikkita yigit ham kirdi. Ulardan biri: «Men tushimda, sharob tayyorlab yuribman», dedi. Boshqasi esa: «Men boshimda non ko‘tarib yuribman, qush undan yemoqda», dedi. «Bizga buning ta’birini xabar qil. Biz seni, shubhasiz, yaxshi amal qilguvchilardan, deb bilmoqdamiz»",n:"٣٦",au:'audio/12-36.mp3'},
+ {id:'yillar',t:'Unutilgan yillar',ref:'12:42',h:'Zindondagi yillar',f:'Ozod bo‘lgan yigit uni eslatishni unutdi. Yusuf (a.s.) zindonda bir necha yil qoldi.',ar:"وَقَالَ لِلَّذِى ظَنَّ أَنَّهُۥ نَاجٍ مِّنْهُمَا ٱذْكُرْنِى عِندَ رَبِّكَ فَأَنسَىٰهُ ٱلشَّيْطَٰنُ ذِكْرَ رَبِّهِۦ فَلَبِثَ فِى ٱلسِّجْنِ بِضْعَ سِنِينَ",uz:"Va u o‘zi ikkovlaridan najot topguvchi deb bilgan shaxsga: «Xo‘jang huzurida meni esga ol», dedi. Shayton unga xo‘jasiga eslatishni unuttirdi. Bas, u qamoqda bir necha yil qoldi.",n:"٤٢"},
  {id:'podshoh',t:'Podshohning tushi',ref:'12:43',h:'Podshohning tushi',f:'Podshoh yettita semiz sigirni yettita oriq sigir yeyayotganini, yettita yashil va yettita quruq boshoqni ko‘rdi.',ar:"وَقَالَ ٱلْمَلِكُ إِنِّىٓ أَرَىٰ سَبْعَ بَقَرَٰتٍ سِمَانٍ يَأْكُلُهُنَّ سَبْعٌ عِجَافٌ وَسَبْعَ سُنۢبُلَٰتٍ خُضْرٍ وَأُخَرَ يَابِسَٰتٍ يَٰٓأَيُّهَا ٱلْمَلَأُ أَفْتُونِى فِى رُءْيَٰىَ إِن كُنتُمْ لِلرُّءْيَا تَعْبُرُونَ",uz:"Podshoh: «Men tushimda yettita semiz sigirni yettita oriq sigir yeyayotganini va yettita yashil boshoqni va shuncha qurug‘ini ko‘rmoqdaman. Ey a’yonlar, agar tush ta’birini qiladigan bo‘lsangiz, menga tushimning fatvosini bering», dedi.",n:"٤٣",au:'audio/12-43.mp3'},
+ {id:'hosil',t:'Yetti yil hosil',ref:'12:47',h:'Yetti yillik hosil',f:'Yusuf (a.s.) tushning ta’birini aytdi: yetti yil ekin ekiladi, hosil boshog‘ida saqlanadi.',ar:"قَالَ تَزْرَعُونَ سَبْعَ سِنِينَ دَأَبًا فَمَا حَصَدتُّمْ فَذَرُوهُ فِى سُنۢبُلِهِۦٓ إِلَّا قَلِيلًا مِّمَّا تَأْكُلُونَ",uz:"U: «Ketma-ket yetti yil ziroat qilasizlar. Yig‘ishtirib olgan hosilingizni boshog‘ida qoldiring. Magar ozgina yeydiganingizni (qoldirmang).",n:"٤٧"},
+ {id:'akalar',t:'Akalar Misrda',ref:'12:58',h:'Akalarning kelishi',f:'Akalari uning huzuriga kirishdi. U ularni tanidi, ular esa uni tanishmadi.',ar:"وَجَآءَ إِخْوَةُ يُوسُفَ فَدَخَلُوا۟ عَلَيْهِ فَعَرَفَهُمْ وَهُمْ لَهُۥ مُنكِرُونَ",uz:"Yusufning og‘a-inilari keldilar va uning huzuriga kirdilar. Bas, u ularni tanidi. Ular esa, uni tanimadilar.",n:"٥٨"},
+ {id:'idish',t:'Podshohning idishi',ref:'12:72',h:'Podshohning idishi',f:'Podshohning yo‘qolgan idishi qidirildi.',ar:"قَالُوا۟ نَفْقِدُ صُوَاعَ ٱلْمَلِكِ وَلِمَن جَآءَ بِهِۦ حِمْلُ بَعِيرٍ وَأَنَا۠ بِهِۦ زَعِيمٌ",uz:"Ular: «Podshohning idishini yo‘qotdik. Uni keltirgan kishiga bir tuya yuk. Men unga kafilman», dedi.",n:"٧٢"},
+ {id:'soginch',t:'Ota sog‘inchi',ref:'12:84',h:'Otaning sog‘inchi',f:'Ya’qub (a.s.)ning ko‘zlariga oq tushdi. U dardini ichiga yutdi.',ar:"وَتَوَلَّىٰ عَنْهُمْ وَقَالَ يَٰٓأَسَفَىٰ عَلَىٰ يُوسُفَ وَٱبْيَضَّتْ عَيْنَاهُ مِنَ ٱلْحُزْنِ فَهُوَ كَظِيمٌ",uz:"Va ulardan yuz o‘girdi hamda: «Oh, Yusuf!!!» deb ko‘zlariga oq tushdi. Bas, u dardini yutuvchidir",n:"٨٤"},
+ {id:'kechirim',t:'Kechirim',ref:'12:92',h:'Bugun ayblash yo‘q',f:'Yusuf (a.s.) akalarini kechirdi.',ar:"قَالَ لَا تَثْرِيبَ عَلَيْكُمُ ٱلْيَوْمَ يَغْفِرُ ٱللَّهُ لَكُمْ وَهُوَ أَرْحَمُ ٱلرَّٰحِمِينَ",uz:"U: «Bugungi kunda sizlarni ayblash yo‘q. Sizlarni Alloh mag‘firat qilgay. U rahm qilguvchilarning rahmlirog‘idir.",n:"٩٢"},
  {id:'koz',t:'Ko‘zning ochilishi',ref:'12:96',h:'Ko‘ylak va ko‘zning ochilishi',f:'Xushxabarchi ko‘ylakni Ya’qub (a.s.)ning yuziga tashladi va uning ko‘zlari ochildi.',ar:"فَلَمَّآ أَن جَآءَ ٱلْبَشِيرُ أَلْقَىٰهُ عَلَىٰ وَجْهِهِۦ فَٱرْتَدَّ بَصِيرًا قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّىٓ أَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",uz:"Xushxabarchi kelgan chog‘ida u(ko‘ylak) ni uning yuziga tashlaganida, yana ko‘radigan bo‘ldi. U: «Sizlarga men, Allohdan sizlar bilmaydigan narsani bilaman, demaganmidim?!» dedi",n:"٩٦",au:'audio/12-96.mp3'},
  {id:'royob',t:'Tushning ro‘yobi',ref:'12:100',h:'Tushning ro‘yobga chiqishi',f:'«Bu avvalgi tushimning ta’biridir. Robbim uni haqiqatga aylantirdi.» Alloh xohlagan narsasiga latifdir.',ar:"وَرَفَعَ أَبَوَيْهِ عَلَى ٱلْعَرْشِ وَخَرُّوا۟ لَهُۥ سُجَّدًا وَقَالَ يَٰٓأَبَتِ هَٰذَا تَأْوِيلُ رُءْيَٰىَ مِن قَبْلُ قَدْ جَعَلَهَا رَبِّى حَقًّا وَقَدْ أَحْسَنَ بِىٓ إِذْ أَخْرَجَنِى مِنَ ٱلسِّجْنِ وَجَآءَ بِكُم مِّنَ ٱلْبَدْوِ مِنۢ بَعْدِ أَن نَّزَغَ ٱلشَّيْطَٰنُ بَيْنِى وَبَيْنَ إِخْوَتِىٓ إِنَّ رَبِّى لَطِيفٌ لِّمَا يَشَآءُ إِنَّهُۥ هُوَ ٱلْعَلِيمُ ٱلْحَكِيمُ",uz:"Va ota-onasini taxtga ko‘tardi. Ular unga sajda qilib yiqildilar. U: «Ey otajon, bu avval ko‘rgan tushimning ta’biridir, Robbim uni haqqa aylantirdi. Darhaqiqat, U menga yaxshilik qildi. Meni qamoqdan chiqardi. Shayton men bilan akalarimning orasini buzgandan so‘ng, sizlarni biyobondan olib keldi. Albatta, Robbim nimani xohlasa, o‘shanga latifdir. Albatta, Uning O‘zi bilguvchi va hikmatli zotdir.",n:"١٠٠",au:'audio/12-100.mp3'}];
 
@@ -354,7 +368,7 @@ const P=new Float32Array(N*3),C=new Float32Array(N*3),A=new Float32Array(N),S=ne
 const TY=new Float32Array(N),SD=new Float32Array(N);for(let i=0;i<N;i++)SD[i]=Math.random();let ptype=0;
 const tP=new Float32Array(N*3),tC=new Float32Array(N*3),tA=new Float32Array(N);
 const moonOf=new Int16Array(N).fill(-1),mLoc=new Float32Array(N*3);
-const BA=new Float32Array(N),mVis=new Float32Array(16).fill(1);let pShell=0,pRing=0,pPit=0,pPitT=0;
+const BA=new Float32Array(N),mVis=new Float32Array(32).fill(1);let pShell=0,pRing=0,pPit=0,pPitT=0;
 const rnd=Math.random;
 for(let i=0;i<N;i++){S[i]=.42+rnd()*.7;for(let k=0;k<3;k++)C[i*3+k]=IV[k];}
 const geo=new THREE.BufferGeometry();
@@ -454,6 +468,7 @@ const PL=NAMES.map((n,i)=>{if(i===24)return{n,x:0,y:0,z:0,r:0,R:6,a0:0,w:0};cons
 // each planet keeps orbiting its ring (slower further out); orbit time only runs while the galaxy is on screen
 let orbT=0,gPit=0,gPitT=0,focus=false;const fv=new THREE.Vector3();const plRange=[];let plLoc=null;
 function orbitPos(){PL.forEach(p=>{if(!p.r)return;const a=p.a0+orbT*p.w;p.x=Math.cos(a)*p.r;p.z=Math.sin(a)*p.r;});}
+const MR=1.9; // radius of a moon
 const G={
  point(){wi=0;for(let i=0;i<500;i++){const r=rnd()*.35;put((rnd()-.5)*r,(rnd()-.5)*r,(rnd()-.5)*r,IV,.9);}while(wi<N)put(0,0,0,IV,0);},
  sphere(){wi=0;sph(0,0,0,10,Math.floor(N*.75),IV,.75);while(wi<N){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=10*(1.05+Math.pow(rnd(),1.8)*1.8);put(s*Math.cos(t)*r,u*r,s*Math.sin(t)*r,IV,.25);}},
@@ -475,35 +490,36 @@ const G={
   bg(.8);},
  planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.33),IV,.8);pShell=wi;
   for(let i=0;i<Math.floor(N*.05);i++){const a=rnd()*6.283;const m=moonPos(0,a);put(m.x,m.y,m.z,IV,.12);}pRing=wi;
-  if(sel===YUSUF){const per=Math.floor(N*.03);for(let m=0;m<EV.length;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=2.3*(1+(rnd()-.5)*.08);mLoc[wi*3]=s*Math.cos(t)*r;mLoc[wi*3+1]=u*r;mLoc[wi*3+2]=s*Math.sin(t)*r;const j=wi;put(0,0,0,m===EV.length-1?GOLD:IV,.85);moonOf[j]=m;}}
+  if(sel===YUSUF){const per=Math.floor(N*.42/EV.length);for(let m=0;m<EV.length;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=MR*(1+(rnd()-.5)*.08);mLoc[wi*3]=s*Math.cos(t)*r;mLoc[wi*3+1]=u*r;mLoc[wi*3+2]=s*Math.sin(t)*r;const j=wi;put(0,0,0,m===EV.length-1?GOLD:IV,.85);moonOf[j]=m;}}
   bg(1);BA.set(tA);mVis.fill(1);},
  enter(){wi=0;const c=moonPos(curMoon);for(let i=0;i<N;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=26*(1+(rnd()-.5)*.1);put(c.x+s*Math.cos(t)*r,c.y+u*r,c.z+s*Math.sin(t)*r,IV,.55);}},
  story(){wi=0;mvEnd=0;const id=EV[curMoon].id;if(id==='quduq'){well();bg(.12);return;}if(id==='yirtiq'){roomScene();return;}
   mvT=[];mvEnd=0;mvG.fill(0);SCENE[id]();mvB.set(tP);sT0=performance.now();moveTick();bg(.8);}
 };
-/* ---------- ending: the 8 moons leave their orbit and join into one constellation ----------
-   Read left to right it follows the story: the dream, down to the well and the prison, then up to the dream fulfilled.
+/* ---------- ending: the moons leave their orbit and join into one constellation ----------
+   Read left to right it follows the story: the dream, down to the well, a rise in Egypt, down to the prison, up to the harvest,
+   down once more to the father’s grief, then up to the dream fulfilled.
    A last, fainter gold arc ties the fulfilment back to the first dream. */
-const CON=[[-35,17,-3],[-28,0,4],[-17,-8,-2],[-6,-1,5],[5,-11,-4],[15,-1,3],[25,6,-3],[35,19,2]];
+const CON=[[-36,18,-3],[-33.5,8,1],[-31,-2,4],[-25.5,-8,-2],[-20.5,0,2],[-15.5,-6,-3],[-11,5,5],[-5.5,0,1],[-1,-11.5,-4],[6,-13.5,-1],[8.5,-4,3],[13.5,5,1],[18.5,-1,-2],[22,-7.5,2],[28,-10,-3],[32,0,1],[33.5,9.5,-3],[35,19,2]],LAST=EV.length-1;
 // where each name sits, so that it never lies on a line
-const CSIDE=['lt','lt','','up','','rt','rt','rt'],eOrb=(m,e)=>moonPos(0,2.98-m/8*6.283+e*.07);
-const E_GATHER=2,E_LINES=6.6,E_SEG=.9,E_ARC=E_LINES+7*E_SEG+.3,E_SAY=E_ARC+1.4,E_DONE=E_SAY+3.4;
+const CSIDE=['lt','lt','lt','','up','','up','rt','lt','','lt','up','rt','lt','rt','rt','rt','rt'],CKEY=[0,2,8,11,16,17],eOrb=(m,e)=>moonPos(0,2.98-m/EV.length*6.283+e*.07);
+const E_GATHER=2,E_LINES=6.6,E_SEG=.45,E_ARC=E_LINES+LAST*E_SEG+.3,E_SAY=E_ARC+1.4,E_DONE=E_SAY+3.4;
 let eT0=0,eMoon=0,eLine=0,eEnd=0,eSx=1,eSy=1,eD=88,eLy=-11;const eU=new Float32Array(N),eSeg=new Int8Array(N),eJ=new Float32Array(N*3);
 const ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 const conPos=m=>({x:CON[m][0]*eSx,y:CON[m][1]*eSy,z:CON[m][2]});
 function endPlace(){const as=innerWidth/innerHeight,tall=as<.8;eSx=tall?.45:1;eSy=tall?1.25:1;eD=Math.max(88,(tall?17/(1-132/Math.max(300,innerWidth)):46)/(Math.tan(27.5*Math.PI/180)*as));eLy=tall?-eD*.13:-11;
- for(let j=eMoon;j<eLine;j++){const g=eSeg[j],u=eU[j],a=conPos(g),b=conPos((g+1)%8);let x=a.x+(b.x-a.x)*u,y=a.y+(b.y-a.y)*u,z=a.z+(b.z-a.z)*u;if(g===7)y+=Math.sin(u*Math.PI)*9*eSy;
+ for(let j=eMoon;j<eLine;j++){const g=eSeg[j],u=eU[j],a=conPos(g),b=conPos((g+1)%EV.length);let x=a.x+(b.x-a.x)*u,y=a.y+(b.y-a.y)*u,z=a.z+(b.z-a.z)*u;if(g===LAST)y+=Math.sin(u*Math.PI)*9*eSy;
   tP[j*3]=x+eJ[j*3];tP[j*3+1]=y+eJ[j*3+1];tP[j*3+2]=z+eJ[j*3+2];}}
-G.ending=()=>{wi=0;const per=Math.floor(N*.03);
- for(let m=0;m<8;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=2.3*(1+(rnd()-.5)*.08),j=wi;mLoc[j*3]=s*Math.cos(t)*r;mLoc[j*3+1]=u*r;mLoc[j*3+2]=s*Math.sin(t)*r;
-  eU[j]=i<per*.4?.16+rnd()*.14:.3+Math.pow(rnd(),2.6)*1.3;put(0,0,0,m===7?GOLD:IV,.85);BA[j]=i<per*.4?.9:.42*(1.6-eU[j])/1.3;moonOf[j]=m;}
+G.ending=()=>{wi=0;const per=Math.floor(N*.42/EV.length);
+ for(let m=0;m<=LAST;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=MR*(1+(rnd()-.5)*.08),j=wi;mLoc[j*3]=s*Math.cos(t)*r;mLoc[j*3+1]=u*r;mLoc[j*3+2]=s*Math.sin(t)*r;
+  eU[j]=i<per*.4?.16+rnd()*.14:.3+Math.pow(rnd(),2.6)*1.3;put(0,0,0,m===LAST?GOLD:IV,.85);BA[j]=i<per*.4?.9:.42*(1.6-eU[j])/1.3;moonOf[j]=m;}
  eMoon=wi;
- for(let g=0;g<8;g++){const n=Math.floor(N*(g===7?.022:.008));for(let i=0;i<n;i++){const j=wi,w=g===7?.22:.16;eU[j]=g===7?rnd():.05+rnd()*.9;eSeg[j]=g;for(let k=0;k<3;k++)eJ[j*3+k]=(rnd()-.5)*w;put(0,0,0,g===7?GOLD:SAGE,0);BA[j]=(g===7?.26:.5)*(.55+rnd()*.45);}}
+ for(let g=0;g<=LAST;g++){const n=Math.floor(N*(g===LAST?.022:.0055));for(let i=0;i<n;i++){const j=wi,w=g===LAST?.22:.16;eU[j]=g===LAST?rnd():.05+rnd()*.9;eSeg[j]=g;for(let k=0;k<3;k++)eJ[j*3+k]=(rnd()-.5)*w;put(0,0,0,g===LAST?GOLD:SAGE,0);BA[j]=(g===LAST?.26:.5)*(.55+rnd()*.45);}}
  eLine=wi;endPlace();bg(1);};
 function endTick(){const e=(performance.now()-eT0)/1000+eEnd;
- for(let j=0;j<eMoon;j++){const m=moonOf[j],q=ease(E_GATHER+m*.22,E_GATHER+m*.22+4,e),o=eOrb(m,e),c=conPos(m),s=1+(eU[j]-1)*q;
-  tP[j*3]=o.x+(c.x-o.x)*q+mLoc[j*3]*s;tP[j*3+1]=o.y+(c.y-o.y)*q+mLoc[j*3+1]*s;tP[j*3+2]=o.z+(c.z-o.z)*q+mLoc[j*3+2]*s;tA[j]=.7+(BA[j]*(m===7?1:.85)-.7)*q;}
- for(let j=eMoon;j<eLine;j++){const g=eSeg[j],h=g===7?(e-E_ARC)/2.4:(e-E_LINES-g*E_SEG)/E_SEG;tA[j]=BA[j]*ease(0,.25,h-(g===7?1-Math.abs(eU[j]*2-1):eU[j])*.9);}
+ for(let j=0;j<eMoon;j++){const m=moonOf[j],q=ease(E_GATHER+m*.1,E_GATHER+m*.1+4,e),o=eOrb(m,e),c=conPos(m),s=1+(eU[j]-1)*q;
+  tP[j*3]=o.x+(c.x-o.x)*q+mLoc[j*3]*s;tP[j*3+1]=o.y+(c.y-o.y)*q+mLoc[j*3+1]*s;tP[j*3+2]=o.z+(c.z-o.z)*q+mLoc[j*3+2]*s;tA[j]=.7+(BA[j]*(m===LAST?1:.85)-.7)*q;}
+ for(let j=eMoon;j<eLine;j++){const g=eSeg[j],h=g===LAST?(e-E_ARC)/2.4:(e-E_LINES-g*E_SEG)/E_SEG;tA[j]=BA[j]*ease(0,.25,h-(g===LAST?1-Math.abs(eU[j]*2-1):eU[j])*.9);}
  const el=layers.end;elEls.forEach((l,m)=>{const c=conPos(m),k=CSIDE[m],s=scr(c.x+(k==='lt'?-2.4:k==='rt'?2.4:0),c.y+(k==='up'?2.4:k?0:-2.4),c.z);l.style.left=s.x+'px';l.style.top=s.y+'px';l.classList.toggle('on',e>E_LINES+(m-.2)*E_SEG);});
  if(e>E_SAY&&!el.classList.contains('said')){el.classList.add('said');$('endLn').textContent='Tush bilan boshlangan qissa tushning ro‘yobi bilan yakunlandi.';}
  el.classList.toggle('done',e>E_DONE);
@@ -594,10 +610,30 @@ function yusufLight(){const F=x=>Math.floor(N*x),g=()=>(rnd()+rnd()+rnd()+rnd()-
  // its glow on the ground
  for(let i=0,n=F(.02);i<n;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.8)*13;put(LIGHT[0]+Math.cos(a)*r*1.3,-33.7,LIGHT[2]+Math.sin(a)*r,WARM,.5*Math.pow(1-r/13.5,1.5)+.03);}
  ptype=0;}
-/* ---------- the six story scenes ----------
+/* ---------- the story scenes (the well and the torn shirt have their own code above) ----------
    No prophet is ever drawn as a figure: Yusuf (a.s.) and Ya’qub (a.s.) are present only as formless light.
    cam/look: camera, half: half the width that must fit, focus/range: where the mist begins, glow: soft halos [x,y,z,size,opacity,the moving group it follows] */
 const SCN={
+ bori:{cam:[0,1,82],look:[0,-1,0],half:54,size:1.45,focus:[0,-8,0],range:[62,120],glow:[[-28,-11,7,34,.5],[-13,-15,9,20,.4]],
+  tall:{cam:[0,7,82],look:[0,5,0],half:27,glow:[[-12,-11,7,32,.5],[-1,-15,9,20,.4]]}},
+ karvon:{cam:[0,4,82],look:[2,-1,0],half:56,size:1.45,focus:[0,-8,0],range:[66,125],glow:[[-22,-5,7,34,.6]],
+  tall:{cam:[0,10,82],look:[0,1,0],half:28,range:[80,140],glow:[[0,-5,7,34,.6]]}},
+ baho:{cam:[0,6,84],look:[0,-2,0],half:56,size:1.4,focus:[0,-6,-10],range:[66,125],glow:[[12,-13,-17,32,.55],[20,-10,-54,34,.45]],
+  tall:{cam:[0,12,84],look:[0,1,0],half:27,range:[80,140],glow:[[1,-9,-17,30,.55],[0,-2,-54,28,.45]]}},
+ eshik:{cam:[0,3,78],look:[0,0,0],half:50,size:1.4,focus:[0,0,-10],range:[66,125],glow:[[0,-10,0,40,.65],[0,14,0,34,.25]],
+  tall:{cam:[0,8,78],look:[0,5,0],half:27,glow:[[0,-10,0,38,.65],[0,18,0,34,.25]]}},
+ yillar:{cam:[0,3,82],look:[0,2,0],half:57,size:1.4,focus:[0,0,0],range:[66,125],glow:[[0,-9,-3,30,.65]],
+  tall:{cam:[0,10,82],look:[0,9,0],half:28}},
+ hosil:{cam:[0,5,84],look:[0,-3,0],half:58,size:1.4,focus:[0,-6,-8],range:[70,130],glow:[[-34,21,-62,64,.4]],
+  tall:{cam:[0,13,84],look:[0,4,0],half:27,range:[80,140],glow:[[-9,37,-62,58,.4]]}},
+ akalar:{cam:[0,7,84],look:[2,-3,0],half:60,size:1.4,focus:[0,-6,0],range:[66,125],glow:[[27,-6,-8,42,.65]],
+  tall:{cam:[0,14,84],look:[0,4,0],half:28,glow:[[0,2,-22,42,.65]]}},
+ idish:{cam:[0,9,78],look:[0,-1,0],half:50,size:1.4,focus:[0,-4,0],range:[60,115],glow:[[-4,5,4,44,.4]],
+  tall:{cam:[0,11,78],look:[0,1,0],half:26,range:[80,140],glow:[[0,7,4,42,.4]]}},
+ soginch:{cam:[0,2,82],look:[2,-1,0],half:55,size:1.4,focus:[0,-6,-10],range:[70,130],glow:[[4,-12,7,36,.55],[52,-15,-74,20,.6]],
+  tall:{cam:[0,6,82],look:[0,2,0],half:27,range:[84,150],glow:[[3,-12,7,34,.55],[13,-5,-74,20,.6]]}},
+ kechirim:{cam:[0,12,82],look:[0,-5,0],half:52,size:1.45,focus:[0,-10,0],range:[66,125],glow:[[0,-10,-5,44,.65],[0,-20,-72,150,.3]],
+  tall:{cam:[0,20,82],look:[0,1,0],half:27,range:[80,140],glow:[[0,-10,-5,40,.65],[0,-12,-72,110,.3]]}},
  tush:{cam:[0,-2,84],look:[0,2,0],half:58,size:1.5,focus:[0,0,0],range:[62,120],glow:[[0,-15,6,34,.6],[-12,15,-10,30,.4,11],[13,15,-10,20,.2,12]],
   tall:{look:[0,4,0],cam:[0,2,84],half:27,glow:[[0,-23,6,34,.6],[-9,13,-10,28,.4,11],[10,13,-10,19,.2,12]]}},
  qon:{cam:[4,-1,64],look:[3,-1,0],half:42,size:1.4,focus:[0,-4,-6],range:[48,105],glow:[[30,-15,-14,30,.55]],
@@ -653,6 +689,21 @@ function garment(n,f,tint){ptype=5;const m=F(n);for(let i=0;i<m;){const part=rnd
   else{const s=part<.82?-1:1,t=rnd(),th=rnd()<.7?Math.acos(rnd()*2-1)*(rnd()<.5?-1:1):rnd()*6.283,r=2.35-.2*t+.55*t*t,fold=Math.sin(th*4+t*9)*.32;const cx=4.6+t*8.8,cy=6.1-t*10.2-t*t*1.5,k=r+fold*(.4+t);
    x=s*(cx+Math.cos(th)*k*.77);y=cy+Math.cos(th)*k*.64;z=Math.sin(th)*k*.75*Math.min(1,.3+t*4);if(Math.abs(x)<6.1)continue;a=.2+.5*Math.pow(.5+.5*fold/.32,1.6);if(t>.965)edge=1;}
   if(z<0)a*=.35;const q=tint(x,y,z,edge?.9:a),p=f(x,y,z);put(p[0],p[1],p[2],q[0],q[1]);i++;}ptype=0;}
+
+// a surface of revolution: prof(v) is the radius at height v (0–1); fold adds soft pleats
+function lathe(x,y,z,prof,h,n,c,al,fold=0){for(let i=0;i<n;i++){const v=rnd(),a=rnd()*6.283,f=Math.sin(a*9+v*4)*.6+Math.sin(a*17-v*7)*.4,r=prof(v)*(1+fold*f);put(x+Math.cos(a)*r,y+v*h,z+Math.sin(a)*r,c,al*(.14+.86*Math.max(0,-Math.cos(a)*.6+Math.sin(a)*.65))*(fold?.6+.4*f+.2:1));}}
+// a sack of grain, open with a rolled rim or tied at the neck
+function sack(x,y,z,s,n,open){const c=[.9,.8,.66],H=(open?13:21)*s;ptype=5;
+ for(let i=0;i<n;i++){const v=rnd(),a=rnd()*6.283,w=v*H,wv=Math.sin(w*5.2/s)*Math.sin(a*42);let r=(open?8.9+2.6*Math.sin(Math.min(1,v*1.05)*2.7+.35):v<.78?9.6*Math.pow(Math.max(0,1-Math.pow(Math.abs(v-.34)/.52,2.6)),.5)+1.2:v<.84?1.9:1.9+(v-.84)*17)*s;
+  const fold=(open?.02+.03*(1-v):v>.6?.02+(v-.6)*.55:.025)*(Math.sin(a*7+v*2)+.6*Math.sin(a*13-v*3)),rim=open&&v>.94,rope=!open&&v>.77&&v<.85;if(rim)r+=.7*s;r*=1+fold;
+  put(x+Math.cos(a)*r,y+w,z+Math.sin(a)*r,rope?IV:c,(rim||rope?.9:.42+.3*wv+fold*3)*(.2+.8*Math.max(0,-Math.cos(a)*.55+Math.sin(a)*.7)));}ptype=0;}
+// a standing or walking camel with its load
+function camel(x,y,z,s,n,al,flip,k=0){const w=.55*Math.sin(k*2.1+.6),leg=(X,Z,d)=>[[X,5.6,Z,X+d*.6,3.1,Z,.72,.42],[X+d*.6,3.1,Z,X+d,.2,Z,.38,.26],[X+d,.2,Z,X+d+.45,.15,Z,.36,.3]];
+ solid([[-2.7,6.6,0,2.3,6.5,0,1.55,1.5],[-1,7.7,0,.6,7.8,0,1.2,1.1],[-.3,8.5,0,-.2,9.3,0,1,.4],[2.6,6.6,0,4.5,6.2,0,1.05,.74],[4.5,6.2,0,5.9,8,0,.72,.5],[5.9,8,0,6.2,9.9,0,.5,.46],[6.2,10.1,0,7.2,10,0,.58,.44],[7.2,9.9,0,8.1,9.5,0,.4,.28],[6,10.5,.3,5.7,11,.45,.16,.07],[6,10.5,-.3,5.7,11,-.45,.16,.07],[-3.9,7,0,-4.6,4.8,0,.14,.2],
+  ...leg(2.3,.8,w),...leg(2,-.8,-w),...leg(-2.8,.8,-w*.8),...leg(-3,-.8,w*.8)],[x,y,z],F(n*.7),[1,.9,.74],al,s,flip);
+ solid([[-1.7,6.7,1.9,.9,6.7,1.9,1.15,1.1],[-1.7,6.7,-1.9,.9,6.7,-1.9,1.15,1.1]],[x,y,z],F(n*.2),[.86,.62,.5],al,s,flip);
+ for(let i=0,m=F(n*.1);i<m;i++){const u=rnd()*2-1,v=rnd();put(x+flip*s*(-.4+u*2.1+Math.sin(v*9)*.05),y+s*(8.9-v*3.2),z+s*(1.1+Math.sin(v*2.2)*1.95),v>.93||Math.abs(u)>.93?GOLD:[.86,.62,.5],al*(v>.93||Math.abs(u)>.93?.9:Math.sin(v*22)>.6?.7:.15));}}
+function column(x,z,G,h,n,c,al){for(let i=0;i<n;i++){const a=rnd()*6.283,k=rnd(),fl=.45+.55*Math.pow(Math.abs(Math.sin(a*6)),.6);let y,r;if(k<.8){y=rnd()*h;r=2.5;}else if(k<.9){const t=rnd();y=h+t*4;r=2.5+t*2.2;}else{y=rnd()*1.4;r=3.4;}put(x+Math.cos(a)*r,G+y,z+Math.sin(a)*r,c,(k<.8?.55*fl:.8)*al*(.35+.65*Math.max(0,Math.cos(a-(x>0?2.4:.7)))));}}
 
 const SCENE={
  // 12:4 — eleven stars, the sun and the moon come down toward one quiet light
@@ -773,7 +824,176 @@ const SCENE={
   // two rows of columns fading into the distance
   for(const s of[-1,1])for(let c=0;c<3;c++){const x=s*(tall?27+c*6:33+c*13),z=-20-c*(tall?14:9),al=1-c*.22;for(let i=0,n=F(.014);i<n;i++){const a=rnd()*6.283,k=rnd(),fl=.45+.55*Math.pow(Math.abs(Math.sin(a*6)),.6);let y,r;if(k<.8){y=rnd()*44;r=2.5;}else if(k<.9){const t=rnd();y=44+t*4;r=2.5+t*2.2;}else{y=rnd()*1.4;r=3.4;}put(x+Math.cos(a)*r,G+y,z+Math.sin(a)*r,warm,(k<.8?(.55*fl):.8)*al*(.35+.65*Math.max(0,Math.cos(a-(s>0?2.4:.7)))));}}
   // polished floor with rings that open out from the throne
-  ptype=0;for(let i=0,n=F(.17);i<n;i++){const ring=rnd()<.45,r=ring?27+Math.floor(rnd()*11)*7+gs()*.15:24+Math.pow(rnd(),.8)*85,a=rnd()*6.283;put(Math.cos(a)*r,G,tz+Math.sin(a)*r*.75,warm,(ring?.42:.14+rnd()*.2)*Math.max(.12,1.15-r/95));}}
+  ptype=0;for(let i=0,n=F(.17);i<n;i++){const ring=rnd()<.45,r=ring?27+Math.floor(rnd()*11)*7+gs()*.15:24+Math.pow(rnd(),.8)*85,a=rnd()*6.283;put(Math.cos(a)*r,G,tz+Math.sin(a)*r*.75,warm,(ring?.42:.14+rnd()*.2)*Math.max(.12,1.15-r/95));}},
+ // 12:13 — the father’s fear: two lights in the pasture, and far off, half in mist, the wolf he is afraid of
+ bori(){const G=-21,mx=tall?8:29,mz=-34,mh=tall?26:17,h0=hills(G,34),ty=(x,z)=>h0(x,z)+mh*Math.exp(-((x-mx)**2/(tall?260:420)+(z-mz)**2/260));
+  land(ty,.95,.33);
+  const COLD=[.66,.75,.9],top=ty(mx,mz),s0=wi,w=tall?1.45:1.75;
+  solid([[-3,4.4,0,1.7,4.5,0,1,1.45],[1.6,4.9,0,3.7,5.5,0,1.4,1.05],[3.7,5.6,0,4.7,5.3,0,1,.78],[4.8,5.1,0,6.7,4.4,0,.56,.3],[3.8,6.3,.5,3.5,7.3,.6,.34,.06],[3.8,6.3,-.5,3.5,7.3,-.6,.34,.06],[-3.4,4.5,0,-5,3.2,0,.45,.8],[-5,3.2,0,-6.2,1.1,0,.78,.14],
+   [2,3.8,.6,2.2,2,.6,.68,.32],[2.2,2,.6,2,.1,.6,.32,.26],[1.6,3.8,-.6,3,2,-.6,.66,.3],[3,2,-.6,3.4,.1,-.6,.3,.26],[-2.9,3.8,.6,-3.6,2.1,.6,.9,.34],[-3.6,2.1,.6,-3,.1,.6,.32,.26],[-3.1,3.8,-.6,-4.4,2.1,-.6,.9,.34],[-4.4,2.1,-.6,-4.3,.1,-.6,.32,.26]],[mx,top-.2,mz],F(.045),COLD,1.05,w,-1);
+  ptype=2;for(let j=0,n=F(.012);j<n;j++){const t=rnd();put(mx+4+t*24+gs(),top+2+rnd()*8*(1-t*.5),mz+gs()*2,COLD,.4*(1-t));}ptype=0;
+  move(s0,wi,1,[7,-3,-4]);mvT=[[1.5,10]];mvEnd=wi;
+  ptype=4;for(let i=0,n=F(.045);i<n;i++)put(-150+rnd()*300,top+gs()*2.6-1,mz+8+gs()*8,COLD,.1+rnd()*.2);ptype=0;
+  moonAt(tall?-9:4,tall?34:22,-46,4.6,.03,SIL);
+  // sheep
+  (tall?[[13,-2,1],[-4,-20,-1],[4,-13,1]]:[[14,2,1],[25,-6,-1],[2,-12,1],[-45,-3,1]]).forEach(([x,z,d])=>{const y=ty(x,z);solid([[-1.5,3,0,1.3,3.1,0,1.65,1.55],[2.1,4,0,3.1,3.6,0,.7,.5],[-1.4,1.8,.6,-1.4,.1,.6,.26,.2],[-1.2,1.8,-.6,-1.2,.1,-.6,.26,.2],[1.2,1.8,.6,1.2,.1,.6,.26,.2],[1.4,1.8,-.6,1.4,.1,-.6,.26,.2]],[x,y,z],F(.0085),IV,.8,1,d);
+   for(let i=0,n=F(.002);i<n;i++){const a=rnd()*6.283,u=rnd();put(x-d*.1+Math.cos(a)*(2.9-u),y+3+Math.sin(a)*1.75,z+1+rnd()*.7,W1,.55);}});
+  // the father, and the child close beside him
+  const ax=tall?-12:-28,bx=tall?-1:-13,fl=-20.8;light(ax,-10.5,8,7,.05,GOLD,fl);light(bx,-14.6,10,4.2,.028,WARM,fl);
+  ptype=3;for(let i=0,n=F(.012);i<n;i++){const t=rnd();put(ax+(bx-ax)*t+gs()*.12,-11-3.6*t+Math.sin(t*3.14)*4+gs()*.12,8+2*t,WARM,.5*Math.sin(t*3.14)+.08);}ptype=0;},
+ // 12:19 — a caravan stops at the well; what the bucket brings up is light
+ karvon(){const G=-21,wx=tall?0:-22,wz=8,h0=hills(G,40),ty=tall?(x,z)=>h0(x,z)+27*ease(-14,-62,z):(x,z)=>h0(x,z)+3*ease(-8,-30,z),st=[.95,.9,.8],wood=[.9,.8,.66];
+  land(ty,.9,.3);
+  // the stone rim
+  for(let i=0,n=F(.075);i<n;){const e=rnd(),a=rnd()*6.283;if(e<.72){const y=rnd()*7,row=Math.floor(y/2.33),vy=y/2.33-row,u=a/6.283*13+(row%2)*.5,fr=u-Math.floor(u);if((fr<.06||fr>.94||vy<.1||vy>.9)&&rnd()>.08)continue;const b=Math.sin(fr*3.14)*Math.sin(vy*3.14),r=8.6+b*.6;put(wx+Math.cos(a)*r,G+y,wz+Math.sin(a)*r,st,(.2+.6*b)*(.35+.65*Math.max(0,Math.cos(a-2)))*(.7+hsh(row*31+Math.floor(u))*.5));}
+   else{const r=7+rnd()*2.4;put(wx+Math.cos(a)*r,G+7.1,wz+Math.sin(a)*r,st,.35+rnd()*.4);}i++;}
+  // frame, wheel, rope
+  solid([[-9.6,0,0,-8.6,27,0,.6,.45],[9.6,0,0,8.6,27,0,.6,.45],[-11,26.4,0,11,26.4,0,.5,.5]],[wx,G,wz],F(.024),wood,.9);
+  for(let i=0,n=F(.007);i<n;i++){const a=rnd()*6.283,s=rnd()<.7;put(wx+Math.cos(a)*(s?2.1:rnd()*2),G+23.6+Math.sin(a)*(s?2.1:rnd()*2)*(s?1:.99),wz+(rnd()-.5)*.8,wood,s?.85:.18);}
+  const s0=wi,by=G+9.4;
+  for(let i=0,n=F(.01);i<n;i++){const t=rnd(),w=t*60+(i%3)*2.094;put(wx+Math.cos(w)*.16,by+9.4+t*(G+22-by-9.4),wz+Math.sin(w)*.16,WARM,.8);}
+  for(let i=0,n=F(.034);i<n;i++){const t=rnd(),a=rnd()*6.283,sv=(a/6.283*16)%1,hp=[.14,.86].some(h=>Math.abs(t-h)<.045),r=3+t*1.1+(hp?.14:0);put(wx+Math.cos(a)*r,by+t*5.4,wz+Math.sin(a)*r,wood,hp?.85:sv<.1?.18:.3+.35*Math.max(0,Math.cos(a-2)));}
+  for(const s of[-1,1])for(let i=0,n=F(.0022);i<n;i++){const t=rnd();put(wx+s*4.1*Math.cos(t*1.571),by+5.4+4*Math.sin(t*1.571),wz,WARM,.7);}
+  light(wx,by+6.6,wz,6.2,.055,WARM);
+  for(let i=0,n=F(.016);i<n;i++){const id=Math.floor(rnd()*26),a=id/26*3.14,t=Math.pow(rnd(),1.4),q=5+t*(9+hsh(id)*7);put(wx+Math.cos(a)*q,by+6+Math.sin(a)*q,wz-.5,WARM,.42*(1-t));}
+  move(s0,wi,1,[0,-9,0]);mvT=[[1,8]];
+  // the caravan
+  const s1=wi;(tall?[[-19,-46],[-3,-48],[13,-50],[29,-52]]:[[8,-14],[25.5,-18],[43,-22],[60.5,-27]]).forEach(([x,z],k)=>{const s=tall?1.12:1.3;camel(x,ty(x,z),z,s,.034,1-k*.13,-1,k);
+   if(k<3)for(let i=0,n=F(.0012);i<n;i++){const t=rnd();put(x+s*3.6+t*s*4,ty(x,z)+s*(7+t*1.3-Math.sin(t*3.14)*1.6),z-t*3,WARM,.4);}});
+  move(s1,wi,2,[16,0,-1]);mvT.push([.3,9]);mvEnd=wi;
+  for(let k=0;k<16;k++)star((hsh(k+3)*2-1)*(tall?30:66),14+hsh(k+31)*(tall?34:20),-48,.34+hsh(k+7)*.3,.0011,W1,.7);},
+ // 12:20 — a few counted coins in front; the light they were taken for goes on toward Egypt
+ baho(){const G=-21,gx=tall?0:20,gz=-52,h0=hills(G,58),ty=tall?(x,z)=>h0(x,z)+10*ease(0,-44,z):h0,sand=[1,.92,.78],gy=ty(gx,gz);land(ty,.8,.24);
+  // the gate of the city: two sloping towers with a doorway of light between them
+  const face=(cx,w0,w1,h,z,n,al)=>{for(let i=0;i<n;){const v=rnd(),w=w0+(w1-w0)*v,u=rnd()*2-1,y=v*h,row=Math.floor(y/2.6),vy=y/2.6-row,uu=u*w/5+(row%2)*.5,fr=uu-Math.floor(uu);let a=.12+.34*Math.sin(fr*3.14)*Math.sin(vy*3.14)*(.6+hsh(row*57+Math.floor(uu)*3+cx)*.7);if((fr<.07||vy<.12)&&rnd()>.1)continue;if(1-Math.abs(u)<.04)a=.75;if(v>.955)a=.8;else if(v>.93)a=.08;put(cx+u*w,gy+y,z+rnd()*.4,sand,a*al);i++;}};
+  const k=tall?.68:1;for(const s of[-1,1])face(gx+s*17*k,11.5*k,9.2*k,40*k,gz,F(.075),1);
+  face(gx,6.4*k,6.4*k,5*k,gz,0,1);for(let i=0,n=F(.008);i<n;i++)put(gx+(rnd()*2-1)*7*k,gy+(25+rnd()*4.6)*k,gz,sand,rnd()<.4?.7:.3);
+  ptype=3;for(let i=0,n=F(.03);i<n;i++){const y=Math.pow(rnd(),1.3)*24*k;put(gx+(rnd()*2-1)*5.2*k,gy+y,gz-2,GOLD,.55*(1-y/(30*k)));}
+  for(let i=0,n=F(.025);i<n;i++){const t=Math.pow(rnd(),1.3),z=gz+t*42,x=gx+(rnd()*2-1)*(5+t*8)*k;put(x,ty(x,z)+.3,z,GOLD,.45*(1-t)*(.4+.6*rnd()));}ptype=0;
+  for(const s of[-1,1]){const x=gx+s*(tall?24:36),z=gz+9,y=ty(x,z),h=(tall?25:36);for(let i=0,n=F(.012);i<n;i++){const v=rnd(),w=(1.9-v*.8)*k,q=rnd(),sd=q<.5?1:-1;const tip=v>.93?(1-v)/.07:1;put(x+(rnd()<.35?sd*w:(rnd()*2-1)*w)*tip,y+v*h,z+(rnd()*2-1)*w*tip,sand,v>.93?.9:.3+.35*(sd<0));}}
+  // the light on its way
+  const lx=tall?1:12,lz=-16,ly=ty(lx,lz)+8.6,s0=wi;light(lx,ly,lz,tall?6:7,.055,WARM,ty(lx,lz));
+  ptype=3;for(let i=0,n=F(.022);i<n;i++){const id=Math.floor(rnd()*22),t=Math.pow(rnd(),1.3),o=hsh(id)*2-1;put(lx-(gx-lx)*t*.8-t*9+o*t*2,ly+(hsh(id+9)*2-1)*(3+t*2)-t*3,lz+t*16,WARM,.42*(1-t));}ptype=0;
+  move(s0,wi,1,[-9,0,11]);mvT=[[.8,10]];mvEnd=wi;
+  // a low stone block with a cloth, a purse and the coins
+  const cx=tall?-4:-27,cz=tall?16:12,cy=tall?-15:-12.6,st=[.86,.84,.8];
+  for(let i=0,n=F(.045);i<n;i++){const e=rnd();if(e<.5){const x=rnd()*2-1,y=rnd();put(cx+x*13,G+y*(cy-G),cz+6,st,1-Math.abs(x)<.02||y>.96?.75:.1+.22*hsh(Math.floor(x*9)+Math.floor(y*5)*13));}else{const x=rnd()*2-1,z=rnd()*2-1,ed=1-Math.max(Math.abs(x),Math.abs(z))<.03;put(cx+x*13,cy,cz+z*6,st,ed?.7:.16);}}
+  ptype=5;for(let i=0,n=F(.026);i<n;i++){const x=rnd()*2-1,z=rnd()*2-1,d=Math.max(0,z*6-4.6),e=1-Math.max(Math.abs(x),Math.abs(z))<.04;put(cx-1+x*8.6,cy+.25+Math.sin(x*9+z*3)*.12-d*2.4,cz+Math.min(z*6,4.6)+1.6+Math.sin(x*11)*.3*d,[.72,.5,.44],e?.8:.2+.25*Math.pow(.5+.5*Math.sin(x*9+z*3),2));}ptype=0;
+  const coin=(x,z,k)=>{const R=1.75,c=Math.cos(.62+hsh(k)*.35),sn=Math.sin(.62+hsh(k)*.35),tw=(hsh(k+5)-.5)*.5;for(let i=0,n=F(.0017);i<n;i++){const a=rnd()*6.283,e=rnd(),q=e<.5?R:e<.72?R*.7:Math.sqrt(rnd())*R*.95,X=Math.cos(a)*q,Y=Math.sin(a)*q;put(x+X,cy+.4+R*sn+Y*sn+X*tw*.4,z-Y*c,[.86,.9,.96],e<.5?.85:e<.72?.4:.2);}};
+  [[-8.4,1],[-4.4,-1.6],[-4.6,3],[-.4,.6],[3.2,-2.2],[3.6,2.6],[-8.8,5.4],[-.6,5]].forEach(([x,z],k)=>coin(cx+x,cz+z,k));
+  lathe(cx+9,cy+.2,cz-.4,v=>v<.7?3.3*Math.sin(Math.min(1,v/.7*.86+.14)*3.0):v<.78?.9:.9+(v-.78)*7,7,F(.02),[.86,.66,.5],1,.12);},
+ // 12:23 — every door is shut, yet the light rises: his refuge is with Allah
+ eshik(){const G=-21,X=tall?21:36,H=tall?56:44,Z0=22,Z1=-52,wl=[.92,.9,.88],wd=[1,.87,.7],gl=Math.hypot;
+  const wall=(L,H,n,at,skip)=>{for(let i=0;i<n;){const u=rnd()*L,y=rnd()*H;if(skip(u,y))continue;const row=Math.floor(y/5),vy=y/5-row,q=u/9+(row%2)*.5,fr=q-Math.floor(q);if((fr<.04||vy<.07)&&rnd()>.06)continue;at(u,y,.07+.2*Math.sin(fr*3.14)*Math.sin(vy*3.14)*(.5+hsh(row*43+Math.floor(q))));i++;}};
+  const door=(w,h,n,at)=>{for(let i=0;i<n;i++){const e=rnd();if(e<.24){const s=rnd();let u,y;if(s<.72){u=(s<.36?-1:1)*(w+rnd()*1.5);y=rnd()*h;}else{u=(rnd()*2-1)*(w+1.5);y=h+rnd()*1.7;}at(u,y,.9,.8);}
+    else if(e<.8){const u=(rnd()*2-1)*w,y=rnd()*h,pl=((u+w)/w*4)%1,mid=Math.abs(u)<.16;at(u,y,.1,mid?.02:pl<.07?.05:.2+.16*Math.sin(y*1.2+Math.floor((u+w)/w*4)*2)**2);}
+    else if(e<.93){const b=rnd()<.5?h*.24:h*.78;at((rnd()*2-1)*w*.96,b+(rnd()-.5)*1.5,.4,.55);}
+    else at((rnd()*2-1)*w*.62,h*.5+(rnd()-.5)*1.3,1.1,1);}};
+  const zs=tall?[4,-18,-40]:[2,-19,-40],dw=tall?6:6.6,dh=tall?30:27;
+  for(const s of[-1,1]){wall(Z0-Z1,H,F(.1),(u,y,a)=>put(s*X,G+y,Z1+u,wl,a*1.15),(u,y)=>y<dh+1.7&&zs.some(z=>Math.abs(Z1+u-z)<dw+1.5));for(const z of zs)door(dw,dh,F(.034),(u,y,d,a)=>put(s*(X-d),G+y,z+u,wd,a));}
+  wall(2*X,H,F(.05),(u,y,a)=>put(u-X,G+y,Z1,wl,a),(u,y)=>Math.abs(u-X)<11.5&&y<34);door(10,32,F(.055),(u,y,d,a)=>put(u,G+y,Z1+d,wd,a));
+  for(let i=0,n=F(.11);i<n;){const x=(rnd()*2-1)*X,z=Z1+rnd()*(Z0-Z1+16),a=x/8,b=z/8,fa=a-Math.floor(a),fb=b-Math.floor(b);if((fa<.05||fb<.05)&&rnd()>.07)continue;put(x,G,z,wl,(.07+.17*hsh(Math.floor(a)*17+Math.floor(b)*5))*Math.max(.4,1.5-gl(x,z)/34));i++;}
+  light(0,-9.4,0,7.4,.06,WARM,G);
+  // rays: straight up, past the walls
+  ptype=3;for(let i=0,n=F(.075);i<n;i++){const id=Math.floor(rnd()*30),o=hsh(id)*2-1,t=Math.pow(rnd(),1.15);put(o*(2.4+t*(tall?6:9))+gs()*.14,-6+t*(tall?58:46),(hsh(id+50)*2-1)*(2+t*6),WARM,.6*(1-t*.85));}ptype=0;},
+ // 12:42 — the forgotten years: moon after moon passes over one lit window
+ yillar(){const G=-22,bw=tall?16:21,bh=27,z0=-6,wy=G+13,st=[.88,.89,.92];land(hills(G,30),.85,.27);
+  for(let i=0,n=F(.2);i<n;){const f=rnd()<.78,u=f?(rnd()*2-1)*bw:rnd()*20,y=rnd()*(bh+3),row=Math.floor(y/3),vy=y/3-row,q=(u+80)/6.4+(row%2)*.5,fr=q-Math.floor(q),c=Math.floor((u+80)/3.2);if(y>bh&&(!f||c%2))continue;if(f&&Math.abs(u)<4.3&&Math.abs(G+y-wy)<5.2)continue;if((fr<.05||vy<.08)&&rnd()>.06)continue;
+   const b=Math.sin(fr*3.14)*Math.sin(vy*3.14),d=Math.hypot(u,G+y-wy);let a=(.1+.38*b*(.45+hsh(row*71+Math.floor(q))*.8))*(f?1+1.1*Math.max(0,1-d/15):.6);if(f&&bw-Math.abs(u)<.4)a=.6;put(f?u:bw,G+y,f?z0+b*.7:z0-u,f&&d<13&&rnd()<.8-d/17?WARM:st,a);i++;}
+  for(let i=0,n=F(.014);i<n;i++){const s=rnd()*4,o=rnd()*.8;let x,y;if(s<2){x=(s<1?-1:1)*(4.2+o);y=(rnd()*2-1)*5.8;}else{x=(rnd()*2-1)*5;y=(s<3?-1:1)*(5.1+o);}put(x,wy+y,z0+1,WARM,.85);}
+  for(let b=-1;b<=1;b++)solid([[b*2.1,wy-5,z0+.9,b*2.1,wy+5,z0+.9,.26,.26]],[0,0,0],F(.0032),W1,1);
+  light(0,wy,z0-2.4,4.6,.04,WARM);
+  ptype=3;for(let i=0,n=F(.045);i<n;i++){const t=Math.pow(rnd(),1.2),w=(rnd()*2-1);if(Math.abs(Math.abs(w)-.33)<.05)continue;put(w*(4+t*11),wy+(1-t)*4.4*(rnd()*2-1)-t*(wy-G-.3),z0+1+t*26,WARM,.42*(1-t*.8)*rnd());}ptype=0;
+  // the phases, one after another
+  mvT=[];const K=9,aw=tall?23:49,ah=tall?46:32,cy=tall?-7:-11;for(let i=0,n=F(.02);i<n;i++){const a=rnd()*3.14;put(Math.cos(a)*aw,cy+Math.sin(a)*ah,-14,SIL,.3*Math.sin(a)+.05);}
+  const s1=wi;for(let k=0;k<K;k++){const a=3.1416*(.95-.9*k/(K-1)),x=Math.cos(a)*aw,y=cy+Math.sin(a)*ah,ph=k/(K-1),r=tall?3.2:3.9,s0=wi,lit=Math.cos(ph*6.283),wax=ph<.5;
+   for(let i=0,n=F(.015);i<n;){const q=Math.sqrt(rnd())*r,b=rnd()*6.283,px=Math.cos(b)*q,py=Math.sin(b)*q,edge=Math.sqrt(Math.max(0,r*r-py*py)),on=wax?px>lit*edge:px<-lit*edge;if(!on&&rnd()<.9)continue;if(on&&rnd()>.62+.38*(q/r))continue;put(x+px,y+py,-14+Math.sqrt(Math.max(0,r*r-q*q))*.4,SIL,on?.55+.4*hsh(Math.floor(px*1.6)+Math.floor(py*1.6)*9):.14);i++;}
+   mvT.push([.6+k*.55,5+k*.55]);move(s0,wi,k+1,[-(aw*.2),-3,0]);}mvEnd=wi;},
+ // 12:47 — seven years of sowing: the harvest is stored in its ear
+ hosil(){const G=-21,h0=hills(G,44),ty=(x,z)=>h0(x,z)+(tall?13:7)*ease(-6,-50,z),mud=[1,.86,.66],WH=[.98,.82,.5];land(ty,.8,.24);
+  sunAt(tall?-9:-34,tall?37:21,-62,tall?5.4:6.6,.06,GOLD);
+  // seven granaries
+  (tall?[[-17,-20],[1,-18],[19,-21],[-9,-36],[10,-37],[-20,-52],[1,-54]]:[[-46,-24],[-27,-18],[-8,-22],[11,-17],[30,-21],[49,-26],[20,-42]]).forEach(([x,z],k)=>{const s=(tall?.82:1)*(.94+hsh(k)*.14),y=ty(x,z),R=8*s,H=21*s,n=F(.033);
+   for(let i=0;i<n;){const v=rnd(),a=rnd()*6.283,r=R*Math.pow(Math.max(0,1-Math.pow(v,2.1)),.6),row=Math.floor(v*13),vv=v*13-row,q=a/6.283*18+(row%2)*.5,fr=q-Math.floor(q);if((vv<.1||fr<.05)&&rnd()>.15)continue;const fx=Math.cos(a)*r,fz=Math.sin(a)*r,dr=fz>0&&Math.abs(fx)<1.9*s&&v*H<6.4*s&&v*H>1.2;const lt=.16+.84*Math.max(0,-Math.cos(a)*.62+Math.sin(a)*.5+v*.3);put(x+fx,y+v*H,z+fz,mud,dr?.05:lt*(.45+hsh(row*19+Math.floor(q)+k)*.4));i++;}
+   for(let i=0,m=F(.0022);i<m;i++){const u=rnd()*2-1,e=rnd();put(x+(e<.6?Math.sign(u)*2*s:u*2*s),y+(e<.6?1.2+rnd()*5.2*s:e<.8?1.2:6.4*s),z+R*.99,WH,.85);}
+   for(let i=0,m=F(.0016);i<m;i++){const a=rnd()*6.283;put(x+Math.cos(a)*1.5*s,y+H*(.985+rnd()*.03),z+Math.sin(a)*1.5*s,mud,.8);}});
+  // bound sheaves
+  const sh=(x,z,s)=>{const y=ty(x,z);ptype=5;for(let i=0,n=F(.012);i<n;i++){const id=Math.floor(rnd()*46),a=id*2.4,q=Math.sqrt(hsh(id)),t=rnd(),w=t<.5?1.25-.5*t*2*.62:.94+(t-.5)*3.2,r=q*w*1.7*s,top=t>.74;put(x+Math.cos(a)*r+(top?gs()*.22:0),y+t*9.4*s*(1-q*q*.12),z+Math.sin(a)*r+(top?gs()*.22:0),WH,(top?.85:.4)*(.5+.5*Math.max(0,-Math.cos(a)*.5+Math.sin(a)*.6+.3)));}ptype=0;for(let i=0,n=F(.0012);i<n;i++){const a=rnd()*6.283;put(x+Math.cos(a)*1.72*s,y+4.6*s+rnd()*.5,z+Math.sin(a)*1.72*s,IV,.9);}};
+  (tall?[[-13,1,1],[-4,-3,.9],[8,0,1],[17,-4,.9]]:[[-38,-3,1.05],[-30,1,1],[-1,-3,1],[22,0,1.05],[29,-4,.95],[42,-2,1.05]]).forEach(q=>sh(...q));
+  // the field in front, still standing in its ears
+  ptype=5;const E=tall?46:92,s0=wi;for(let k=0;k<E;k++){const row=k%4,x=(tall?27:62)*((k+.5)/E*2-1)+(hsh(k)-.5)*2.4,z=11+row*5.2+hsh(k+20)*2,y=ty(x,z),h=7.4+hsh(k+40)*2.6,b=.8+hsh(k+60)*1.2,at=t=>[x+b*t*t*t,y+h*t-t**6*.4];
+   for(let i=0,n=F(tall?.0011:.0006);i<n;i++){const p=at(rnd());put(p[0]+gs()*.05,p[1],z,WH,.42);}
+   for(let i=0,n=F(tall?.0036:.002);i<n;i++){const g=Math.floor(rnd()*15),d=g%2?1:-1,p=at(.68+g*.022),t=rnd(),w=Math.sin(t*3.14)*(rnd()*2-1)*.16;put(p[0]+d*(.1+t*.62)+w,p[1]+t*.72-w*d*.6,z+gs()*.12,WH,.3+.5*t);}
+   for(let i=0,n=F(tall?.0018:.0011);i<n;i++){const g=Math.floor(rnd()*15),d=g%2?1:-1,p=at(.7+g*.022),t=rnd();put(p[0]+d*(.5+t*1.1),p[1]+.6+t*2.9,z,WH,.34*(1-t));}}ptype=0;
+  move(s0,wi,1,[0,-7,0]);mvT=[[.6,8]];mvEnd=wi;},
+ // 12:58 — ten travellers enter; he knows them, they do not know him: the threads of light fade before they arrive
+ akalar(){const G=-22,warm=[1,.92,.76],dx=tall?0:27,dz=tall?-22:-8,dy=tall?5:0;
+  for(let i=0,n=F(.17);i<n;){const x=(rnd()*2-1)*(tall?46:88),z=-46+rnd()*82,a=x/9,b=z/9,fa=a-Math.floor(a),fb=b-Math.floor(b);if((fa<.04||fb<.04)&&rnd()>.08)continue;put(x,G,z,warm,(.06+.2*hsh(Math.floor(a)*13+Math.floor(b)*7))*Math.max(.3,1.4-Math.hypot(x-dx,z-dz)/62));i++;}
+  for(let c=0;c<(tall?4:7);c++)column(tall?[-31,31,-24,24][c]:-63+c*21,tall?[-14,-14,-40,-40][c]:-34,G,tall?58:44,F(.019),warm,tall&&c<2?.8:.65);
+  // hangings of light cloth between the far columns
+  ptype=5;for(let i=0,n=F(.06);i<n;i++){const c=Math.floor(rnd()*(tall?1:6)),u=rnd(),x0=tall?-20:-63+c*21+3,w=tall?40:15,sg=Math.sin(u*3.14),y=G+(tall?56:42)-rnd()*(5+4*(1-sg))-sg*7,f=Math.sin(u*46+y*.2);put(x0+u*w,y,-35+f*.6,GOLD,.1+.34*Math.pow(.5+.5*f,2));}ptype=0;
+  // the raised place
+  for(let k=0;k<4;k++){const R=19-k*3.6,y=G+(k+1)*(2+dy*.4);for(let i=0,m=F(.02-k*.003);i<m;i++){const a=rnd()*6.283,e=rnd(),hh=2+dy*.4;if(e<.4)put(dx+Math.cos(a)*R,y,dz+Math.sin(a)*R*.62,warm,.85);else if(e<.7)put(dx+Math.cos(a)*R,y-rnd()*hh,dz+Math.sin(a)*R*.62,warm,.26);else{const r=R-rnd()*3.6;put(dx+Math.cos(a)*r,y,dz+Math.sin(a)*r*.62,warm,.2);}}}
+  const ly=G+4*(2+dy*.4)+8;light(dx,ly,dz,7.4,.06,WARM);
+  // sacks of grain kept beside it
+  (tall?[[-19,-12,1],[19,-12,1],[-15,-5,.8]]:[[54,-12,1.1],[64,-15,1.15],[62,-3,.95]]).forEach(([x,z,s],k)=>sack(x,G,z,s*.62,F(.016),k%2===0));
+  // ten lights, coming in from the far side
+  mvT=[[1.2,11]];const L=[];for(let k=0;k<10;k++)L.push(tall?[(k%2?1:-1)*(5.5+(k>>1)*.9)+(k%2?1.5:0),-1+(k>>1)*8]:[2-k*6.3,9+(k%2?-5.5:3)+k*.35]);
+  L.forEach(([x,z],k)=>{const s0=wi,DC=[.72,.78,.86];light(x,G+4.2,z,2.9,.0105,DC,G);move(s0,wi,1,tall?[0,0,22]:[-30,0,2]);
+   ptype=3;for(let i=0,n=F(.0042);i<n;i++){const t=Math.pow(rnd(),1.1)*.8,X=dx+(x-dx)*t,Y=ly+(G+4.2-ly)*t+Math.sin(t*3.14)*6;put(X+gs()*.09,Y+gs()*.09,dz+(z-dz)*t,WARM,.8*Math.pow(1-t/.82,1.2));}ptype=0;});
+  mvEnd=wi;},
+ // 12:72 — the king’s cup, found among the grain
+ idish(){const G=-21,h0=hills(G,40),ty=h0,cx=tall?0:-4,cz=6,s=tall?1.12:1.05;land(ty,.8,.25);
+  // the open sack
+  const m0=G+12.6*s;sack(cx,G,cz,s,F(.12),true);
+  for(let i=0,n=F(.045);i<n;i++){const a=rnd()*6.283,q=Math.sqrt(rnd());put(cx+Math.cos(a)*q*8.7*s,m0+(1-q*q)*2.4*s+rnd()*.3,cz+Math.sin(a)*q*8.7*s,[1,.84,.52],.3+.55*rnd());}
+  for(let i=0,n=F(.012);i<n;i++){const a=.5+rnd()*1.9,q=Math.pow(rnd(),.7)*9;put(cx+Math.cos(a)*(11*s+q),G+.3+rnd()*.5*(1-q/9),cz+Math.sin(a)*(11*s+q)*.8,[1,.84,.52],.75*(1-q/11));}
+  // the cup
+  const s0=wi,cH=17.5*s,prof=v=>v<.05?4.1:v<.13?4.1-(v-.05)/.08*3.1:v<.4?(Math.abs(v-.27)<.035?1.75:.85+Math.abs(v-.27)*1.6):v<.5?1.1+(v-.4)*28:v<.96?3.9+Math.sin((v-.5)/.46*2.6)*1.5+(v-.5)*1.6:5.7;
+  for(let i=0,n=F(.13);i<n;){const v=rnd()<.1?.97+rnd()*.03:rnd(),a=rnd()*6.283,r=prof(v)*s;if(rnd()>.25+r/(6*s))continue;let al=.12+.88*Math.pow(Math.max(0,Math.cos(a-2.25)),1.5)+.35*Math.pow(Math.max(0,Math.cos(a-.55)),6),c=GOLD;
+   const band=[.555,.88].some(b=>Math.abs(v-b)<.012);if(v>.965||band)al=Math.max(al,.8);else if(v>.6&&v<.84){const g=(a/6.283*14)%1,d=Math.hypot((g-.5)*1.5,(v-.72)*6);if(d<.18){c=[.62,.86,.8];al+=.4;}else if(d<.27)al*=.2;else if(d<.34)al+=.35;}else if(v>.5&&v<.55)al*=.7+.6*Math.abs(Math.sin(a*14));
+   put(cx+Math.cos(a)*r,m0-1.5*s+v*cH,cz+Math.sin(a)*r,c,Math.min(1,al));i++;}
+  ptype=6;for(let i=0,n=F(.02);i<n;i++){const id=Math.floor(rnd()*30),a=id/30*3.14,t=Math.pow(rnd(),1.4),q=8+t*(9+hsh(id)*8);put(cx+Math.cos(a)*q*s,m0+11*s+Math.sin(a)*q*s,cz-2,GOLD,.32*(1-t));}ptype=0;
+  move(s0,wi,1,[0,-11,0]);mvT=[[1.4,9]];mvEnd=wi;
+  // the other loads, tied, and a camel waiting
+  (tall?[[-21,-10,.8],[20,-8,.85],[-9,-24,.8],[11,-26,.85]]:[[-33,-2,.95],[-50,-10,.9],[22,-2,.9],[-19,-18,.85]]).forEach(([x,z,k],i)=>sack(x,ty(x,z),z,k,F(.04),false));
+  const kx=tall?10:42,kz=tall?-62:-20,ks=tall?1.9:1.75;camel(kx,ty(kx,kz)+(tall?12:0),kz,ks,.06,.75,-1,1);if(tall)camel(-18,ty(-18,-66)+12,-66,1.8,.05,.6,-1,2);
+  for(let k=0;k<12;k++)star((hsh(k+13)*2-1)*(tall?30:64),(tall?26:15)+hsh(k+41)*18,-46,.3+hsh(k+7)*.3,.0011,W1,.65);},
+ // 12:84 — the father’s grief: his light behind a white veil, and far beyond the horizon a light he cannot see but has not given up
+ soginch(){const G=-21,h0=hills(G,34),lx=tall?3:4,ty=tall?(x,z)=>h0(x,z)+11*ease(-10,-70,z):h0;land(ty,.85,.28);
+  // an old bare tree
+  const tx=tall?-8:-22,tz=-4,bark=[.86,.84,.82],seg=(a,b,ra,rb,n)=>{for(let i=0;i<n;i++){const t=rnd(),q=rnd()*6.283,r=ra+(rb-ra)*t,g=Math.sin(q*5+t*3)*.12*r;put(a[0]+(b[0]-a[0])*t+Math.cos(q)*(r+g),a[1]+(b[1]-a[1])*t+Math.sin(q*2)*.1*r,a[2]+(b[2]-a[2])*t+Math.sin(q)*(r+g),bark,.14+.7*Math.pow(Math.max(0,Math.cos(q-.7)),1.4));}};
+  let sd=5;const rr=()=>hsh(sd++),grow=(p,d,len,r,k)=>{const b=[p[0]+d[0]*len,p[1]+d[1]*len,p[2]+d[2]*len];seg(p,b,r,r*.72,Math.max(3,F(.0011*Math.pow(len*r+.35,.8)*(tall?.8:1))));if(!k)return;const m=k>5?2:rr()<.35?3:2;for(let i=0;i<m;i++){const sp=.5+rr()*.35,s=i?-1:1,nx=d[0]+s*sp*(i>1?.2:1)+(d[0]>0?.1:-.1),ny=d[1]*.85+(rr()-.42)*.5+.1,nz=d[2]+(rr()-.5)*1,l=Math.hypot(nx,ny,nz);grow(b,[nx/l,ny/l,nz/l],len*(.68+rr()*.16),r*.66,k-1);}};
+  grow([tx,ty(tx,tz)-.5,tz],[.12,.99,0],tall?8.8:10.5,1.9,6);
+  for(let i=0,n=F(.012);i<n;i++){const id=Math.floor(rnd()*9),a=id/9*6.283,t=rnd();put(tx+Math.cos(a+t*.4)*(1.5+t*6),ty(tx,tz)+1.4*(1-t)*(1-t),tz+Math.sin(a+t*.4)*(1.5+t*6),bark,.5*(1-t));}
+  // the last leaves on the ground
+  ptype=5;for(let k=0;k<26;k++){const x=tx+(hsh(k)*2-1)*24,z=tz+(hsh(k+9)*2-1)*18,y=ty(x,z)+.25,a=hsh(k+3)*6.283;for(let i=0,n=F(.0004);i<n;i++){const t=rnd()*2-1,w=(1-t*t)*(rnd()*2-1)*.42;put(x+Math.cos(a)*t-Math.sin(a)*w,y+Math.abs(t)*.25,z+Math.sin(a)*t+Math.cos(a)*w,[.86,.68,.44],.7);}}ptype=0;
+  light(lx,-11.6,8,6.6,.05,[1,.9,.72],G);
+  // the veil
+  const s0=wi;ptype=5;for(let k=0;k<4;k++)for(let i=0,n=F(.034);i<n;i++){const t=rnd(),x=lx+(t*2-1)*(tall?22:30),w=Math.sin(x*.13+k*1.7)*2.2+Math.sin(x*.29-k)*1,y=-13+k*3.4+w+gs()*(1.1+k*.25),f=Math.pow(Math.sin(t*3.14),1.4);put(x,y,12+k*1.6+Math.sin(x*.2+k)*1.5,W1,(.1+.26*rnd())*f);}ptype=0;
+  move(s0,wi,1,(x,y)=>[(x-lx)*.7,3,2]);mvT=[[1,11]];mvEnd=wi;
+  // far away
+  const fx=tall?13:52,fz=-74,fy=ty(fx,fz)+4;star(fx,fy,fz,1.5,.011,GOLD,1);
+  ptype=3;for(let i=0,n=F(.014);i<n;i++){const t=rnd();put(lx+(fx-lx)*t+gs()*.12,-10+(fy+10)*t+Math.sin(t*3.14)*(tall?13:9)+gs()*.12,8+(fz-8)*t,GOLD,.24*Math.pow(t,1.2)+.03);}ptype=0;
+  ptype=4;for(let i=0,n=F(.02);i<n;i++)put(-150+rnd()*300,-19+Math.pow(rnd(),1.5)*14,-50+rnd()*70,W1,.08+rnd()*.16);ptype=0;},
+ // 12:92 — no blame today: around the light the bare ground comes into flower, ring after ring
+ kechirim(){const G=-21,cz=-4,h0=hills(G,46),ty=(x,z)=>h0(x,z)+(tall?9*ease(-4,-46,z):0),lx=0;land(ty,.62,.24);
+  // dawn along the horizon
+  const Wd=tall?44:76,dy=tall?-12:-20;for(let i=0,n=F(.075);i<n;i++){const q=Math.pow(rnd(),.8),a=rnd()*3.14;put(Math.cos(a)*q*Wd,dy+Math.sin(a)*q*24,-72,rnd()<.5?GOLD:[1,.78,.66],.4*Math.pow(1-q,1.4)*(.4+.6*rnd()));}
+  light(lx,-10,cz,7.6,.06,WARM,ty(lx,cz));
+  // those who asked: ten lights, and the youngest beside him. They turn from grey to gold
+  const s9=wi;for(let k=0;k<10;k++){const a=3.1416*(.04+.92*k/9),R=tall?18:31,x=Math.cos(a)*R,z=cz+Math.sin(a)*(tall?25:17);light(x,ty(x,z)+3.8,z,2.8,.0098,GOLD,ty(x,z));}
+  light(tall?9:12,-15.4,cz+1,3.4,.018,WARM,G);
+  // flowers
+  mvT=[];const PK=[[1,.93,.88],[1,.8,.76],[.96,.86,1],[1,.9,.66]],RN=tall?6:7;
+  for(let r=0;r<RN;r++){const R=11+r*(tall?6:7),cnt=Math.round((tall?6:9)+r*(tall?3.4:5)),s0=wi;mvT.push([.8+r*1.1,5.5+r*1.1]);
+   for(let k=0;k<cnt;k++){const id=r*50+k,a=(k+hsh(id)*.7)/cnt*6.283+r,x=Math.cos(a)*(R+hsh(id+3)*4),z=cz+Math.sin(a)*(R+hsh(id+5)*4)*.72;if(z>30||z<-60)continue;const y=ty(x,z),h=2+hsh(id+7)*2.6,sz=1.15+hsh(id+11)*.85,c=PK[Math.floor(hsh(id+13)*4)],tl=.72+hsh(id+17)*.26,ta=hsh(id+19)*1.2-.6,bx=x+ta*h*.3,by=y+h,pn=5+(id%2);ptype=5;
+    for(let i=0,n=F(.00032);i<n;i++){const t=rnd();put(x+ta*h*.3*t*t,y+h*t,z,SAGE,.55);}
+    for(let i=0,n=F(.0003);i<n;i++){const t=rnd(),s=rnd()<.5?-1:1;put(x+s*Math.sin(t*3.14)*.25+s*t*1.1,y+h*(.2+t*.4),z,SAGE,.45);}
+    for(let i=0,n=F(tall?.002:.00125);i<n;i++){const p=Math.floor(rnd()*pn),t=Math.sqrt(rnd()),w=(rnd()*2-1),b=p/pn*6.283+w*.52*Math.sin(Math.min(1,t*1.15)*3.0),q=t*1.7*sz,X=Math.cos(b)*q,Y=Math.sin(b)*q,lf=.45*t*t*sz;put(bx+X,by+Y*tl+lf,z+Y*(1-tl)+lf*.4,c,.3+.6*(t>.86||Math.abs(w)<.1?1:.35+.4*rnd()));}
+    for(let i=0,n=F(.0003);i<n;i++)put(bx+gs()*.3*sz,by+gs()*.24*sz+.1,z+.3,GOLD,1);}
+   move(s0,wi,r+1,[0,-6.5,0]);}
+  mvEnd=wi;ptype=2;for(let i=0,n=F(.02);i<n;i++){const a=rnd()*6.283,q=8+rnd()*34;put(Math.cos(a)*q,-18+Math.pow(rnd(),1.6)*30,cz+Math.sin(a)*q*.6,WARM,.15+rnd()*.4);}ptype=0;}
 };
 const scn=id=>tall?{...SCN[id],...SCN[id].tall}:SCN[id];
 function placeScene(){const id=EV[curMoon].id,as=innerWidth/innerHeight,T=Math.tan(27.5*Math.PI/180);
@@ -787,7 +1007,7 @@ function placeScene(){const id=EV[curMoon].id,as=innerWidth/innerHeight,T=Math.t
 const glows=[];for(const id in SCN)for(const [i,[x,y,z,s,op,g]] of SCN[id].glow.entries()){const h=new THREE.Sprite(halo.material.clone());h.position.set(x,y,z);h.scale.set(s,s,1);h.visible=false;h.userData={id,op,g,y,i};grp.add(h);glows.push(h);}
 // a still, soft light around the planet whose story is open, so a visitor sees where to begin
 const lamp=new THREE.Sprite(halo.material.clone());lamp.material.color.setRGB(.86,.97,.87);lamp.material.opacity=0;lamp.scale.set(58,58,1);lamp.visible=false;grp.add(lamp);
-const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;if(tall)return{x:Math.cos(a)*23,y:-Math.sin(a)*23,z:Math.sin(a)*24};if(low)return{x:Math.cos(a)*47,y:-Math.sin(a)*13,z:Math.sin(a)*24};const x=Math.cos(a)*36,z=Math.sin(a)*36;return{x,y:Math.sin(a)*7,z};};
+const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;if(tall)return{x:Math.cos(a)*23,y:-Math.sin(a)*23,z:Math.sin(a)*24};if(low)return{x:Math.cos(a)*47,y:-Math.sin(a)*13,z:Math.sin(a)*24};return{x:Math.cos(a)*49,y:-Math.sin(a)*14,z:Math.sin(a)*34};};
 // upright: the ring of moons is centred in the space left under the title
 const planetCam=()=>{U.uFar.value=tall?260:200;if(!tall){tcP.set(0,12,88);tcL.set(0,0,0);return;}
  const T=Math.tan(27.5*Math.PI/180),h=innerHeight,D=Math.max(88,29*h/(T*innerWidth),37*h/(T*(h-235)));tcP.set(0,14,D);tcL.set(0,2*T*D*((205+h-66)/2/h-.5),0);};
@@ -800,7 +1020,7 @@ const show=(...on)=>{for(const k in layers)layers[k].classList.toggle('on',on.in
 let flowT=0,dofT=0,sizeT=1;
 function go(s,sp=1.6){state=s;speed=sp;ptype=0;if(N>QN[q]){N=QN[q];geo.setDrawRange(0,N);}G[s]();ptype=0;aTy.needsUpdate=true;const t=s==='tunnel';flowT=t?1:0;dofT=0;sizeT=t?.6:1;save();}
 /* remember where the visitor is, so a reload or an update returns to the same place */
-const SK='atlas.place.v1';let restoring=false,view='G';
+const SK='atlas.place.v2';let restoring=false,view='G';
 function save(){if(restoring||!['galaxy','planet','story','ending'].includes(state))return;const o={s:state,sel,m:curMoon,a:typeof curAudio!=='undefined'&&curAudio,v:view,t:Date.now()};
  try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){}
  try{const h=o.s==='galaxy'?(o.v==='L'?'royxat':'galaktika'):o.s==='planet'?'p/'+o.sel:o.s==='ending'?'y/'+o.sel:(o.a?'a/':'s/')+o.sel+'/'+EV[o.m].id;history.replaceState(null,'','#'+h);}catch(e){}}
@@ -866,8 +1086,22 @@ function setView(v){view=v;save();$('vG').classList.toggle('sel',v==='G');$('vL'
 $('vG').onclick=()=>{focus=false;if(tall)rotT=0;setView('G');if(state==='planet')$('toGal').onclick();};$('vL').onclick=()=>setView('L');
 
 /* planet */
-$('mlabels').innerHTML=EV.map((e,i)=>`<button class="ml" data-m="${i}">${String(i+1).padStart(2,'0')} · ${e.t}</button>`).join('');
-const mlEls=[...$('mlabels').children];
+$('mlabels').innerHTML=EV.map((e,i)=>`<button class="ml" data-m="${i}">${String(i+1).padStart(2,'0')}<span> · ${e.t}</span></button>`).join('');
+const mlEls=[...$('mlabels').children],mlW=[],mlRow=new Float32Array(EV.length);
+const mlMeasure=()=>mlEls.forEach((l,m)=>{const s=l.lastElementChild.offsetWidth;mlW[m]=[l.offsetWidth,s];});
+// the names nearest to the visitor come first; a name with no room steps down a line, and if that is taken too only its number stays
+function mlPlace(){if(!mlW.length||!mlW[0][0])mlMeasure();const H=mlEls[0].offsetHeight*(tall||low?.5:.78),took=[];
+ const S=EV.map((e,m)=>{const c=moonPos(m),p=scr(c.x,c.y,c.z),q=scr(c.x,c.y+2.6,c.z),r=Math.abs(q.y-p.y),up=(tall||low)&&c.y>0;if(mVis[m]>.25)took.push([p.x-r*.7,p.y-r*.7,p.x+r*.7,p.y+r*.7,m]);
+   return{m,up,x:p.x,y:up?p.y-r:p.y+r,p,r,d:p.z,c,side:tall&&Math.abs(c.y)<14};}).sort((a,b)=>(b.m===hovM)-(a.m===hovM)||a.d-b.d);
+ const free=(b,m)=>!took.some(t=>t[4]!==m&&b[0]<t[2]&&b[2]>t[0]&&b[1]<t[3]-1&&b[3]>t[1]+1);
+ for(const o of S){const l=mlEls[o.m],[w,sp]=mlW[o.m],nw=w-sp,was=!l.classList.contains('sm'),pad=was?2:10,shown=mVis[o.m]>.25,h=l.offsetHeight;let row=-1,op=mVis[o.m];
+  let x=tall||low?o.x+Math.max(-1,Math.min(1,o.c.x/9))*w*.3:o.x;x=Math.max(w/2+4,Math.min(innerWidth-w/2-4,x));
+  if(shown&&!o.side)for(let r=0;r<2&&row<0;r++){const y=o.up?o.y-(r+1)*H:o.y+r*H,b=[x-w/2-pad,y,x+w/2+pad,y+H,o.m];if(free(b,o.m)){row=r;took.push(b);}}
+  const sm=row<0;let top;l.classList.toggle('sm',sm);
+  if(sm){row=0;if(o.side){x=Math.max(nw/2,Math.min(innerWidth-nw/2,o.x+Math.sign(o.c.x)*(o.r+nw/2-6)));top=o.p.y-h/2;}else{x=o.x;top=o.up?o.y-h:o.y;const b=[x-nw/2+8,o.up?o.y-H:o.y,x+nw/2-8,o.up?o.y:o.y+H,o.m];if(free(b,o.m))took.push(b);else op=0;}}
+  mlRow[o.m]=sm||!was||tall||low?row:mlRow[o.m]+(row-mlRow[o.m])*.2;if(top===undefined)top=o.up?o.y-h-mlRow[o.m]*H:o.y+mlRow[o.m]*H;
+  l.style.left=x+'px';l.style.top=top+'px';l.style.opacity=op.toFixed(2);l.style.pointerEvents=op<.4?'none':'';}}
+document.fonts&&document.fonts.ready.then(()=>{mlW.length=0;});addEventListener('resize',()=>{mlW.length=0;});
 // no story yet: stay in the galaxy and move close to the planet instead of opening an empty page
 function openSoon(){focus=true;view='G';$('vG').classList.add('sel');$('vL').classList.remove('sel');if(state!=='galaxy')go('galaxy',1.2);U.uFar.value=640;select(sel);show('gal');}
 function openPlanet(){if(!hasStory(sel))return openSoon();card();go('planet',1.4);rotT=0;pPitT=0;planetCam();
@@ -880,12 +1114,22 @@ $('mlabels').onclick=e=>{const b=e.target.closest('.ml');if(b)enterMoon(+b.datas
 /* story */
 /* a short line between two events: what happened from the last scene to this one. Our own narration, never an ayah; the source is shown under it */
 const LINK={tush:['Bu qissa bir tushdan boshlanadi.','12:4'],
- quduq:['Otasi tushni akalariga aytmaslikni tayinladi. Akalari esa uni otasidan uzoqlashtirishga kelishdi.','12:5 – 12:10'],
+ bori:['Otasi tushni akalariga aytmaslikni tayinladi. Akalari esa uni o‘zlari bilan olib ketishga izn so‘rashdi.','12:5 – 12:12'],
+ quduq:['Akalari uni qo‘riqlashga so‘z berib, birga olib ketishdi.','12:12 – 12:15'],
  qon:['O‘sha oqshom akalar otalarining oldiga yig‘lab qaytishdi.','12:16'],
- yirtiq:['Yo‘lovchilar uni quduqdan topib olishdi. U Misrda, bir xonadonda voyaga yetdi.','12:19 – 12:22'],
+ karvon:['Quduq yonida bir karvon to‘xtadi.','12:19'],
+ baho:['Ular uning qadrini bilishmadi.','12:20'],
+ eshik:['Misrda uni bir xonadon qabul qildi. U voyaga yetgach, Alloh unga hikmat va ilm berdi.','12:21 – 12:22'],
+ yirtiq:['U Allohdan panoh so‘radi va eshik tomon yugurdi.','12:23 – 12:25'],
  zindon:['Begunohligi ayon bo‘ldi. Shunga qaramay, uni zindonga tashlashdi.','12:28 – 12:35'],
- podshoh:['U zindonda yana bir necha yil qoldi. So‘ng podshoh bir tush ko‘rdi.','12:42 – 12:43'],
- koz:['Yillar o‘tib, u akalarini kechirdi va otasiga ko‘ylagini berib yubordi.','12:92 – 12:93'],
+ yillar:['U ikki tushning ta’birini aytib berdi. Yigitlardan biri ozod bo‘ldi.','12:41 – 12:42'],
+ podshoh:['So‘ng podshoh bir tush ko‘rdi. A’yonlari uning ta’birini aytib berolmadi.','12:43 – 12:44'],
+ hosil:['Ozod bo‘lgan yigit uni esladi va tushning ta’birini so‘rab, zindonga keldi.','12:45 – 12:46'],
+ akalar:['Podshoh uni zindondan chiqarib, yurt xazinalarini unga ishondi. Yillar o‘tib, akalari Misrga keldi.','12:54 – 12:58'],
+ idish:['Akalari kenja ukalarini ham olib kelishdi. Yusuf (a.s.) unga kimligini aytdi.','12:69 – 12:70'],
+ soginch:['Kenja o‘g‘il Misrda qoldi. Otasi yana chiroyli sabrni tanladi.','12:76 – 12:83'],
+ kechirim:['Akalari Misrga qaytishdi va nihoyat uni tanishdi.','12:88 – 12:91'],
+ koz:['U otasiga ko‘ylagini berib yubordi.','12:93 – 12:94'],
  royob:['Butun oila Misrga, uning huzuriga yetib keldi.','12:99']};
 let lkT=0;
 function sayLink(m){const [t,src]=LINK[EV[m].id],el=$('lk');clearTimeout(lkT);el.classList.remove('on');
@@ -896,13 +1140,13 @@ function enterMoon(m){curMoon=m;const c0=moonPos(m),c=new THREE.Vector3(c0.x,c0.
 function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].id==='quduq'){tcP.set(0,-12,15);tcL.set(2,34,4);U.uFar.value=200;}else if(EV[m].id==='yirtiq'){placeScene();}else placeScene();
  {const s=SCN[EV[m].id];U.uFocusP.value.set(...(s?s.focus:[-19,-22,5.5]));U.uRange.value.set(...(s?s.range:[28,78]));}sayLink(m);
  const fin=m===EV.length-1;$('next').innerHTML=fin?'Qissa yakuni ›':'Keyingi<span class="wd">voqea</span> ›';$('auNext').textContent=fin?'Qissa yakuni →':'Keyingi voqea →';
- const e=EV[m];pill();
+ const e=EV[m];pill();$('listen').firstElementChild.style.display=e.au?'':'none';$('lisT').textContent=e.au?'Tinglash':'Oyatni o‘qish';
  const st=$('st');st.classList.remove('up','up2','aud');show('st');requestAnimationFrame(()=>{st.classList.add('up');setTimeout(()=>st.classList.add('up2'),450);});stopAudio();}
 const step=d=>{if(d>0&&curMoon===EV.length-1)return openEnding();const a=curAudio;openStory((curMoon+d+EV.length)%EV.length);if(a)openAudio();};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('auNext').onclick=()=>step(1);
 $('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet();};
 $('sHome').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');$('toGal').onclick();};
 /* ending: opens from the last event, or by itself a few quiet seconds after the recitation of 12:100 is over */
-$('elabels').innerHTML=EV.map((e,i)=>`<span class="el ${CSIDE[i]}">${e.t}</span>`).join('');const elEls=[...$('elabels').children];let endWait=0;
+$('elabels').innerHTML=EV.map((e,i)=>`<span class="el ${CSIDE[i]}${CKEY.includes(i)?'':' mi'}">${e.t}</span>`).join('');const elEls=[...$('elabels').children];let endWait=0;
 function openEnding(){curMoon=EV.length-1;stopAudio();$('st').classList.remove('up','up2');layers.end.classList.remove('said','done');elEls.forEach(l=>l.classList.remove('on'));$('endLn').textContent='';
  eT0=performance.now();eEnd=RM?99:0;go('ending',1.5);U.uFar.value=eD*2.3;tcP.set(0,12,eD);tcL.set(0,0,0);show('end');}
 $('endAgain').onclick=()=>openStory(0);$('endGal').onclick=()=>$('toGal').onclick();
@@ -919,6 +1163,7 @@ function openAudio(){const e=EV[curMoon];const ar=$('arT');
  ar.innerHTML=e.ar?e.ar.split(' ').map(w=>`<span>${w}</span>`).join(' ')+(e.n?`<b class="ayn">${e.n}</b>`:''):'';arW=e.ar?[...ar.querySelectorAll('span')]:[];
  const tr=$('trT');tr.textContent=e.uz||'';tr.hidden=!e.uz;ar.scrollTop=tr.scrollTop=0;ar._y=tr._y=undefined;requestAnimationFrame(fitAr);
  curAudio=true;save();pill();aT=0;show('st','au');$('st').classList.add('up','up2','aud');
+ $('au').classList.toggle('noau',!e.au);if(!e.au)arW.forEach(w=>w.style.color=lerpC(DM,LIT,1));
  if(e.au){aud.src=e.au;aud.currentTime=0;aud.play().catch(()=>{playing=false;syncIcon();});}syncIcon();}
 function fitAr(){const ar=$('arT');ar.querySelectorAll('br').forEach(b=>b.remove());if(getComputedStyle(ar).whiteSpace!=='nowrap'||!arW.length||ar.scrollWidth<=ar.clientWidth+1)return;
  const k=Math.ceil(ar.scrollWidth/ar.clientWidth*1.08),tot=arW.reduce((a,w)=>a+w.textContent.length,0);let acc=0,line=1;
@@ -933,7 +1178,7 @@ function stopAudio(){clearTimeout(endWait);aud.pause();curAudio=false;save();pil
 function syncIcon(){$('pauseI').style.display=playing?'':'none';$('playI').style.display=playing?'none':'';$('pp').setAttribute('aria-label',playing?'To‘xtatish':'Davom ettirish');}
 $('listen').onclick=openAudio;$('pp').onclick=()=>{if(aud.ended)aud.currentTime=0;if(aud.paused)aud.play().catch(()=>{});else aud.pause();};
 $('auHide').onclick=()=>{stopAudio();show('st');};
-function audioTick(dt){if(!layers.au.classList.contains('on'))return;DUR=aud.duration||1;aT=aud.currentTime||0;
+function audioTick(dt){if(!layers.au.classList.contains('on'))return;if(!EV[curMoon].au){$('auNext').hidden=false;return;}DUR=aud.duration||1;aT=aud.currentTime||0;
  $('auNext').hidden=!aud.ended;
  const p=aT/DUR;follow(p,dt);$('arc').style.strokeDashoffset=(132*(1-p)).toFixed(2);const hx=3+p*426;$('head').setAttribute('cx',hx.toFixed(2));
  const fp=p*71;wdots.forEach(d=>{const t=Math.max(0,Math.min(1,fp-(+d.dataset.i)+1));d.setAttribute('fill-opacity',(.22+.68*t).toFixed(3));});
@@ -1036,7 +1281,7 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
   const p=PL[sel],s=scr(p.x,p.y,p.z),e2=scr(p.x,p.y+p.R,p.z),mk=$('mark'),d=Math.max(18,Math.hypot(e2.x-s.x,e2.y-s.y)*2+16);mk.style.left=s.x+'px';mk.style.top=s.y+'px';mk.style.width=mk.style.height=d+'px';
   const y=PL[YUSUF],gs=scr(y.x,y.y,y.z),ge=scr(y.x,y.y+y.R,y.z),gd=$('guide');gd.style.left=gs.x+'px';gd.style.top=(gs.y+Math.max(9,Math.hypot(ge.x-gs.x,ge.y-gs.y)+8)+8)+'px';gd.style.opacity=focus?0:1;}
  {const y=PL[YUSUF],o=state==='galaxy'?(focus?.3:.8):0,m=lamp.material,z=lamp.scale.x+((focus?30:58)-lamp.scale.x)*Math.min(1,dt*1.6);lamp.scale.set(z,z,1);lamp.position.set(y.x,y.y,y.z);m.opacity+=(o-m.opacity)*Math.min(1,dt*(o?1.2:4));lamp.visible=m.opacity>.01;}
- if(state==='planet'&&sel===YUSUF){hovM=pickMoon();for(let m=0;m<EV.length;m++){const c=moonPos(m),l=mlEls[m],sl=scr(c.x,c.y-3.4,c.z);l.style.left=(tall||low?Math.max(l.offsetWidth/2+4,Math.min(innerWidth-l.offsetWidth/2-4,sl.x+Math.max(-1,Math.min(1,c.x/9))*l.offsetWidth*.36)):sl.x)+'px';l.style.top=((tall||low)&&c.y>0?scr(c.x,c.y+3,c.z).y-l.offsetHeight:sl.y)+'px';l.style.opacity=mVis[m].toFixed(2);l.style.pointerEvents=mVis[m]<.4?'none':'';}
+ if(state==='planet'&&sel===YUSUF){hovM=pickMoon();mlPlace();
   mlEls.forEach((l,m)=>l.classList.toggle('hov',m===hovM));const mc=$('mcard');
   if(hovM>=0){const c=moonPos(hovM),s=scr(c.x,c.y,c.z);mc.hidden=false;mc.style.left=(s.x+40)+'px';mc.style.top=s.y+'px';$('mr').textContent='YUSUF '+EV[hovM].ref;$('mt').textContent=EV[hovM].h;}else mc.hidden=true;
   cv.style.cursor=hovM>=0?'pointer':(drag?'grabbing':'grab');}
