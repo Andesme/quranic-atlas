@@ -1185,7 +1185,7 @@ function audioTick(dt){if(!layers.au.classList.contains('on'))return;if(!EV[curM
  const r=p*arW.length;arW.forEach((w,k)=>w.style.color=lerpC(DM,LIT,Math.min(1,Math.max(0,r-k))));
  const ft=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');$('tm').textContent=ft(aT)+' / '+ft(aud.duration||0);}
 
-/* ambient sound: an original slow desert score (audio/fon.mp3) — low drone, wind, distant drums, a reed line.
+/* ambient sound: an original slow desert score (audio/fon-sahro.mp3) — low drone, wind, distant drums, a reed line.
    It fades out completely while the Qur'an recitation plays, and rests while the page is hidden. */
 const AMB=.8,amb=new Audio();amb.loop=true;amb.preload='none';amb.volume=0;let sndOn=false,ambT=0,ambV=0;
 function ambLevel(){clearInterval(ambT);const v=sndOn&&!playing&&!document.hidden?AMB:0,st=.05*AMB/(v?3:.8);
@@ -1193,7 +1193,7 @@ function ambLevel(){clearInterval(ambT);const v=sndOn&&!playing&&!document.hidde
  // the level is kept here, not read back: iPhones ignore volume changes, and the sound must still stop
  ambT=setInterval(()=>{const d=v-ambV;ambV=Math.abs(d)<=st?v:ambV+Math.sign(d)*st;amb.volume=ambV;if(ambV===v){clearInterval(ambT);if(!v)amb.pause();}},50);}
 const sndLabel=()=>{$('snd').textContent=sndOn?'Ovoz: yoqilgan':'Ovoz: o‘chiq';$('snd').setAttribute('aria-pressed',sndOn);};
-$('snd').onclick=()=>{if(!amb.src)amb.src='audio/fon.mp3';sndOn=!sndOn;sndLabel();ambLevel();if(sndOn)sandEls.forEach(a=>{if(!a.src){a.src='audio/'+a.f+'.mp3';a.preload='auto';}});else sandStop();};
+$('snd').onclick=()=>{if(!amb.src)amb.src='audio/fon-sahro.mp3';sndOn=!sndOn;sndLabel();ambLevel();if(sndOn)sandEls.forEach(a=>{if(!a.src){a.src='audio/'+a.f+'.mp3';a.preload='auto';}});else sandStop();};
 ['play','pause','ended'].forEach(ev=>aud.addEventListener(ev,()=>setTimeout(ambLevel,0)));
 document.addEventListener('visibilitychange',ambLevel);
 /* wind-blown sand while the particles scatter and gather between stories; follows the "Ovoz" button and never sounds over the recitation */
