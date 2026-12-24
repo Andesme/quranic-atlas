@@ -447,7 +447,7 @@ const nebP=(()=>{const M=PHONE?65000:220000,pos=new Float32Array(M*3),col=new Fl
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
  g.setAttribute('aA',new THREE.BufferAttribute(al,1));g.setAttribute('aS',new THREE.BufferAttribute(sz,1));g.setAttribute('aD',new THREE.BufferAttribute(sd,1));
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uOp:{value:0},uPR:{value:ratio()},uT:{value:0}},
-  vertexShader:'attribute vec3 color;attribute float aA,aS,aD;uniform float uOp,uPR,uT;varying vec3 vC;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aS*uPR*(1100./-mv.z);vC=color;vA=aA*uOp*(aS>2.?.75+.25*sin(uT*.9+aD):1.);}',
+  vertexShader:'attribute vec3 color;attribute float aA,aS,aD;uniform float uOp,uPR,uT;varying vec3 vC;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aS*uPR*(1100./-mv.z);vC=color;vec2 n=gl_Position.xy/gl_Position.w;float rim=1.-.85*smoothstep(.3,1.05,length(n*vec2(1.,.85)));vA=aA*uOp*rim*(aS>2.?.45+.15*sin(uT*.9+aD):1.);}',
   fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.3,d));}'});
  const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=-1;g.setDrawRange(0,M*[1,.6,.35][q]);p.userData.M=M;scene.add(p);return p;})();
 
@@ -475,19 +475,19 @@ const G={
  tunnel(){wi=0;while(wi<N){const a=rnd()*6.283,r=4.2+Math.pow(rnd(),1.35)*20,z=30-rnd()*430;const c=rnd()<.15?IV:SIL;put(Math.cos(a)*r,Math.sin(a)*r,z,c,.3+rnd()*.55);}},
  chaos(){wi=0;while(wi<N)put((rnd()-.5)*320,(rnd()-.5)*200,(rnd()-.5)*320,IV,.12+rnd()*.3);},
  galaxy(){wi=0;const k=N>30000?70:34;if(!plLoc)plLoc=new Float32Array(N*3);orbitPos();
-  PL.forEach((p,i)=>{const s0=wi;sph(p.x,p.y,p.z,p.R,Math.round(p.R*p.R*k),IV,i===sel?.95:.72);plRange[i]=[s0,wi];for(let j=s0;j<wi;j++){plLoc[j*3]=tP[j*3]-p.x;plLoc[j*3+1]=tP[j*3+1]-p.y;plLoc[j*3+2]=tP[j*3+2]-p.z;}});
+  PL.forEach((p,i)=>{const s0=wi;sph(p.x,p.y,p.z,p.R,Math.round(p.R*p.R*k),IV,i===sel?1:.86);plRange[i]=[s0,wi];for(let j=s0;j<wi;j++){plLoc[j*3]=tP[j*3]-p.x;plLoc[j*3+1]=tP[j*3+1]-p.y;plLoc[j*3+2]=tP[j*3+2]-p.z;}});
   // the centre: a soft, warm light that fades outward
-  {const n=Math.floor(N*.05);for(let j=0;j<n;j++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=6.3+Math.pow(rnd(),2.4)*26;put(s*Math.cos(t)*r,u*r*.55,s*Math.sin(t)*r,GOLD,(.34-r*.011)*(.45+rnd()*.55));}}
+  {const n=Math.floor(N*.05);for(let j=0;j<n;j++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=6.3+Math.pow(rnd(),2.4)*26;put(s*Math.cos(t)*r,u*r*.55,s*Math.sin(t)*r,GOLD,(.46-r*.0145)*(.45+rnd()*.55));}}
   // rings: inner ones catch more of the light, outer ones fall into the dark
   const sumR=PL.reduce((a,p)=>a+p.r,0),ringN=Math.floor(N*.15);
   PL.forEach((p,i)=>{if(i===24)return;const on=i===sel,lit=i/23,n=Math.round(ringN*p.r/sumR*(on?1.6:1));for(let j=0;j<n;j++){const a=rnd()*6.283,rr=p.r+(rnd()-.5)*(on?.5:.3);put(Math.cos(a)*rr,(rnd()-.5)*.25,Math.sin(a)*rr,on?SAGE:(lit>.6?GOLD:IV),on?.32+rnd()*.25:(.04+lit*.09)*(.5+rnd()*.5));}});
   // faint disc dust, thinning toward the edge
   const dust=Math.floor(N*.08);for(let j=0;j<dust;j++){const a=rnd()*6.283,rr=10+Math.pow(rnd(),1.4)*165;put(Math.cos(a)*rr,(rnd()-.5)*4,Math.sin(a)*rr,rnd()<.5?TEAL:IV,.02+rnd()*.06);}
   // distant nebulae: slow, dim clouds far behind the system
-  [[-300,60,-330,150,TEAL,.05],[330,10,-300,130,DUSK,.04],[30,150,-420,180,TEAL,.03]].forEach(([cx,cy,cz,sp,c,f])=>{const n=Math.floor(N*f);for(let j=0;j<n;j++){const g=()=>rnd()+rnd()+rnd()-1.5;put(cx+g()*sp,cy+g()*sp*.5,cz+g()*sp*.5,c,.09+rnd()*.2);}});
+  [[-300,60,-330,150,TEAL,.05],[330,10,-300,130,DUSK,.04],[30,150,-420,180,TEAL,.03]].forEach(([cx,cy,cz,sp,c,f])=>{const n=Math.floor(N*f);for(let j=0;j<n;j++){const g=()=>rnd()+rnd()+rnd()-1.5;put(cx+g()*sp,cy+g()*sp*.5,cz+g()*sp*.5,c,.03+rnd()*.07);}});
   // a band of distant stars across the sky
-  {const n=Math.floor(N*.08);for(let j=0;j<n;j++){const t=rnd()*6.283,w=(rnd()+rnd()-1)*.13,r=520+rnd()*260;const x=Math.cos(t)*r,y0=Math.sin(t)*r;put(x,y0*Math.sin(w+.35)*.4+Math.sin(w)*r*.3,-Math.abs(y0)*.9-160,IV,.05+rnd()*.2);}}
-  bg(.8);},
+  {const n=Math.floor(N*.08);for(let j=0;j<n;j++){const t=rnd()*6.283,w=(rnd()+rnd()-1)*.13,r=520+rnd()*260;const x=Math.cos(t)*r,y0=Math.sin(t)*r;put(x,y0*Math.sin(w+.35)*.4+Math.sin(w)*r*.3,-Math.abs(y0)*.9-160,IV,.02+rnd()*.09);}}
+  bg(.55);},
  planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.33),IV,.8);pShell=wi;
   for(let i=0;i<Math.floor(N*.05);i++){const a=rnd()*6.283;const m=moonPos(0,a);put(m.x,m.y,m.z,IV,.12);}pRing=wi;
   if(sel===YUSUF){const per=Math.floor(N*.42/EV.length);for(let m=0;m<EV.length;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=MR*(1+(rnd()-.5)*.08);mLoc[wi*3]=s*Math.cos(t)*r;mLoc[wi*3+1]=u*r;mLoc[wi*3+2]=s*Math.sin(t)*r;const j=wi;put(0,0,0,m===EV.length-1?GOLD:IV,.85);moonOf[j]=m;}}
@@ -1007,6 +1007,8 @@ function placeScene(){const id=EV[curMoon].id,as=innerWidth/innerHeight,T=Math.t
 const glows=[];for(const id in SCN)for(const [i,[x,y,z,s,op,g]] of SCN[id].glow.entries()){const h=new THREE.Sprite(halo.material.clone());h.position.set(x,y,z);h.scale.set(s,s,1);h.visible=false;h.userData={id,op,g,y,i};grp.add(h);glows.push(h);}
 // a still, soft light around the planet whose story is open, so a visitor sees where to begin
 const lamp=new THREE.Sprite(halo.material.clone());lamp.material.color.setRGB(.86,.97,.87);lamp.material.opacity=0;lamp.scale.set(58,58,1);lamp.visible=false;grp.add(lamp);
+// a soft warm light at the centre of the galaxy, so the eye settles there first
+const sun=new THREE.Sprite(halo.material.clone());sun.material.opacity=0;sun.scale.set(92,92,1);sun.visible=false;grp.add(sun);
 const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;if(tall)return{x:Math.cos(a)*23,y:-Math.sin(a)*23,z:Math.sin(a)*24};if(low)return{x:Math.cos(a)*47,y:-Math.sin(a)*13,z:Math.sin(a)*24};return{x:Math.cos(a)*49,y:-Math.sin(a)*14,z:Math.sin(a)*34};};
 // upright: the ring of moons is centred in the space left under the title
 const planetCam=()=>{U.uFar.value=tall?260:200;if(!tall){tcP.set(0,12,88);tcL.set(0,0,0);return;}
@@ -1261,7 +1263,7 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
   if(focus){const p=PL[sel];fv.set(p.x,p.y,p.z).applyMatrix4(grp.matrixWorld);const D=24+p.R*7,h=Math.hypot(fv.x,fv.z),ux=h>1?fv.x/h:0,uz=h>1?fv.z/h:1,sw=.62,dx=ux*Math.cos(sw)-uz*Math.sin(sw),dz=ux*Math.sin(sw)+uz*Math.cos(sw);
    tcP.set(fv.x+dx*Math.cos(el)*D,fv.y+Math.sin(el)*D,fv.z+dz*Math.cos(el)*D);tcL.copy(fv);dofT=1;U.uFocus.value=D;}
   else{const D=(tall?330:280)+gPit*140,ly=tall?-22-Math.max(0,720-innerHeight)*.17:-8;tcP.set(0,ly+Math.sin(el)*D,Math.cos(el)*D);tcL.set(0,ly,0);dofT=0;}}
- {const no=state==='galaxy'?1:state==='planet'||state==='enter'?.55:state==='ending'?.4:0;neb.material.opacity+=(no*.38-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;
+ {const no=state==='galaxy'?.6:state==='planet'||state==='enter'?.3:state==='ending'?.4:0;neb.material.opacity+=(no*.3-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;
   const nu=nebP.material.uniforms;nu.uOp.value+=(no-nu.uOp.value)*Math.min(1,dt*.8);nu.uT.value=clock;nebP.visible=nu.uOp.value>.01;nebP.rotation.y=rot*.35+clock*.002;}
  if(state!=='galaxy'&&state!=='planet'&&state!=='enter')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);
  // on an upright screen the galaxy turns along with Yusuf (a.s.)'s planet, so the open story always waits in front
@@ -1289,7 +1291,8 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
   cv.style.cursor=hov>=0?'pointer':(drag?'grabbing':'grab');
   const p=PL[sel],s=scr(p.x,p.y,p.z),e2=scr(p.x,p.y+p.R,p.z),mk=$('mark'),d=Math.max(18,Math.hypot(e2.x-s.x,e2.y-s.y)*2+16);mk.style.left=s.x+'px';mk.style.top=s.y+'px';mk.style.width=mk.style.height=d+'px';
   const y=PL[YUSUF],gs=scr(y.x,y.y,y.z),ge=scr(y.x,y.y+y.R,y.z),gd=$('guide');gd.style.left=gs.x+'px';gd.style.top=(gs.y+Math.max(9,Math.hypot(ge.x-gs.x,ge.y-gs.y)+8)+8)+'px';gd.style.opacity=focus?0:1;}
- {const y=PL[YUSUF],o=state==='galaxy'?(focus?.3:.8):0,m=lamp.material,z=lamp.scale.x+((focus?30:58)-lamp.scale.x)*Math.min(1,dt*1.6);lamp.scale.set(z,z,1);lamp.position.set(y.x,y.y,y.z);m.opacity+=(o-m.opacity)*Math.min(1,dt*(o?1.2:4));lamp.visible=m.opacity>.01;}
+ {const y=PL[YUSUF],o=state==='galaxy'?(focus?.3:.62):0,m=lamp.material,z=lamp.scale.x+((focus?30:58)-lamp.scale.x)*Math.min(1,dt*1.6);lamp.scale.set(z,z,1);lamp.position.set(y.x,y.y,y.z);m.opacity+=(o-m.opacity)*Math.min(1,dt*(o?1.2:4));lamp.visible=m.opacity>.01;
+  const so=state==='galaxy'?(focus?.12:.5):0;sun.material.opacity+=(so-sun.material.opacity)*Math.min(1,dt*(so?1.2:4));sun.visible=sun.material.opacity>.01;}
  if(state==='planet'&&sel===YUSUF){hovM=pickMoon();mlPlace();
   mlEls.forEach((l,m)=>l.classList.toggle('hov',m===hovM));const mc=$('mcard');
   if(hovM>=0){const c=moonPos(hovM),s=scr(c.x,c.y,c.z);mc.hidden=false;mc.style.left=(s.x+40)+'px';mc.style.top=s.y+'px';$('mr').textContent='YUSUF '+EV[hovM].ref;$('mt').textContent=EV[hovM].h;}else mc.hidden=true;
