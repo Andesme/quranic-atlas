@@ -83,6 +83,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #gal .card .n{font-size:calc(44*var(--u));margin:0;white-space:nowrap}
 #gal .card .h{font:italic calc(20*var(--u)) var(--serif);color:var(--mut)}
 #gal .card .glass{font-size:calc(14*var(--u));padding:calc(8*var(--u)) calc(16*var(--u))}
+#cSoon{font-size:max(12px,calc(15*var(--u)));color:var(--sage)}
+#gal .card.soon #enter,#gal .card:not(.soon) #cSoon,#gal .card:not(.soon) #toYusuf{display:none}
+#guide{position:fixed;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;font-size:max(12px,calc(15*var(--u)));line-height:1.35;white-space:nowrap;text-shadow:0 0 10px #080B0D,0 0 4px #080B0D;transition:opacity .6s}
+#guide small{font-size:max(11px,calc(13*var(--u)));color:var(--sage)}
 .cnav{display:flex;align-items:center;gap:calc(12*var(--u));margin:0}
 .cnav .glass{width:calc(36*var(--u));height:calc(36*var(--u));padding:0;font-size:calc(20*var(--u));line-height:1;display:grid;place-items:center}
 .cnav .glass:disabled{opacity:.3;cursor:default}
@@ -95,7 +99,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tl .nm.sel{color:var(--iv)}
 </style>
 <section id="gal" class="layer">
-  <div class="card" id="card"><span class="n serif" id="cn">Odam (a.s.)</span><div class="cnav"><button class="glass" id="pPrev" aria-label="Oldingi payg‘ambar">‹</button><span id="cIdx">01 / 25</span><button class="glass" id="pNext" aria-label="Keyingi payg‘ambar">›</button></div><button class="glass" id="enter">Qissalarni ko‘rish →</button></div>
+  <div class="card" id="card"><span class="n serif" id="cn">Odam (a.s.)</span><div class="cnav"><button class="glass" id="pPrev" aria-label="Oldingi payg‘ambar">‹</button><span id="cIdx">01 / 25</span><button class="glass" id="pNext" aria-label="Keyingi payg‘ambar">›</button></div><button class="glass" id="enter">Qissalarni ko‘rish →</button><span id="cSoon">Tez orada</span><button class="glass" id="toYusuf">Yusuf (a.s.) qissasi →</button></div>
+  <div id="guide" style="opacity:0"><span>Yusuf (a.s.)</span><small>Qissa tayyor</small></div>
   <div class="tip" id="tip" hidden></div><div id="mark"></div>
     <nav id="tl" aria-label="Payg‘ambarlar timeline (an’anaviy tartib)"><div class="names" id="names"></div></nav>
 </section>
@@ -111,6 +116,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #list .row em{font-style:normal;font-size:calc(13*var(--u));color:var(--mut)}
 @media(max-width:700px){#list .grid{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
 #list .row.ok em{color:var(--sage)}
+#list .row:not(.ok) span{color:var(--mut)}
 </style>
 <section id="list" class="layer"><h2 class="serif">Qur’onda nomi zikr qilingan 25 payg‘ambar</h2><div class="grid" id="lgrid"></div></section>
 
@@ -122,7 +128,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 #pl .ttl #pd{font-size:calc(15*var(--u))}
 #pl .ml{position:fixed;transform:translate(-50%,0);font-size:calc(14*var(--u));color:var(--mut);white-space:nowrap;pointer-events:auto;background:none;border:0;padding:4px 8px}
 #pl .ml.hov{color:var(--iv)}
-#pl .soon{position:fixed;left:0;right:0;top:calc(820*var(--u));text-align:center;color:var(--mut);font-size:calc(15*var(--u))}
 #mcard{position:fixed;padding:calc(14*var(--u)) calc(18*var(--u));border-radius:calc(14*var(--u));background:rgba(15,19,22,.88);border:1px solid rgba(239,236,227,.12);transform:translate(0,-50%);display:flex;flex-direction:column;gap:calc(4*var(--u))}
 #mcard small{font:calc(12*var(--u)) var(--mono);letter-spacing:.06em;color:var(--sage)}
 #mcard strong{font:400 calc(24*var(--u)) var(--serif)}
@@ -132,7 +137,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="ttl"><button class="glass" id="toGal">‹ Galaktika</button><span class="n serif" id="pn">Yusuf (a.s.)</span><span class="mut" id="pd">Qissa 8 voqeada. Har bir yo‘ldosh — bitta voqea.</span></div>
   <div id="mlabels"></div>
   <div id="mcard" hidden><small id="mr"></small><strong id="mt"></strong><span>Sahnaga kirish →</span></div>
-  <p class="soon" id="soon" hidden>Bu payg‘ambar qissalari tez orada qo‘shiladi.</p>
 </section>
 
 <style>
@@ -230,6 +234,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N=innerWidth<700?30000:80000;
 const NAMES=['Odam','Idris','Nuh','Hud','Solih','Ibrohim','Lut','Ismoil','Ishoq','Ya’qub','Yusuf','Ayyub','Shuayb','Muso','Horun','Zulkifl','Dovud','Sulaymon','Ilyos','Alyasa’','Yunus','Zakariyo','Yahyo','Iso','Muhammad'];
 const YUSUF=10;
+// prophets whose story is open; everyone else is shown with a quiet “Tez orada”
+const hasStory=i=>i===YUSUF;
 const QA=[
  ['Payg‘ambarlar kim?','Ular inson edilar. Vahiy olish uchun tanlangan insonlar. Alloh ular orqali odamlarga hidoyat yubordi.','Anbiyo 21:7 · Baqara 2:213'],
  ['Ular nega yuborilgan?','Allohga ibodat qilishga da’vat. Ular xushxabar va ogohlantirish bilan kelib, odamlarni yolg‘iz Allohga ibodat qilishga chaqirdilar.','Nahl 16:36 · Baqara 2:213'],
@@ -669,10 +675,12 @@ function placeScene(){const s=SCN[EV[curMoon].id];if(!s)return;const as=innerWid
  tcP.set(s.look[0]+cx*k,s.look[1]+cy*k,s.cam[2]*k);tcL.set(...s.look);U.uFar.value=420;sizeT=s.size*(k>1?1.15:1);}
 // halos for these scenes: they fade in and out in place
 const glows=[];for(const id in SCN)for(const [x,y,z,s,op,g] of SCN[id].glow){const h=new THREE.Sprite(halo.material.clone());h.position.set(x,y,z);h.scale.set(s,s,1);h.visible=false;h.userData={id,op,g,y};grp.add(h);glows.push(h);}
+// a still, soft light around the planet whose story is open, so a visitor sees where to begin
+const lamp=new THREE.Sprite(halo.material.clone());lamp.material.color.setRGB(.86,.97,.87);lamp.material.opacity=0;lamp.scale.set(58,58,1);lamp.visible=false;grp.add(lamp);
 const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;const x=Math.cos(a)*36,z=Math.sin(a)*36;return{x,y:Math.sin(a)*7,z};};
 
 /* ---------- state machine ---------- */
-let state='point',speed=2.2,sel=0,curMoon=0,clock=0,introDone=false;
+let state='point',speed=2.2,sel=YUSUF,curMoon=0,clock=0,introDone=false;
 const camP=new THREE.Vector3(0,0,60),camL=new THREE.Vector3(0,0,0),tcP=camP.clone(),tcL=camL.clone();
 const layers={qa:$('qa'),gal:$('gal'),list:$('list'),pl:$('pl'),st:$('st'),au:$('au'),hint:$('hint'),end:$('end')};
 const show=(...on)=>{for(const k in layers)layers[k].classList.toggle('on',on.includes(k));const inSt=on.includes('st');$('hud').classList.toggle('off',inSt);$('views').classList.toggle('on',on.includes('gal')||on.includes('list')||on.includes('pl'));};
@@ -716,7 +724,7 @@ function qaScroll(){if(!introDone||state==='chaos'||state==='galaxy'||!$('sp').o
 addEventListener('scroll',qaScroll,{passive:true});
 
 /* galaxy */
-function startGalaxy(){introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
+function startGalaxy(){introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;select(YUSUF);
  show();go('chaos',2.2);tcP.set(0,30,170);tcL.set(0,0,0);U.uFar.value=420;
  setTimeout(()=>{go('galaxy',.9);U.uFar.value=640;tcP.set(0,74,268);tcL.set(0,-8,0);setTimeout(()=>show('gal'),900);},900);}
 $('skip').onclick=startGalaxy;
@@ -732,13 +740,14 @@ namesEl.addEventListener('pointermove',e=>{lensX=e.clientX;lens();});
 namesEl.addEventListener('pointerleave',()=>{lensX=null;lens();});
 namesEl.addEventListener('click',e=>{const b=e.target.closest('.nm');if(b)select(+b.dataset.i);});
 addEventListener('keydown',e=>{if(!layers.gal.classList.contains('on'))return;if(e.key==='ArrowRight'){focus=true;select(Math.min(24,sel+1));}if(e.key==='ArrowLeft'){focus=true;select(Math.max(0,sel-1));}if(e.key==='Escape')focus=false;if(e.key==='Enter')openPlanet();});
-function select(i){sel=i;save();$('cIdx').textContent=String(i+1).padStart(2,'0')+' / 25';$('pPrev').disabled=i===0;$('pNext').disabled=i===24;$('cn').innerHTML=i===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[i]+' (a.s.)';
+function card(){const i=sel;$('card').classList.toggle('soon',!hasStory(i));$('cIdx').textContent=String(i+1).padStart(2,'0')+' / 25';$('pPrev').disabled=i===0;$('pNext').disabled=i===24;$('cn').innerHTML=i===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[i]+' (a.s.)';}
+function select(i){sel=i;save();card();
  if(state==='galaxy')G.galaxy();if(state==='planet')openPlanet();
  nmEls[i].scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'});lens();}
 let rotT=0,rot=0,sRotT=0,sPitT=0,sRot=0,sPit=0,sVel=0;
 
 /* list */
-$('lgrid').innerHTML=NAMES.map((n,i)=>`<button class="row ${i===YUSUF?'ok':''}" data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}${i===24?' <i style="font-family:Amiri;font-style:normal">ﷺ</i>':' (a.s.)'}</span><em>${i===YUSUF?'Qissa tayyor →':'Tez orada'}</em></button>`).join('');
+$('lgrid').innerHTML=NAMES.map((n,i)=>`<button class="row ${hasStory(i)?'ok':''}" data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}${i===24?' <i style="font-family:Amiri;font-style:normal">ﷺ</i>':' (a.s.)'}</span><em>${hasStory(i)?'Qissa tayyor →':'Tez orada'}</em></button>`).join('');
 $('lgrid').onclick=e=>{const b=e.target.closest('.row');if(!b)return;sel=+b.dataset.i;setView('G');openPlanet();};
 function setView(v){view=v;save();$('vG').classList.toggle('sel',v==='G');$('vL').classList.toggle('sel',v==='L');if(v==='L')show('list');else if(state==='galaxy')show('gal');}
 $('vG').onclick=()=>{focus=false;setView('G');};$('vL').onclick=()=>setView('L');
@@ -746,10 +755,11 @@ $('vG').onclick=()=>{focus=false;setView('G');};$('vL').onclick=()=>setView('L')
 /* planet */
 $('mlabels').innerHTML=EV.map((e,i)=>`<button class="ml" data-m="${i}">${String(i+1).padStart(2,'0')} · ${e.t}</button>`).join('');
 const mlEls=[...$('mlabels').children];
-function openPlanet(){go('planet',1.4);rotT=0;pPitT=0;tcP.set(0,12,88);tcL.set(0,0,0);U.uFar.value=200;
- $('pn').innerHTML=sel===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[sel]+' (a.s.)';
- const y=sel===YUSUF;$('pd').hidden=!y;$('soon').hidden=y;mlEls.forEach(e=>e.hidden=!y);show('pl');lens();}
-$('enter').onclick=openPlanet;
+// no story yet: stay in the galaxy and move close to the planet instead of opening an empty page
+function openSoon(){focus=true;view='G';$('vG').classList.add('sel');$('vL').classList.remove('sel');if(state!=='galaxy')go('galaxy',1.2);U.uFar.value=640;select(sel);show('gal');}
+function openPlanet(){if(!hasStory(sel))return openSoon();card();go('planet',1.4);rotT=0;pPitT=0;tcP.set(0,12,88);tcL.set(0,0,0);U.uFar.value=200;
+ $('pn').innerHTML=sel===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[sel]+' (a.s.)';show('pl');lens();}
+$('enter').onclick=openPlanet;$('toYusuf').onclick=()=>{focus=true;select(YUSUF);};
 $('pPrev').onclick=()=>{focus=true;select(Math.max(0,sel-1));};$('pNext').onclick=()=>{focus=true;select(Math.min(24,sel+1));};
 $('toGal').onclick=()=>{go('galaxy',1.2);tcP.set(0,74,268);tcL.set(0,-8,0);U.uFar.value=640;show('gal');};
 $('mlabels').onclick=e=>{const b=e.target.closest('.ml');if(b)enterMoon(+b.dataset.m);};
@@ -887,9 +897,11 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   for(let j=pShell;j<pRing;j++)tA[j]=BA[j]*(1-occ(P[j*3],P[j*3+1],P[j*3+2],1.2));
   if(sel===YUSUF){for(let m=0;m<EV.length;m++){const c=moonPos(m);mVis[m]=1-occ(c.x,c.y,c.z,2.8);}for(let j=pRing;j<N;j++){const m=moonOf[j];if(m>=0)tA[j]=BA[j]*mVis[m];}}}
  if(state==='galaxy'&&layers.gal.classList.contains('on')){hov=-1;let best=40;PL.forEach((p,i)=>{const s=scr(p.x,p.y,p.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best){best=d;hov=i;}});
-  const tip=$('tip');if(hov>=0&&hov!==sel){const p=PL[hov],s=scr(p.x,p.y-p.R-1,p.z);tip.hidden=false;tip.innerHTML=String(hov+1).padStart(2,'0')+' · '+(hov===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[hov]+' (a.s.)');tip.style.left=s.x+'px';tip.style.top=(s.y-36)+'px';}else tip.hidden=true;
+  const tip=$('tip');if(hov>=0&&hov!==sel&&(focus||hov!==YUSUF)){const p=PL[hov],s=scr(p.x,p.y-p.R-1,p.z);tip.hidden=false;tip.innerHTML=String(hov+1).padStart(2,'0')+' · '+(hov===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[hov]+' (a.s.)')+(hasStory(hov)?'':' <span class="mut">· Tez orada</span>');tip.style.left=s.x+'px';tip.style.top=(s.y-36)+'px';}else tip.hidden=true;
   cv.style.cursor=hov>=0?'pointer':(drag?'grabbing':'grab');
-  const p=PL[sel],s=scr(p.x,p.y,p.z),e2=scr(p.x,p.y+p.R,p.z),mk=$('mark'),d=Math.max(18,Math.hypot(e2.x-s.x,e2.y-s.y)*2+16);mk.style.left=s.x+'px';mk.style.top=s.y+'px';mk.style.width=mk.style.height=d+'px';}
+  const p=PL[sel],s=scr(p.x,p.y,p.z),e2=scr(p.x,p.y+p.R,p.z),mk=$('mark'),d=Math.max(18,Math.hypot(e2.x-s.x,e2.y-s.y)*2+16);mk.style.left=s.x+'px';mk.style.top=s.y+'px';mk.style.width=mk.style.height=d+'px';
+  const y=PL[YUSUF],gs=scr(y.x,y.y,y.z),ge=scr(y.x,y.y+y.R,y.z),gd=$('guide');gd.style.left=gs.x+'px';gd.style.top=(gs.y+Math.max(9,Math.hypot(ge.x-gs.x,ge.y-gs.y)+8)+8)+'px';gd.style.opacity=focus?0:1;}
+ {const y=PL[YUSUF],o=state==='galaxy'?(focus?.3:.8):0,m=lamp.material,z=lamp.scale.x+((focus?30:58)-lamp.scale.x)*Math.min(1,dt*1.6);lamp.scale.set(z,z,1);lamp.position.set(y.x,y.y,y.z);m.opacity+=(o-m.opacity)*Math.min(1,dt*(o?1.2:4));lamp.visible=m.opacity>.01;}
  if(state==='planet'&&sel===YUSUF){hovM=-1;let best=48;for(let m=0;m<EV.length;m++){const c=moonPos(m),s=scr(c.x,c.y,c.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best&&mVis[m]>.5){best=d;hovM=m;}const l=mlEls[m],sl=scr(c.x,c.y-3.4,c.z);l.style.left=sl.x+'px';l.style.top=sl.y+'px';l.style.opacity=mVis[m].toFixed(2);l.style.pointerEvents=mVis[m]<.4?'none':'';}
   mlEls.forEach((l,m)=>l.classList.toggle('hov',m===hovM));const mc=$('mcard');
   if(hovM>=0){const c=moonPos(hovM),s=scr(c.x,c.y,c.z);mc.hidden=false;mc.style.left=(s.x+40)+'px';mc.style.top=s.y+'px';$('mr').textContent='YUSUF '+EV[hovM].ref;$('mt').textContent=EV[hovM].h;}else mc.hidden=true;
