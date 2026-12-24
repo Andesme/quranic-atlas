@@ -750,7 +750,7 @@ let rotT=0,rot=0,sRotT=0,sPitT=0,sRot=0,sPit=0,sVel=0;
 $('lgrid').innerHTML=NAMES.map((n,i)=>`<button class="row ${hasStory(i)?'ok':''}" data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}${i===24?' <i style="font-family:Amiri;font-style:normal">ﷺ</i>':' (a.s.)'}</span><em>${hasStory(i)?'Qissa tayyor →':'Tez orada'}</em></button>`).join('');
 $('lgrid').onclick=e=>{const b=e.target.closest('.row');if(!b)return;sel=+b.dataset.i;setView('G');openPlanet();};
 function setView(v){view=v;save();$('vG').classList.toggle('sel',v==='G');$('vL').classList.toggle('sel',v==='L');if(v==='L')show('list');else if(state==='galaxy')show('gal');}
-$('vG').onclick=()=>{focus=false;setView('G');};$('vL').onclick=()=>setView('L');
+$('vG').onclick=()=>{focus=false;setView('G');if(state==='planet')$('toGal').onclick();};$('vL').onclick=()=>setView('L');
 
 /* planet */
 $('mlabels').innerHTML=EV.map((e,i)=>`<button class="ml" data-m="${i}">${String(i+1).padStart(2,'0')} · ${e.t}</button>`).join('');
