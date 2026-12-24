@@ -197,6 +197,25 @@ button{font:inherit;color:inherit;cursor:pointer}
   
 </section>
 
+<style>
+#end .el{position:fixed;transform:translate(-50%,0);line-height:1.25;font-size:max(11px,calc(14*var(--u)));color:var(--mut);white-space:nowrap;opacity:0;transition:opacity 1.6s ease}
+#end .el.up{transform:translate(-50%,-100%)}#end .el.lt{transform:translate(-100%,-50%);text-align:right}#end .el.rt{transform:translate(0,-50%)}
+#end .el.on{opacity:1}
+#end .el:last-child{color:#E8CF9A}
+#end .fin{position:fixed;left:0;right:0;bottom:calc(84*var(--u));padding:0 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(20*var(--u))}
+#end .fin>*{opacity:0;transition:opacity 2.6s ease}
+#end.said .ln,#end.said .src{opacity:1}#end.done .acts{opacity:1}
+#end .ln{font-size:max(27px,calc(52*var(--u)));line-height:1.14;max-width:calc(1000*var(--u));margin:0}
+#end .src{font:max(11px,calc(14*var(--u))) var(--mono);letter-spacing:.04em;color:var(--mut)}
+#end .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(12*var(--u));margin-top:calc(20*var(--u));visibility:hidden}
+#end.done .acts{visibility:visible}
+@media(max-width:700px){#end .el.rt{white-space:normal;width:min-content}#end .ln{max-width:330px}#end .fin{gap:14px;bottom:44px}#end .acts{gap:10px;margin-top:10px}#end .acts .glass{font-size:14px;padding:10px 16px}}
+</style>
+<section id="end" class="layer">
+  <div id="elabels" aria-hidden="true"></div>
+  <div class="fin"><p class="ln serif" id="endLn" aria-live="polite"></p><span class="src">Yusuf surasi · 12:4 – 12:100</span><div class="acts"><button class="glass" id="endAgain">Qissani boshidan ko‘rish</button><button class="glass" id="endGal">Galaktikaga qaytish →</button></div></div>
+</section>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -371,6 +390,33 @@ const G={
   if(id==='koz'){shirt(0,-2,.9,Math.floor(N*.12),IV,.8,false);for(let r=0;r<36;r++){const a=Math.PI*(.05+.9*r/35);line(Math.cos(a)*12,6+Math.sin(a)*8,Math.cos(a)*48,6+Math.sin(a)*34,-8,Math.floor(N*.003),GOLD,.45,.4);}}
   bg(.8);}
 };
+/* ---------- ending: the 8 moons leave their orbit and join into one constellation ----------
+   Read left to right it follows the story: the dream, down to the well and the prison, then up to the dream fulfilled.
+   A last, fainter gold arc ties the fulfilment back to the first dream. */
+const CON=[[-35,17,-3],[-28,0,4],[-17,-8,-2],[-6,-1,5],[5,-11,-4],[15,-1,3],[25,6,-3],[35,19,2]];
+// where each name sits, so that it never lies on a line
+const CSIDE=['lt','lt','','up','','rt','rt','rt'],eOrb=(m,e)=>{const o=moonPos(0,2.98-m/8*6.283+e*.07);o.x*=eSx;return o;};
+const E_GATHER=2,E_LINES=6.6,E_SEG=.9,E_ARC=E_LINES+7*E_SEG+.3,E_SAY=E_ARC+1.4,E_DONE=E_SAY+3.4;
+let eT0=0,eMoon=0,eLine=0,eEnd=0,eSx=1,eSy=1,eD=88,eLy=-11;const eU=new Float32Array(N),eSeg=new Int8Array(N),eJ=new Float32Array(N*3);
+const ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+const conPos=m=>({x:CON[m][0]*eSx,y:CON[m][1]*eSy,z:CON[m][2]});
+function endPlace(){const as=innerWidth/innerHeight,tall=as<.8;eSx=tall?.45:1;eSy=tall?1.25:1;eD=Math.max(88,(tall?26:46)/(Math.tan(27.5*Math.PI/180)*as));eLy=tall?-eD*.13:-11;
+ for(let j=eMoon;j<eLine;j++){const g=eSeg[j],u=eU[j],a=conPos(g),b=conPos((g+1)%8);let x=a.x+(b.x-a.x)*u,y=a.y+(b.y-a.y)*u,z=a.z+(b.z-a.z)*u;if(g===7)y+=Math.sin(u*Math.PI)*9*eSy;
+  tP[j*3]=x+eJ[j*3];tP[j*3+1]=y+eJ[j*3+1];tP[j*3+2]=z+eJ[j*3+2];}}
+G.ending=()=>{wi=0;const per=Math.floor(N*.03);
+ for(let m=0;m<8;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=2.3*(1+(rnd()-.5)*.08),j=wi;mLoc[j*3]=s*Math.cos(t)*r;mLoc[j*3+1]=u*r;mLoc[j*3+2]=s*Math.sin(t)*r;
+  eU[j]=i<per*.4?.16+rnd()*.14:.3+Math.pow(rnd(),2.6)*1.3;put(0,0,0,m===7?GOLD:IV,.85);BA[j]=i<per*.4?.9:.42*(1.6-eU[j])/1.3;moonOf[j]=m;}
+ eMoon=wi;
+ for(let g=0;g<8;g++){const n=Math.floor(N*(g===7?.022:.008));for(let i=0;i<n;i++){const j=wi,w=g===7?.22:.16;eU[j]=g===7?rnd():.05+rnd()*.9;eSeg[j]=g;for(let k=0;k<3;k++)eJ[j*3+k]=(rnd()-.5)*w;put(0,0,0,g===7?GOLD:SAGE,0);BA[j]=(g===7?.26:.5)*(.55+rnd()*.45);}}
+ eLine=wi;endPlace();bg(1);};
+function endTick(){const e=(performance.now()-eT0)/1000+eEnd;
+ for(let j=0;j<eMoon;j++){const m=moonOf[j],q=ease(E_GATHER+m*.22,E_GATHER+m*.22+4,e),o=eOrb(m,e),c=conPos(m),s=1+(eU[j]-1)*q;
+  tP[j*3]=o.x+(c.x-o.x)*q+mLoc[j*3]*s;tP[j*3+1]=o.y+(c.y-o.y)*q+mLoc[j*3+1]*s;tP[j*3+2]=o.z+(c.z-o.z)*q+mLoc[j*3+2]*s;tA[j]=.7+(BA[j]*(m===7?1:.85)-.7)*q;}
+ for(let j=eMoon;j<eLine;j++){const g=eSeg[j],h=g===7?(e-E_ARC)/2.4:(e-E_LINES-g*E_SEG)/E_SEG;tA[j]=BA[j]*ease(0,.25,h-(g===7?1-Math.abs(eU[j]*2-1):eU[j])*.9);}
+ const el=layers.end;elEls.forEach((l,m)=>{const c=conPos(m),k=CSIDE[m],s=scr(c.x+(k==='lt'?-2.4:k==='rt'?2.4:0),c.y+(k==='up'?2.4:k?0:-2.4),c.z);l.style.left=s.x+'px';l.style.top=s.y+'px';l.classList.toggle('on',e>E_LINES+(m-.2)*E_SEG);});
+ if(e>E_SAY&&!el.classList.contains('said')){el.classList.add('said');$('endLn').textContent='Tush bilan boshlangan qissa tushning ro‘yobi bilan yakunlandi.';}
+ el.classList.toggle('done',e>E_DONE);
+ const c=ease(E_GATHER,E_GATHER+4,e);tcP.set(0,12*(1-c)+eLy*c,eD);tcL.set(0,eLy*c,0);}
 const hsh=n=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x);};
 const WARM=[1,.95,.86];
 const cap=(a,b,r,n,c,al)=>{for(let i=0;i<n;i++){const t=rnd(),u=rnd()*2-1,th=rnd()*6.283,s=Math.sqrt(1-u*u),rr=r*(.8+rnd()*.2);put(a[0]+(b[0]-a[0])*t+s*Math.cos(th)*rr,a[1]+(b[1]-a[1])*t+u*rr,a[2]+(b[2]-a[2])*t+s*Math.sin(th)*rr,c,al*(.6+rnd()*.4));}};
@@ -498,18 +544,18 @@ const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;
 /* ---------- state machine ---------- */
 let state='point',speed=2.2,sel=0,curMoon=0,clock=0,introDone=false;
 const camP=new THREE.Vector3(0,0,60),camL=new THREE.Vector3(0,0,0),tcP=camP.clone(),tcL=camL.clone();
-const layers={qa:$('qa'),gal:$('gal'),list:$('list'),pl:$('pl'),st:$('st'),au:$('au'),hint:$('hint')};
+const layers={qa:$('qa'),gal:$('gal'),list:$('list'),pl:$('pl'),st:$('st'),au:$('au'),hint:$('hint'),end:$('end')};
 const show=(...on)=>{for(const k in layers)layers[k].classList.toggle('on',on.includes(k));const inSt=on.includes('st');$('hud').classList.toggle('off',inSt);$('views').classList.toggle('on',on.includes('gal')||on.includes('list')||on.includes('pl'));};
 let flowT=0,dofT=0,sizeT=1;
 function go(s,sp=1.6){state=s;speed=sp;ptype=0;G[s]();ptype=0;aTy.needsUpdate=true;const t=s==='tunnel';flowT=t?1:0;dofT=0;sizeT=t?.6:1;save();}
 /* remember where the visitor is, so a reload or an update returns to the same place */
 const SK='atlas.place.v1';let restoring=false,view='G';
-function save(){if(restoring||!['galaxy','planet','story'].includes(state))return;const o={s:state,sel,m:curMoon,a:typeof curAudio!=='undefined'&&curAudio,v:view,t:Date.now()};
+function save(){if(restoring||!['galaxy','planet','story','ending'].includes(state))return;const o={s:state,sel,m:curMoon,a:typeof curAudio!=='undefined'&&curAudio,v:view,t:Date.now()};
  try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){}
- try{const h=o.s==='galaxy'?(o.v==='L'?'royxat':'galaktika'):o.s==='planet'?'p/'+o.sel:(o.a?'a/':'s/')+o.sel+'/'+EV[o.m].id;history.replaceState(null,'','#'+h);}catch(e){}}
+ try{const h=o.s==='galaxy'?(o.v==='L'?'royxat':'galaktika'):o.s==='planet'?'p/'+o.sel:o.s==='ending'?'y/'+o.sel:(o.a?'a/':'s/')+o.sel+'/'+EV[o.m].id;history.replaceState(null,'','#'+h);}catch(e){}}
 function readPlace(){const h=(location.hash||'').slice(1);
  if(h){const p=h.split('/');if(p[0]==='galaktika')return{s:'galaxy',sel:YUSUF,v:'G'};if(p[0]==='royxat')return{s:'galaxy',sel:YUSUF,v:'L'};
-  if(p[0]==='p')return{s:'planet',sel:+p[1]};if(p[0]==='s'||p[0]==='a'){const m=EV.findIndex(e=>e.id===p[2]);if(m>=0)return{s:'story',sel:+p[1],m,a:p[0]==='a'};}}
+  if(p[0]==='p')return{s:'planet',sel:+p[1]};if(p[0]==='y')return{s:'ending',sel:+p[1]};if(p[0]==='s'||p[0]==='a'){const m=EV.findIndex(e=>e.id===p[2]);if(m>=0)return{s:'story',sel:+p[1],m,a:p[0]==='a'};}}
  try{const o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&o.s&&Date.now()-o.t<12*3600e3)return o;}catch(e){}return null;}
 go('point',3);cam.position.copy(camP);
 
@@ -582,17 +628,23 @@ $('mlabels').onclick=e=>{const b=e.target.closest('.ml');if(b)enterMoon(+b.datas
 function enterMoon(m){curMoon=m;const c0=moonPos(m),c=new THREE.Vector3(c0.x,c0.y,c0.z).applyMatrix4(grp.matrixWorld);go('enter',1.6);show();tcL.copy(c);tcP.set(c.x*1.05,c.y+2,c.z+26);
  setTimeout(()=>openStory(m),1300);}
 function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].id==='quduq'){tcP.set(0,-12,15);tcL.set(2,34,4);U.uFar.value=200;}else if(EV[m].id==='yirtiq'){tcP.set(14,-12,-98);tcL.set(-10,-22,0);U.uFar.value=420;sizeT=1.35;}else{tcP.set(0,4,72);tcL.set(0,2,0);U.uFar.value=260;}
+ const fin=m===EV.length-1;$('next').textContent=fin?'Qissa yakuni ›':'Keyingi voqea ›';$('auNext').textContent=fin?'Qissa yakuni →':'Keyingi voqea →';
  const e=EV[m];$('sPill').textContent=(curAudio?'YUSUF ':'YUSUF SURASI · ')+e.ref;
  const st=$('st');st.classList.remove('up','up2','aud');show('st');requestAnimationFrame(()=>{st.classList.add('up');setTimeout(()=>st.classList.add('up2'),450);});stopAudio();}
-const step=d=>{const a=curAudio;openStory((curMoon+d+EV.length)%EV.length);if(a)openAudio();};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('auNext').onclick=()=>step(1);
+const step=d=>{if(d>0&&curMoon===EV.length-1)return openEnding();const a=curAudio;openStory((curMoon+d+EV.length)%EV.length);if(a)openAudio();};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('auNext').onclick=()=>step(1);
 $('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet();};
 $('sHome').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');$('toGal').onclick();};
+/* ending: opens from the last event, or by itself a few quiet seconds after the recitation of 12:100 is over */
+$('elabels').innerHTML=EV.map((e,i)=>`<span class="el ${CSIDE[i]}">${e.t}</span>`).join('');const elEls=[...$('elabels').children];let endWait=0;
+function openEnding(){curMoon=EV.length-1;stopAudio();$('st').classList.remove('up','up2');layers.end.classList.remove('said','done');elEls.forEach(l=>l.classList.remove('on'));$('endLn').textContent='';
+ eT0=performance.now();eEnd=RM?99:0;go('ending',1.5);U.uFar.value=eD*2.3;tcP.set(0,12,eD);tcL.set(0,0,0);show('end');}
+$('endAgain').onclick=()=>openStory(0);$('endGal').onclick=()=>$('toGal').onclick();
 let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3600);};
 
 
 /* audio (simulated) */
 let DUR=1,aT=0,playing=false,curAudio=false;const aud=new Audio();aud.preload='auto';
-aud.addEventListener('play',()=>{playing=true;syncIcon();});aud.addEventListener('pause',()=>{playing=false;syncIcon();});aud.addEventListener('ended',()=>{playing=false;syncIcon();});
+aud.addEventListener('play',()=>{playing=true;syncIcon();});aud.addEventListener('pause',()=>{playing=false;syncIcon();});aud.addEventListener('ended',()=>{playing=false;syncIcon();if(state==='story'&&curAudio&&curMoon===EV.length-1){clearTimeout(endWait);endWait=setTimeout(openEnding,6000);}});aud.addEventListener('play',()=>clearTimeout(endWait));
 const wv=$('wave');let dots='';for(let i=0;i<72;i++){const x=3+i*426/71,amp=Math.max(1,Math.round((Math.sin(i*.35)*.5+.5)*3*(.5+((i*37)%10)/14)+1));for(let k=0;k<amp;k++)for(const s of(k?[-1,1]:[0]))dots+=`<circle data-i="${i}" cx="${x.toFixed(1)}" cy="${(14+s*k*4.2).toFixed(1)}" r="1.1" fill="#EFECE3"/>`;}
 wv.innerHTML=dots+'<circle id="head" cy="14" r="3" fill="#A6C8B4"/>';const wdots=[...wv.querySelectorAll('circle[data-i]')];
 let arW=[];
@@ -605,7 +657,7 @@ function fitAr(){const ar=$('arT');ar.querySelectorAll('br').forEach(b=>b.remove
  const k=Math.ceil(ar.scrollWidth/ar.clientWidth*1.08),tot=arW.reduce((a,w)=>a+w.textContent.length,0);let acc=0,line=1;
  for(const w of arW){acc+=w.textContent.length;if(line<k&&acc>=tot*line/k){w.after(document.createElement('br'));line++;}}}
 addEventListener('resize',()=>{if(layers.au.classList.contains('on'))fitAr();});
-function stopAudio(){aud.pause();curAudio=false;save();$('sPill').textContent='YUSUF SURASI · '+EV[curMoon].ref;playing=false;layers.au.classList.remove('on');$('st').classList.remove('aud');}
+function stopAudio(){clearTimeout(endWait);aud.pause();curAudio=false;save();$('sPill').textContent='YUSUF SURASI · '+EV[curMoon].ref;playing=false;layers.au.classList.remove('on');$('st').classList.remove('aud');}
 function syncIcon(){$('pauseI').style.display=playing?'':'none';$('playI').style.display=playing?'none':'';$('pp').setAttribute('aria-label',playing?'To‘xtatish':'Davom ettirish');}
 $('listen').onclick=openAudio;$('pp').onclick=()=>{if(aud.ended)aud.currentTime=0;if(aud.paused)aud.play().catch(()=>{});else aud.pause();};
 $('auHide').onclick=()=>{stopAudio();show('st');};
@@ -659,6 +711,7 @@ const tmpC=new THREE.Vector3();let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  if(!introDone)intro();
  if(state==='planet'&&sel===YUSUF){for(let i=0;i<N;i++){const m=moonOf[i];if(m<0)continue;const c=moonPos(m),s=m===hovM?1.35:1;tP[i*3]=c.x+mLoc[i*3]*s;tP[i*3+1]=c.y+mLoc[i*3+1]*s;tP[i*3+2]=c.z+mLoc[i*3+2]*s;}}
+ if(state==='ending')endTick();
  if(state==='galaxy'&&!RM&&plRange.length){orbT+=dt;const ox=PL.map(p=>p.x),oz=PL.map(p=>p.z);orbitPos();PL.forEach((p,i)=>{if(!p.r)return;const dx=p.x-ox[i],dz=p.z-oz[i],[a,b]=plRange[i];for(let j=a;j<b;j++){tP[j*3]=p.x+plLoc[j*3];tP[j*3+2]=p.z+plLoc[j*3+2];P[j*3]+=dx;P[j*3+2]+=dz;}});}
  const k=1-Math.pow(.001,dt*speed*.35);
  for(let i=0;i<N*3;i++){P[i]+=(tP[i]-P[i])*k;C[i]+=(tC[i]-C[i])*k;}
@@ -669,7 +722,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   if(focus){const p=PL[sel];fv.set(p.x,p.y,p.z).applyMatrix4(grp.matrixWorld);const D=24+p.R*7,h=Math.hypot(fv.x,fv.z),ux=h>1?fv.x/h:0,uz=h>1?fv.z/h:1,sw=.62,dx=ux*Math.cos(sw)-uz*Math.sin(sw),dz=ux*Math.sin(sw)+uz*Math.cos(sw);
    tcP.set(fv.x+dx*Math.cos(el)*D,fv.y+Math.sin(el)*D,fv.z+dz*Math.cos(el)*D);tcL.copy(fv);dofT=1;U.uFocus.value=D;}
   else{const D=280+gPit*140;tcP.set(0,-8+Math.sin(el)*D,Math.cos(el)*D);tcL.set(0,-8,0);dofT=0;}}
- {const no=state==='galaxy'?1:state==='planet'||state==='enter'?.55:0;neb.material.opacity+=(no*.38-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;
+ {const no=state==='galaxy'?1:state==='planet'||state==='enter'?.55:state==='ending'?.4:0;neb.material.opacity+=(no*.38-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;
   const nu=nebP.material.uniforms;nu.uOp.value+=(no-nu.uOp.value)*Math.min(1,dt*.8);nu.uT.value=clock;nebP.visible=nu.uOp.value>.01;nebP.rotation.y=rot*.35+clock*.002;}
  if(state!=='galaxy'&&state!=='planet'&&state!=='enter')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);grp.rotation.y=rot;
  {const kk=Math.min(1,dt*4);if(state!=='story'){sRotT=0;sPitT=0;}sRot+=(sRotT-sRot)*kk;sPit+=(sPitT-sPit)*kk;
@@ -706,12 +759,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  audioTick(dt);
  R.render(scene,cam);requestAnimationFrame(frame);}
 function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();U.uAspect.value=cam.aspect;U.uScale.value=innerHeight*.14;}
-addEventListener('resize',()=>{size();lens();});size();
+addEventListener('resize',()=>{size();lens();if(state==='ending'){endPlace();U.uFar.value=eD*2.3;}});size();
 function restore(){const o=readPlace();if(!o)return;restoring=true;
  introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
  const i=Math.max(0,Math.min(24,o.sel|0));select(i);
  if(o.s==='galaxy'){go('galaxy',1.3);U.uFar.value=640;tcP.set(0,74,268);tcL.set(0,-8,0);camP.set(0,150,340);show('gal');setView(o.v==='L'?'L':'G');}
  else if(o.s==='planet'||i!==YUSUF){camP.set(0,16,130);openPlanet();}
+ else if(o.s==='ending')openEnding();
  else{const m=Math.max(0,Math.min(EV.length-1,o.m|0));openStory(m);if(o.a)openAudio();}
  restoring=false;save();}
 /* hand control with the camera — Google MediaPipe Hand Landmarker. Everything runs on the visitor's device;
