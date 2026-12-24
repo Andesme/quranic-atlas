@@ -1135,14 +1135,14 @@ let lkT=0;
 function sayLink(m){const [t,src]=LINK[EV[m].id],el=$('lk');clearTimeout(lkT);el.classList.remove('on');
  lkT=setTimeout(()=>{$('lkT').textContent=t;$('lkS').textContent='Yusuf surasi · '+src;el.classList.add('on');lkT=setTimeout(()=>el.classList.remove('on'),10000);},900);}
 const pill=()=>{$('sPill').innerHTML=(curAudio?'YUSUF ':'YUSUF <span class="wd">SURASI ·</span>')+EV[curMoon].ref;};
-function enterMoon(m){sand('qum-kirish');curMoon=m;const c0=moonPos(m),c=new THREE.Vector3(c0.x,c0.y,c0.z).applyMatrix4(grp.matrixWorld);go('enter',1.6);show();tcL.copy(c);tcP.set(c.x*1.05,c.y+2,c.z+26);
+function enterMoon(m){sand('qum-shamol-kirish');curMoon=m;const c0=moonPos(m),c=new THREE.Vector3(c0.x,c0.y,c0.z).applyMatrix4(grp.matrixWorld);go('enter',1.6);show();tcL.copy(c);tcP.set(c.x*1.05,c.y+2,c.z+26);
  setTimeout(()=>openStory(m),1300);}
 function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].id==='quduq'){tcP.set(0,-12,15);tcL.set(2,34,4);U.uFar.value=200;}else if(EV[m].id==='yirtiq'){placeScene();}else placeScene();
  {const s=SCN[EV[m].id];U.uFocusP.value.set(...(s?s.focus:[-19,-22,5.5]));U.uRange.value.set(...(s?s.range:[28,78]));}sayLink(m);
  const fin=m===EV.length-1;$('next').innerHTML=fin?'Qissa yakuni ›':'Keyingi<span class="wd">voqea</span> ›';$('auNext').textContent=fin?'Qissa yakuni →':'Keyingi voqea →';
  const e=EV[m];pill();$('listen').firstElementChild.style.display=e.au?'':'none';$('lisT').textContent=e.au?'Tinglash':'Oyatni o‘qish';
  const st=$('st');st.classList.remove('up','up2','aud');show('st');requestAnimationFrame(()=>{st.classList.add('up');setTimeout(()=>st.classList.add('up2'),450);});stopAudio();}
-const step=d=>{const a=curAudio;if(d>0&&curMoon===EV.length-1){openEnding();return sand('qum');}openStory((curMoon+d+EV.length)%EV.length);if(!a||!EV[curMoon].au)sand('qum');if(a)openAudio();};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('auNext').onclick=()=>step(1);
+const step=d=>{const a=curAudio;if(d>0&&curMoon===EV.length-1){openEnding();return sand('qum-shamol');}openStory((curMoon+d+EV.length)%EV.length);if(!a||!EV[curMoon].au)sand('qum-shamol');if(a)openAudio();};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('auNext').onclick=()=>step(1);
 $('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet();};
 $('sHome').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');$('toGal').onclick();};
 /* ending: opens from the last event, or by itself a few quiet seconds after the recitation of 12:100 is over */
@@ -1197,9 +1197,9 @@ $('snd').onclick=()=>{if(!amb.src)amb.src='audio/fon.mp3';sndOn=!sndOn;sndLabel(
 ['play','pause','ended'].forEach(ev=>aud.addEventListener(ev,()=>setTimeout(ambLevel,0)));
 document.addEventListener('visibilitychange',ambLevel);
 /* wind-blown sand while the particles scatter and gather between stories; follows the "Ovoz" button and never sounds over the recitation */
-const sandEls=['qum','qum','qum-kirish'].map(f=>{const a=new Audio();a.f=f;return a;});let sandAt=-1e9,sandN=0;
+const sandEls=['qum-shamol','qum-shamol','qum-shamol-kirish'].map(f=>{const a=new Audio();a.f=f;return a;});let sandAt=-1e9,sandN=0;
 function sand(f){if(!sndOn||playing||document.hidden||performance.now()-sandAt<350)return;sandAt=performance.now();
- const a=f==='qum'?sandEls[sandN^=1]:sandEls[2];a.preservesPitch=false;a.playbackRate=f==='qum'?.93+Math.random()*.14:1;a.currentTime=0;a.play().catch(()=>{});}
+ const a=f==='qum-shamol'?sandEls[sandN^=1]:sandEls[2];a.preservesPitch=false;a.playbackRate=f==='qum-shamol'?.93+Math.random()*.14:1;a.currentTime=0;a.play().catch(()=>{});}
 function sandStop(){sandEls.forEach(a=>a.pause());}
 aud.addEventListener('play',sandStop);
 
