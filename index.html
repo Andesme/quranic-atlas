@@ -1185,15 +1185,29 @@ function audioTick(dt){if(!layers.au.classList.contains('on'))return;if(!EV[curM
  const r=p*arW.length;arW.forEach((w,k)=>w.style.color=lerpC(DM,LIT,Math.min(1,Math.max(0,r-k))));
  const ft=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');$('tm').textContent=ft(aT)+' / '+ft(aud.duration||0);}
 
-/* ambient sound: an original slow desert score (audio/fon-sahro.mp3) — low drone, wind, distant drums, a reed line.
-   It fades out completely while the Qur'an recitation plays, and rests while the page is hidden. */
-const AMB=.8,amb=new Audio();amb.loop=true;amb.preload='none';amb.volume=0;let sndOn=false,ambT=0,ambV=0;
-function ambLevel(){clearInterval(ambT);const v=sndOn&&!playing&&!document.hidden?AMB:0,st=.05*AMB/(v?3:.8);
- if(v&&amb.paused)amb.play().catch(e=>{if(e.name!=='AbortError'&&sndOn){sndOn=false;sndLabel();toast('Bu brauzerda ovoz yoqilmadi.');}});
- // the level is kept here, not read back: iPhones ignore volume changes, and the sound must still stop
- ambT=setInterval(()=>{const d=v-ambV;ambV=Math.abs(d)<=st?v:ambV+Math.sign(d)*st;amb.volume=ambV;if(ambV===v){clearInterval(ambT);if(!v)amb.pause();}},50);}
+/* ambient sound: one deep, quiet space drone, made live in the browser, so it never loops, builds up or changes pace:
+   slow beating low tones and a far-off "cosmic wind". It fades out while the Qur'an recitation plays and rests while the page is hidden. */
+const AMB=.11;let sndOn=false,ac=null,gain=null,ambT=0;
+function buildSpace(ac){const gain=ac.createGain();gain.gain.value=0;
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-24;comp.ratio.value=3;gain.connect(comp);comp.connect(ac.destination);
+ const rv=ac.createConvolver(),len=ac.sampleRate*6,ib=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ib.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}rv.buffer=ib;
+ const wet=ac.createGain();wet.gain.value=.55;rv.connect(wet);wet.connect(gain);
+ const dry=ac.createGain();dry.gain.value=.6;dry.connect(gain);
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.4;lp.connect(dry);lp.connect(rv);
+ const lfo=(f,amt,target)=>{const o=ac.createOscillator();o.frequency.value=f;const g=ac.createGain();g.gain.value=amt;o.connect(g);g.connect(target);o.start();};
+ // the low notes carry the depth, the higher, softer ones keep it audible on laptop and phone speakers
+ [[55,.3],[82.4,.22],[110,.2],[164.8,.17],[220,.15],[329.6,.1],[440,.055],[659.3,.02]].forEach(([f,v],i)=>{[-1,1].forEach(sg=>{const o=ac.createOscillator();o.type=i<2?'sine':'triangle';o.frequency.value=f;o.detune.value=i<3?0:sg*(1.2+i*.35);
+  const g=ac.createGain();g.gain.value=v*.5;lfo(.017+i*.011,v*.07,g.gain);o.connect(g);g.connect(lp);o.start();});});
+ lfo(.021,120,lp.frequency);
+ const nb=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),nd=nb.getChannelData(0);let p=0;for(let i=0;i<nd.length;i++){p=p*.985+(Math.random()*2-1)*.15;nd[i]=p;}
+ const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=380;bp.Q.value=1.6;
+ const ng=ac.createGain();ng.gain.value=.16;lfo(.013,120,bp.frequency);lfo(.03,.025,ng.gain);ns.connect(bp);bp.connect(ng);ng.connect(rv);ng.connect(dry);ns.start();
+ return gain;}
+function ambLevel(){if(!ac)return;clearTimeout(ambT);const on=sndOn&&!playing&&!document.hidden;if(on)ac.resume().catch(()=>{});
+ gain.gain.setTargetAtTime(on?AMB:0,ac.currentTime,on?1.6:.25);if(!on)ambT=setTimeout(()=>ac.suspend().catch(()=>{}),1600);}
 const sndLabel=()=>{$('snd').textContent=sndOn?'Ovoz: yoqilgan':'Ovoz: o‘chiq';$('snd').setAttribute('aria-pressed',sndOn);};
-$('snd').onclick=()=>{if(!amb.src)amb.src='audio/fon-sahro.mp3';sndOn=!sndOn;sndLabel();ambLevel();if(sndOn)sandEls.forEach(a=>{if(!a.src){a.src='audio/'+a.f+'.mp3';a.preload='auto';}});else sandStop();};
+$('snd').onclick=()=>{if(!ac)try{ac=new AudioContext();gain=buildSpace(ac);}catch(e){ac=null;return toast('Bu brauzerda ovoz yoqilmadi.');}sndOn=!sndOn;sndLabel();ambLevel();if(sndOn)sandEls.forEach(a=>{if(!a.src){a.src='audio/'+a.f+'.mp3';a.preload='auto';}});else sandStop();};
 ['play','pause','ended'].forEach(ev=>aud.addEventListener(ev,()=>setTimeout(ambLevel,0)));
 document.addEventListener('visibilitychange',ambLevel);
 /* wind-blown sand while the particles scatter and gather between stories; follows the "Ovoz" button and never sounds over the recitation */
