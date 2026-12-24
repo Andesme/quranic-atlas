@@ -15,6 +15,7 @@ Qur’onda nomi zikr qilingan payg‘ambarlar qissalari haqidagi interaktiv hiko
 - Arabcha matn: Tanzil (Usmoniy yozuv).
 - O‘zbekcha tarjima: Shayx Muhammad Sodiq Muhammad Yusuf (Tanzil), kirilldan lotin yozuviga o‘girilgan, tafsir izohlari olib tashlangan.
 - Tilovat: Husayn Buxoriy. `audio/` papkasidagi qismlar to‘liq sura yozuvidan kesib olingan; oyat chegaralari avtomatik aniqlangan, tekshirib chiqish tavsiya etiladi.
+- Fon ovozi: `audio/fon.mp3`, shu sayt uchun yaratilgan original kompozitsiya. Tilovat paytida jim turadi.
 
 ## Ishga tushirish
 
