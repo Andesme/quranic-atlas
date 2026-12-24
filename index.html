@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qur’oniy Atlas</title>
 <meta name="claude:search" content="Qur’onda nomi zikr qilingan payg‘ambarlar haqidagi interaktiv hikoya sayti prototipi. Zarrachalardan iborat nuqta, sfera va tunnel orqali kirish, aylantirganda savol-javoblar, so‘ng sayyoralar galaktikasi, timeline va Yusuf qissasining yetti voqeasi yo‘ldoshlar ko‘rinishida. Qorong‘i fon, fil suyagi rangidagi zarrachalar, serif sarlavhalar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,8 @@
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--iv);font:16px/1.55 var(--ui);overflow-x:clip}
 body.lock{overflow:hidden}
-canvas#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;display:block;touch-action:none}
+body:not(.lock) canvas#c{touch-action:pan-y}
 button{font:inherit;color:inherit;cursor:pointer}
 .glass{border-radius:999px;padding:calc(10*var(--u)) calc(18*var(--u));display:inline-flex;align-items:center;gap:calc(8*var(--u));font-size:calc(15*var(--u));line-height:1.3;color:var(--iv);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 50%,rgba(255,255,255,0)),rgba(239,236,227,.06);border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:background .25s,transform .25s}
 .glass:hover{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 50%,rgba(255,255,255,0)),rgba(239,236,227,.1)}
@@ -45,6 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hud.off{opacity:0}#hud.off *{pointer-events:none!important}
 #hud .brand{pointer-events:auto;font-size:calc(16*var(--u));letter-spacing:.04em;color:var(--mut)}
 #hud .r{display:flex;gap:calc(28*var(--u));pointer-events:auto}
+.ic{display:none}
 .lnk{background:none;border:0;padding:4px 0;font-size:calc(16*var(--u));color:var(--mut)}.lnk:hover{color:var(--iv)}
 #views{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(48*var(--u));pointer-events:auto;padding:calc(4*var(--u));gap:calc(4*var(--u))}
 #views.on{display:flex}
@@ -67,7 +69,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #qa .lbl{font:500 calc(15*var(--u)) var(--mono);letter-spacing:.06em;color:var(--sage);text-transform:uppercase}
 #qa .src{font:calc(14*var(--u)) var(--mono);letter-spacing:.04em;color:var(--mut)}
 #qa .step{position:fixed;right:calc(72*var(--u));bottom:calc(56*var(--u));font:calc(14*var(--u)) var(--mono);color:var(--mut)}
-#hint{position:fixed;bottom:calc(40*var(--u));left:50%;transform:translateX(-50%);font-size:calc(14*var(--u));color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
+#hint{position:fixed;inset:auto;bottom:calc(40*var(--u));left:50%;transform:translateX(-50%);font-size:calc(14*var(--u));color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
 #hint i{width:1px;height:38px;background:linear-gradient(var(--iv),transparent);animation:drip 2.2s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 #start{margin-top:8px}
@@ -108,7 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 #list{background:rgba(8,11,13,.72);backdrop-filter:blur(6px);overflow:auto;padding:calc(150*var(--u)) calc(72*var(--u)) calc(60*var(--u))}
 #list h2{font-size:calc(48*var(--u));text-align:center;margin:0 0 calc(56*var(--u))}
-#list .grid{display:grid;grid-template-columns:repeat(3,calc(520*var(--u)));grid-auto-flow:column;grid-template-rows:repeat(9,auto);gap:0 calc(48*var(--u));justify-content:center}
+#list .grid{display:grid;grid-template-columns:repeat(3,minmax(0,calc(520*var(--u))));grid-auto-flow:column;grid-template-rows:repeat(9,auto);gap:0 calc(48*var(--u));justify-content:center}
 #list .row{display:flex;align-items:center;gap:calc(16*var(--u));padding:calc(12*var(--u));border:0;border-bottom:1px solid rgba(239,236,227,.1);background:none;text-align:left;width:100%}
 #list .row:hover{background:rgba(239,236,227,.05)}
 #list .row b{font:calc(13*var(--u)) var(--mono);color:var(--mut);font-weight:400}
@@ -142,12 +144,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 #st .top,#st .bot{position:fixed;left:calc(72*var(--u));right:calc(72*var(--u));display:flex;justify-content:space-between;align-items:center;gap:calc(10*var(--u));opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
 #st .top{top:calc(44*var(--u))}#st .bot{bottom:calc(52*var(--u))}
-#st.aud #listen{display:none}
+#st.aud #listen{display:none}#prev,#next{gap:.28em}
 #st{z-index:6}#au{z-index:5}
 #au .nx{pointer-events:auto;margin-left:calc(8*var(--u))}
 #st.up .bot{opacity:1;transform:none}#st.up2 .top{opacity:1;transform:none}
 #st .grp{display:flex;gap:calc(10*var(--u));align-items:center}
-#st .spill{position:absolute;left:50%;transform:translateX(-50%);font:500 calc(14*var(--u))/1.2 var(--mono);letter-spacing:.06em;padding:calc(8*var(--u)) calc(16*var(--u));pointer-events:none}
+#st .spill{gap:1ch;position:absolute;left:50%;transform:translateX(-50%);font:500 calc(14*var(--u))/1.2 var(--mono);letter-spacing:.06em;padding:calc(8*var(--u)) calc(16*var(--u));pointer-events:none}
 #st .hand{display:flex;align-items:center;gap:calc(14*var(--u));font-size:calc(14*var(--u));color:var(--mut);text-align:right;line-height:1.3}
 #st .hand button{width:calc(56*var(--u));height:calc(56*var(--u));padding:0;justify-content:center;font-size:calc(22*var(--u))}
 #st .drg{position:fixed;left:0;right:0;bottom:calc(64*var(--u));text-align:center;margin:0;font-size:calc(14*var(--u));color:var(--mut);opacity:0;transition:opacity .6s}#st.up .drg{opacity:1}#st.aud .drg{opacity:0}
@@ -170,10 +172,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="hpanel" hidden><canvas id="hcv" width="240" height="180"></canvas><p id="hmsg"></p><button class="glass" id="hclose" aria-label="Qo‘l bilan boshqarishni o‘chirish">×</button></div>
 <video id="hvid" playsinline muted hidden></video><div id="hdot" hidden></div>
 <section id="st" class="layer">
-  <div class="top"><div class="grp"><button class="glass" id="sBack">‹ Orqaga</button><button class="glass" id="sHome">Asosiy oynaga qaytish</button></div><span class="glass spill" id="sPill">YUSUF 12:4</span><div class="hand"><span>Qo‘l bilan<br>boshqarish</span><button class="glass" id="handB" aria-label="Qo‘l bilan boshqarish" aria-pressed="false"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button></div></div>
+  <div class="top"><div class="grp"><button class="glass" id="sBack">‹ Orqaga</button><button class="glass" id="sHome" aria-label="Asosiy oynaga qaytish"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span class="wd">Asosiy oynaga qaytish</span></button></div><span class="glass spill" id="sPill">YUSUF 12:4</span><div class="hand"><span>Qo‘l bilan<br>boshqarish</span><button class="glass" id="handB" aria-label="Qo‘l bilan boshqarish" aria-pressed="false"><svg width="55%" height="55%" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button></div></div>
   <div id="lk" aria-live="polite"><p class="serif" id="lkT"></p><span id="lkS"></span></div>
   <p class="drg">Sahnani aylantirish uchun torting</p>
-  <div class="bot"><button class="glass" id="prev">‹ Oldingi voqea</button><div class="grp"><button class="glass" id="listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tinglash</button><button class="glass" id="next">Keyingi voqea ›</button></div></div>
+  <div class="bot"><button class="glass" id="prev">‹ Oldingi<span class="wd">voqea</span></button><div class="grp"><button class="glass" id="listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EFECE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tinglash</button><button class="glass" id="next">Keyingi<span class="wd">voqea</span> ›</button></div></div>
 </section>
 <div id="toast" hidden></div>
 
@@ -225,13 +227,101 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="fin"><p class="ln serif" id="endLn" aria-live="polite"></p><span class="src">Yusuf surasi · 12:4 – 12:100</span><div class="acts"><button class="glass" id="endAgain">Qissani boshidan ko‘rish</button><button class="glass" id="endGal">Galaktikaga qaytish →</button></div></div>
 </section>
 
+<style>
+/* phones: one column of controls, readable text, fingertip-sized buttons */
+@media(max-width:700px),(max-height:500px),(max-width:900px) and (orientation:portrait){
+:root{--u:.88px;--pad:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--top:max(14px,env(safe-area-inset-top));--bot:max(18px,env(safe-area-inset-bottom))}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.glass{min-height:44px;font-size:14px}
+.glass:not(.ivb):not(.pri){backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 50%,rgba(255,255,255,0)),rgba(20,25,28,.82)}
+.wd{display:none}
+#hud{padding:var(--top) var(--pad) 0;height:auto;align-items:flex-start}
+#hud .brand,.lnk{font-size:13px;padding:10px 0;letter-spacing:.02em;white-space:nowrap}
+#hud .r{gap:18px}
+#views{top:calc(var(--top) + 46px);min-height:0}
+#views button{min-height:36px;font-size:14px;padding:0 18px}
+body:has(#pl.on) #views{display:none}
+#qa .q{font-size:min(56px,14.4vw)}#qa .a{font-size:min(38px,9.8vw)}#qa .a.end{font-size:min(38px,9.8vw)}
+#qa .box{padding:0 22px;gap:26px}#qa .lbl,#qa .src{font-size:12px;line-height:1.5}#qa .step{right:var(--pad);bottom:var(--bot);font-size:12px}
+#qa .ivb{font-size:17px;padding:14px 26px}#ear{font-size:13px}
+#hint{bottom:var(--bot);font-size:14px}
+#gal .card{left:var(--pad);right:var(--pad);max-width:none;bottom:calc(var(--bot) + 10px);gap:12px 18px;justify-content:space-between}
+#gal .card .n{font-size:31px;flex:1 1 auto}
+#gal .card .glass{font-size:15px;padding:0 20px}#cSoon{font-size:15px}
+.cnav .glass,#gal .card .cnav .glass{width:44px;height:44px;padding:0;font-size:22px}#cIdx{font-size:12px}
+#gal .card #enter{flex:1 0 100%;justify-content:center;min-height:48px}
+#guide{font-size:14px}#guide small{font-size:12px}
+#gal .tip{font-size:13px;white-space:nowrap}
+#list{padding:calc(var(--top) + 116px) var(--pad) 40px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(transparent 0 84px,#000 118px);mask-image:linear-gradient(transparent 0 84px,#000 118px)}
+#list.on{pointer-events:auto}
+#list h2{font-size:30px;margin-bottom:24px}
+#list .row{min-height:52px;padding:8px 4px;gap:14px}#list .row span{font-size:22px}#list .row b{font-size:12px}#list .row em{font-size:13px}
+#pl .ttl{left:var(--pad);right:var(--pad);top:calc(var(--top) + 46px);gap:4px}
+#pl .ttl .glass{font-size:14px;padding:0 16px;margin-bottom:10px}
+#pl .ttl .n{font-size:42px;margin-bottom:2px}#pl .ttl #pd{font-size:14px}
+#pl .ml{font-size:13px;padding:10px 6px}
+#st .top,#st .bot{left:var(--pad);right:var(--pad);gap:8px}
+#st .top{top:var(--top)}#st .bot{bottom:var(--bot)}
+#st .grp{gap:8px}
+#st .bot .glass,#st #sBack{padding:0 16px;white-space:nowrap}
+#sHome,#st .hand button{width:44px;height:44px;padding:0;justify-content:center;flex:none}
+#sHome .ic{display:block}
+#st .hand span{display:none}
+#st .spill{position:static;transform:none;min-height:0;font-size:12px;padding:0;background:none;border:0;box-shadow:none;white-space:nowrap}
+#st .drg{bottom:calc(var(--bot) + 58px);font-size:13px}
+#lk{top:calc(var(--top) + 54px);width:100%;padding:12px 22px 26px}
+#lk p{font-size:22px;margin-bottom:6px}#lk span{font-size:12px}
+#toast{bottom:90px}
+#hpanel{right:var(--pad);bottom:calc(var(--bot) + 62px);width:168px}
+#au{padding:0 var(--pad) calc(var(--bot) + 60px);background:linear-gradient(transparent 38%,rgba(8,11,13,.88) 54%,#080B0D)}
+#au>*{max-width:560px}
+#au .ar,#au .tr{white-space:normal;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;pointer-events:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(transparent,#000 14px calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 14px calc(100% - 14px),transparent);padding:12px 0;flex:none}
+#au.on .ar,#au.on .tr{pointer-events:auto}
+#au .ar{font-size:25px;line-height:1.9;max-height:min(214px,26vh)}
+#au .tr{font-size:15px;line-height:1.5;color:#5FAE82;margin:0 auto 10px;max-height:min(137px,17vh)}
+#au .pl{width:100%;gap:14px}
+#au .ring{width:48px;height:48px;flex:none}
+#wave{flex:1;width:auto;height:28px}
+#au .meta{flex:none}#au .meta small{font-size:12px}#au .hide{font-size:13px;padding:6px 0}
+#au .nx{display:none}
+#end .fin{bottom:calc(var(--bot) + 8px)}#end .ln{font-size:min(28px,7.4vw)}
+}
+@media(min-width:501px) and (max-width:900px) and (orientation:portrait){#list .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(13,auto);gap:0 36px}}
+@media(max-width:350px){#gal .card .n{font-size:26px}#gal .card{column-gap:8px}#gal .card .cnav{gap:7px}#hud .r{flex-direction:column;align-items:flex-end;gap:0}#st .bot .glass,#st #sBack{padding:0 11px}#st .grp{gap:6px}}
+/* a phone held sideways: low screen, so everything sits on the edges */
+@media(max-height:500px) and (min-width:501px){
+#views{top:var(--top)}
+#qa .q{font-size:44px}#qa .a,#qa .a.end{font-size:32px}#qa .box{gap:14px}
+#gal .card{justify-content:flex-start;right:auto}#gal .card #enter{flex:none;min-height:44px}
+#pl .ttl{right:auto;max-width:210px}#pl .ttl .n{font-size:34px}#pl .ttl #pd{display:none}
+#lk p{font-size:20px}#lk{padding-top:4px;top:calc(var(--top) + 48px)}
+#st .drg{bottom:calc(var(--bot) + 14px)}
+#au{background:linear-gradient(transparent 20%,rgba(8,11,13,.88) 48%,#080B0D)}
+#au>*{max-width:680px}
+#au .ar{font-size:22px;line-height:1.8;max-height:104px}#au .tr{font-size:14px;max-height:66px;margin-bottom:0}
+#au .pl{max-width:calc(100% - 270px);position:absolute;bottom:var(--bot);left:50%;transform:translateX(-50%)}
+#end .ln{font-size:22px;max-width:none}#end .fin{gap:6px;bottom:var(--bot)}#end .acts{margin-top:4px}
+}
+@media(max-height:640px){#st.aud #lk{opacity:0}}
+/* slow devices: no live blur behind glass */
+body.lite .glass,body.lite #hpanel,body.lite #list{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.lite #list{background:rgba(8,11,13,.94)}
+</style>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const SIL=[.80,.83,.86],IV=[.937,.925,.89],SAGE=[.65,.78,.71],GOLD=[.96,.8,.5],RED=[.86,.47,.42],DIMC=[.55,.58,.57],TEAL=[.36,.55,.56],DUSK=[.42,.47,.66];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const N=innerWidth<700?30000:80000;
+const PHONE=innerWidth<700||Math.min(screen.width,screen.height)<600;
+/* quality: how many particles this device can carry. A first guess from the hardware; the frame loop lowers it if the device still struggles, and the result is remembered for a week */
+const QK='atlas.quality.v1',QN=PHONE?[42000,28000,18000]:[80000,50000,30000],QP=[2,1.5,1];
+let q=(()=>{try{const o=JSON.parse(localStorage.getItem(QK)||'null');if(o&&Date.now()-o.t<7*864e5)return Math.max(0,Math.min(2,o.q|0));}catch(e){}
+ const m=navigator.deviceMemory,c=navigator.hardwareConcurrency||4;return m&&m<=2?2:(m&&m<=4&&c<=4)||c<=2?1:0;})();
+let N=QN[q];
+// upright screens get their own, narrower composition of every wide scene
+let tall=innerWidth/innerHeight<.8,low=!tall&&innerHeight<500;
 const NAMES=['Odam','Idris','Nuh','Hud','Solih','Ibrohim','Lut','Ismoil','Ishoq','Ya’qub','Yusuf','Ayyub','Shuayb','Muso','Horun','Zulkifl','Dovud','Sulaymon','Ilyos','Alyasa’','Yunus','Zakariyo','Yahyo','Iso','Muhammad'];
 const YUSUF=10;
 // prophets whose story is open; everyone else is shown with a quiet “Tez orada”
@@ -256,7 +346,7 @@ const EV=[
 /* ---------- three setup ---------- */
 const cv=$('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:false});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x080B0D,1);
+const ratio=()=>Math.min(devicePixelRatio,QP[q]);R.setPixelRatio(ratio());document.body.classList.toggle('lite',q>0);R.setClearColor(0x080B0D,1);
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,3000);
 const grp=new THREE.Group();scene.add(grp);
@@ -302,7 +392,7 @@ const sky=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture
 const hc=document.createElement('canvas');hc.width=hc.height=256;{const g=hc.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);for(let i=0;i<=16;i++){const t=i/16;gr.addColorStop(t,`rgba(255,243,222,${(Math.pow(1-t,3)*(1-t*t)).toFixed(4)})`);}g.fillStyle=gr;g.fillRect(0,0,256,256);}
 const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(hc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));halo.position.set(-10,-22,5.4);halo.scale.set(44,44,1);grp.add(halo);
 /* deep-space clouds: a painted nebula sky far behind everything (wraps seamlessly around the view) */
-const neb=(()=>{const W=1536,H=768,c2=document.createElement('canvas');c2.width=W;c2.height=H;const g=c2.getContext('2d'),im=g.createImageData(W,H),d=im.data;
+const neb=(()=>{const W=PHONE||q?768:1536,H=W/2,c2=document.createElement('canvas');c2.width=W;c2.height=H;const g=c2.getContext('2d'),im=g.createImageData(W,H),d=im.data;
  const hsh=(x,y,s)=>{let h=(x*374761393+y*668265263+s*982451653)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;};
  const vn=(x,y,per,s)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),x0=((xi%per)+per)%per,x1=(x0+1)%per;
   const a=hsh(x0,yi,s),b=hsh(x1,yi,s),c=hsh(x0,yi+1,s),e=hsh(x1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+e)*u*v;};
@@ -318,9 +408,11 @@ const neb=(()=>{const W=1536,H=768,c2=document.createElement('canvas');c2.width=
  const m=new THREE.Mesh(new THREE.SphereGeometry(1500,48,24),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide,transparent:true,opacity:0,depthWrite:false}));
  m.renderOrder=-2;m.rotation.z=.32;scene.add(m);return m;})();
 /* glittering nebula made of fine particles (filaments, knots and one ring-shaped cloud), far behind the system, low contrast */
-const nebP=(()=>{const M=innerWidth<700?65000:220000,pos=new Float32Array(M*3),col=new Float32Array(M*3),al=new Float32Array(M),sz=new Float32Array(M),sd=new Float32Array(M);let k=0;
+const nebP=(()=>{const M=PHONE?65000:220000,pos=new Float32Array(M*3),col=new Float32Array(M*3),al=new Float32Array(M),sz=new Float32Array(M),sd=new Float32Array(M);let k=0;
  const R=Math.random,G=()=>(R()+R()+R()+R()-2)*.87;
- const P=(x,y,z,c,a,s)=>{if(k>=M)return;pos[k*3]=x;pos[k*3+1]=y;pos[k*3+2]=z;const j=.92+R()*.16;col[k*3]=c[0]*j;col[k*3+1]=c[1]*j;col[k*3+2]=c[2]*j;al[k]=a;sz[k]=s;sd[k]=R()*6.283;k++;};
+ // stored in scattered order, so that drawing only the first part thins every cloud evenly
+ const gcd=(a,b)=>b?gcd(b,a%b):a;let sp=Math.floor(M*.618);while(gcd(sp,M)>1)sp++;
+ const P=(x,y,z,c,a,s)=>{if(k>=M)return;const i=k*sp%M;pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;const j=.92+R()*.16;col[i*3]=c[0]*j;col[i*3+1]=c[1]*j;col[i*3+2]=c[2]*j;al[i]=a;sz[i]=s;sd[i]=R()*6.283;k++;};
  const pal=[[.5,.64,.86],[.4,.6,.72],[.68,.76,.9],[.84,.87,.92],[.88,.78,.64]],pick=()=>{const r=R();return r<.4?pal[0]:r<.68?pal[1]:r<.87?pal[2]:r<.96?pal[3]:pal[4];};
  const nrm=(x,y,z)=>{const l=Math.hypot(x,y,z);return[x/l,y/l,z/l];};
  const cx=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -340,10 +432,10 @@ const nebP=(()=>{const M=innerWidth<700?65000:220000,pos=new Float32Array(M*3),c
  while(k<M){const d=nrm(G(),G()*.8,G()),r=1150+R()*350,br=R()<.06;P(d[0]*r,d[1]*r,d[2]*r,pal[br?3:(R()<.5?2:0)],br?.35+R()*.5:.06+R()*.16,br?2+R()*2.2:1+R()*.8);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
  g.setAttribute('aA',new THREE.BufferAttribute(al,1));g.setAttribute('aS',new THREE.BufferAttribute(sz,1));g.setAttribute('aD',new THREE.BufferAttribute(sd,1));
- const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uOp:{value:0},uPR:{value:Math.min(devicePixelRatio,2)},uT:{value:0}},
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uOp:{value:0},uPR:{value:ratio()},uT:{value:0}},
   vertexShader:'attribute vec3 color;attribute float aA,aS,aD;uniform float uOp,uPR,uT;varying vec3 vC;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aS*uPR*(1100./-mv.z);vC=color;vA=aA*uOp*(aS>2.?.75+.25*sin(uT*.9+aD):1.);}',
   fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.3,d));}'});
- const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=-1;scene.add(p);return p;})();
+ const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=-1;g.setDrawRange(0,M*[1,.6,.35][q]);p.userData.M=M;scene.add(p);return p;})();
 
 
 /* ---------- target helpers ---------- */
@@ -394,12 +486,12 @@ const G={
    A last, fainter gold arc ties the fulfilment back to the first dream. */
 const CON=[[-35,17,-3],[-28,0,4],[-17,-8,-2],[-6,-1,5],[5,-11,-4],[15,-1,3],[25,6,-3],[35,19,2]];
 // where each name sits, so that it never lies on a line
-const CSIDE=['lt','lt','','up','','rt','rt','rt'],eOrb=(m,e)=>{const o=moonPos(0,2.98-m/8*6.283+e*.07);o.x*=eSx;return o;};
+const CSIDE=['lt','lt','','up','','rt','rt','rt'],eOrb=(m,e)=>moonPos(0,2.98-m/8*6.283+e*.07);
 const E_GATHER=2,E_LINES=6.6,E_SEG=.9,E_ARC=E_LINES+7*E_SEG+.3,E_SAY=E_ARC+1.4,E_DONE=E_SAY+3.4;
 let eT0=0,eMoon=0,eLine=0,eEnd=0,eSx=1,eSy=1,eD=88,eLy=-11;const eU=new Float32Array(N),eSeg=new Int8Array(N),eJ=new Float32Array(N*3);
 const ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 const conPos=m=>({x:CON[m][0]*eSx,y:CON[m][1]*eSy,z:CON[m][2]});
-function endPlace(){const as=innerWidth/innerHeight,tall=as<.8;eSx=tall?.45:1;eSy=tall?1.25:1;eD=Math.max(88,(tall?26:46)/(Math.tan(27.5*Math.PI/180)*as));eLy=tall?-eD*.13:-11;
+function endPlace(){const as=innerWidth/innerHeight,tall=as<.8;eSx=tall?.45:1;eSy=tall?1.25:1;eD=Math.max(88,(tall?17/(1-132/Math.max(300,innerWidth)):46)/(Math.tan(27.5*Math.PI/180)*as));eLy=tall?-eD*.13:-11;
  for(let j=eMoon;j<eLine;j++){const g=eSeg[j],u=eU[j],a=conPos(g),b=conPos((g+1)%8);let x=a.x+(b.x-a.x)*u,y=a.y+(b.y-a.y)*u,z=a.z+(b.z-a.z)*u;if(g===7)y+=Math.sin(u*Math.PI)*9*eSy;
   tP[j*3]=x+eJ[j*3];tP[j*3+1]=y+eJ[j*3+1];tP[j*3+2]=z+eJ[j*3+2];}}
 G.ending=()=>{wi=0;const per=Math.floor(N*.03);
@@ -506,12 +598,18 @@ function yusufLight(){const F=x=>Math.floor(N*x),g=()=>(rnd()+rnd()+rnd()+rnd()-
    No prophet is ever drawn as a figure: Yusuf (a.s.) and Ya’qub (a.s.) are present only as formless light.
    cam/look: camera, half: half the width that must fit, focus/range: where the mist begins, glow: soft halos [x,y,z,size,opacity,the moving group it follows] */
 const SCN={
- tush:{cam:[0,-2,84],look:[0,2,0],half:58,size:1.5,focus:[0,0,0],range:[62,120],glow:[[0,-15,6,34,.6],[-12,15,-10,30,.4,11],[13,15,-10,20,.2,12]]},
- qon:{cam:[4,-1,64],look:[3,-1,0],half:42,size:1.4,focus:[0,-4,-6],range:[48,105],glow:[[30,-15,-14,30,.55]]},
- zindon:{cam:[0,5,75],look:[0,4,0],half:50,size:1.4,focus:[0,0,-4],range:[56,100],glow:[[0,-10,2,34,.6],[0,22,-23,26,.35]]},
- podshoh:{cam:[0,7,84],look:[0,-3,0],half:60,size:1.4,focus:[0,-6,0],range:[66,115],glow:[]},
- koz:{cam:[0,-1,76],look:[0,2,0],half:52,size:1.4,focus:[4,0,-10],range:[62,125],glow:[[16,-12,-34,96,.6]]},
- royob:{cam:[0,6,84],look:[0,2,0],half:54,size:1.45,focus:[0,-2,0],range:[56,115],glow:[[0,-4,-9,40,.7],[-7.4,-6.6,-8,16,.35],[7.4,-6.6,-8,16,.25]]}};
+ tush:{cam:[0,-2,84],look:[0,2,0],half:58,size:1.5,focus:[0,0,0],range:[62,120],glow:[[0,-15,6,34,.6],[-12,15,-10,30,.4,11],[13,15,-10,20,.2,12]],
+  tall:{look:[0,4,0],cam:[0,2,84],half:27,glow:[[0,-23,6,34,.6],[-9,13,-10,28,.4,11],[10,13,-10,19,.2,12]]}},
+ qon:{cam:[4,-1,64],look:[3,-1,0],half:42,size:1.4,focus:[0,-4,-6],range:[48,105],glow:[[30,-15,-14,30,.55]],
+  tall:{cam:[0,3,64],look:[0,1,0],half:26,glow:[[3,-15,-14,30,.55]]}},
+ zindon:{cam:[0,5,75],look:[0,4,0],half:50,size:1.4,focus:[0,0,-4],range:[56,100],glow:[[0,-10,2,34,.6],[0,22,-23,26,.35]],
+  tall:{cam:[0,8,75],look:[0,7,0],half:29,glow:[[0,-13,2,34,.6],[0,36,-23,26,.35]]}},
+ podshoh:{cam:[0,7,84],look:[0,-3,0],half:60,size:1.4,focus:[0,-6,0],range:[66,115],glow:[],
+  tall:{cam:[0,8,84],look:[0,-3,0],half:29,range:[70,120]}},
+ koz:{cam:[0,-1,76],look:[0,2,0],half:52,size:1.4,focus:[4,0,-10],range:[62,125],glow:[[16,-12,-34,96,.6]],
+  tall:{cam:[0,3,76],look:[0,4,0],half:26,glow:[[0,-14,-34,84,.6]]}},
+ royob:{cam:[0,6,84],look:[0,2,0],half:54,size:1.45,focus:[0,-2,0],range:[56,115],glow:[[0,-4,-9,40,.7],[-7.4,-6.6,-8,16,.35],[7.4,-6.6,-8,16,.25]],
+  tall:{cam:[0,10,84],look:[0,5,0],half:28}}};
 const F=x=>Math.floor(N*x),W1=[1,1,1],gs=()=>(rnd()+rnd()+rnd()+rnd()-2)*.87;
 // slow, one-time movements inside a scene: particle j starts at its target + mvD and settles as its group's time passes
 const mvD=new Float32Array(N*3),mvB=new Float32Array(N*3),mvG=new Uint8Array(N);let mvT=[],mvEnd=0,sT0=0;
@@ -531,9 +629,9 @@ function solid(parts,at,n,c,al,sc=1,flip=1){
   if(parts.some((o,m)=>m!==k&&inside(x,y,z,o)))continue;
   put(at[0]+x*sc*flip,at[1]+y*sc,at[2]+z*sc,c,al*(.2+.8*Math.max(0,-nx*flip*.35+ny*.65+nz*.5)));i++;}}
 // flowing ground in long rows, like the torn shirt scene
-function land(ty,al=1,n=.3){ptype=1;const m=F(n);
- for(let L=0;L<70;L++){const z0=-125+L*2.7,ph=L*1.7;for(let i=0;i<m/70;i++){const x=-150+rnd()*300,z=z0+6*Math.sin(x*.02+ph)+(rnd()-.5)*1.5;put(x,ty(x,z)+(rnd()-.5)*.5,z,W1,(.2+.5*rnd())*(L%5===0?1.4:1)*al*near(z));}}
- for(let i=0;i<m*.4;i++){const x=-150+rnd()*300,z=-125+rnd()*180;put(x,ty(x,z)+(rnd()-.3)*1.1,z,W1,(.07+rnd()*.2)*al*near(z));}ptype=0;}
+function land(ty,al=1,n=.3){ptype=1;const m=F(n),LX=tall?95:150;
+ for(let L=0;L<70;L++){const z0=-125+L*2.7,ph=L*1.7;for(let i=0;i<m/70;i++){const x=LX*(rnd()*2-1),z=z0+6*Math.sin(x*.02+ph)+(rnd()-.5)*1.5;put(x,ty(x,z)+(rnd()-.5)*.5,z,W1,(.2+.5*rnd())*(L%5===0?1.4:1)*al*near(z));}}
+ for(let i=0;i<m*.4;i++){const x=LX*(rnd()*2-1),z=-125+rnd()*180;put(x,ty(x,z)+(rnd()-.3)*1.1,z,W1,(.07+rnd()*.2)*al*near(z));}ptype=0;}
 const near=z=>1-.8*ease(14,52,z);
 const hills=(G,flat=30)=>(x,z)=>G+Math.min(1,Math.max(0,(Math.hypot(x,z)-flat)/45))*(5*Math.sin(x*.035+z*.02)+3*Math.sin(z*.07-x*.015)+2*Math.sin((x+z)*.05));
 // a formless light: bright heart, soft edge, a pool of light under it
@@ -558,22 +656,23 @@ function garment(n,f,tint){ptype=5;const m=F(n);for(let i=0;i<m;){const part=rnd
 
 const SCENE={
  // 12:4 — eleven stars, the sun and the moon come down toward one quiet light
- tush(){const lx=0,ly=-15,lz=6;mvT=[];
+ tush(){const lx=0,ly=tall?-23:-15,lz=6,aw=tall?24:47,ah=tall?46:32,sx=tall?9:12,sy=tall?13:15;mvT=[];
   const body=(m,x,y,z,make)=>{const s=wi,g=mvT.length+1;make();const e=wi;
    // threads of light: each one bends toward the light below
    for(let i=0,n=F(.0042);i<n;i++){const t=Math.pow(rnd(),.8),k=t*t,qx=x+(lx-x)*(t*.35+k*.65),qy=y+(ly-y)*(t*.9+k*.1)-2;put(qx+gs()*.1,qy+gs()*.1,z+(lz-z)*t,m>10?WARM:W1,.34*(1-t*.75));}
    mvT.push([1.5+m*.35,8+m*.35]);move(s,e,g,[x*.1,6,0]);move(e,wi,g,(px,py)=>[x*.1,Math.max(0,(py-ly)/(y-ly))*6,0]);};
-  for(let s=0;s<11;s++){const a=Math.PI*(.05+.9*s/10),x=Math.cos(a)*47,y=-4+Math.sin(a)*32-(s%2?0:2.5),z=-10+Math.sin(s*2.3)*5;if(s===5)body(s,0,y-1,z,()=>star(0,y-1,z,1.35,.0062,W1));else body(s,x,y,z,()=>star(x,y,z,1.05+hsh(s)*.35,.0062,W1));}
-  body(11,-12,15,-10,()=>sunAt(-12,15,-10,4.6,.055,GOLD));body(12,13,15,-10,()=>moonAt(13,15,-10,4.4,.035,SIL));
-  mvEnd=wi;light(lx,ly,lz,7,.045,WARM,-23);land(hills(-23.4,16),1,.27);},
+  for(let s=0;s<11;s++){const a=Math.PI*(.05+.9*s/10),x=Math.cos(a)*aw,y=-4+Math.sin(a)*ah-(s%2?0:2.5),z=-10+Math.sin(s*2.3)*5;if(s===5)body(s,0,y-1,z,()=>star(0,y-1,z,1.35,.0062,W1));else body(s,x,y,z,()=>star(x,y,z,1.05+hsh(s)*.35,.0062,W1));}
+  body(11,-sx,sy,-10,()=>sunAt(-sx,sy,-10,4.6,.055,GOLD));body(12,sx+1,sy,-10,()=>moonAt(sx+1,sy,-10,4.4,.035,SIL));
+  mvEnd=wi;light(lx,ly,lz,7,.045,WARM,ly-8);land(hills(ly-8.4,16),1,.27);},
  // 12:18 — the shirt, whole, with false blood; behind it the light in the father’s tent does not go out
- qon(){const T=-.1,f=(x,y,z)=>{const s=1.18;return[-9+(x*Math.cos(T)-y*Math.sin(T))*s+z*.25,2+(y*Math.cos(T)+x*Math.sin(T))*s,4+z*s+x*.12];};
+ qon(){const T=-.1,f=(x,y,z)=>{const s=1.18;return[(tall?0:-9)+(x*Math.cos(T)-y*Math.sin(T))*s+z*.25,(tall?14:2)+(y*Math.cos(T)+x*Math.sin(T))*s,4+z*s+x*.12];};
   const BL=[[-1.6,-3.2,3.1],[2.2,-6.4,2.5],[-3.8,-8.2,1.9],[.8,.6,1.5],[4.6,-2.4,1.2],[-10.6,-2.4,1.5],[11.6,-4.6,1.1]],blood=(x,y)=>{let b=0;for(const [cx,cy,r] of BL){const a=Math.atan2(y-cy,x-cx),e=r*(1+.2*Math.sin(a*3+cx)+.12*Math.sin(a*7+cy));b=Math.max(b,1-Math.hypot(x-cx,y-cy)/e);}return b;};
   garment(.27,f,(x,y,z,a)=>{const b=z>-.4?blood(x,y):0;return b>0&&rnd()<.35+b*2.2?[[.84,.2,.16],Math.min(1,a*.9+.25)]:[W1,a];});
   // the wooden pole it hangs on, and two posts
-  const wood=[.86,.78,.66];solid([[-30,9.6,3,11,10.6,3.4,.32,.26]],[0,0,0],F(.007),wood,.8);solid([[-28,-20,3,-27.6,12,3,.42,.3],[8.6,-20,3.4,8.8,13,3.4,.42,.3]],[0,0,0],F(.013),wood,.75);
+  const wood=[.86,.78,.66];const pw=tall?[-23,22,21.6,-21,20.5]:[-30,11,9.6,-28,8.6];
+  solid([[pw[0],pw[2],3,pw[1],pw[2]+1,3.4,.32,.26]],[0,0,0],F(.007),wood,.8);solid([[pw[3],-20,3,pw[3]+.4,pw[2]+2.4,3,.42,.3],[pw[4],-20,3.4,pw[4]+.2,pw[2]+3.4,3.4,.42,.3]],[0,0,0],F(.013),wood,.75);
   // tent: a low, wide roof of heavy cloth on poles, an opening with light in it
-  const tx=30,tz=-24,peak=u=>1-Math.abs(((u+1)*1.5)%1-.5)*2,ridge=u=>-2.5-1.8*(1-peak(u))*(1-Math.abs(u)*.3)-5*Math.pow(Math.abs(u),4),eave=u=>-10-1.1*Math.sin(((u+1)*1.5%1)*Math.PI)-3.5*Math.pow(Math.abs(u),4);
+  const tx=tall?3:30,tz=-24,peak=u=>1-Math.abs(((u+1)*1.5)%1-.5)*2,ridge=u=>-2.5-1.8*(1-peak(u))*(1-Math.abs(u)*.3)-5*Math.pow(Math.abs(u),4),eave=u=>-10-1.1*Math.sin(((u+1)*1.5%1)*Math.PI)-3.5*Math.pow(Math.abs(u),4);
   for(let i=0,n=F(.085);i<n;i++){const u=rnd()*2-1,X=tx+u*23;let y,z,a;
    if(rnd()<.62){const v=rnd(),a0=ridge(u),b0=eave(u);y=a0+(b0-a0)*v-Math.sin(v*Math.PI)*.9;z=tz+v*11;a=.12+.34*Math.pow(.5+.5*Math.sin(u*58+v*2),2);if(v>.965||v<.03)a=.85;}
    else{if(Math.abs(u)<.3)continue;const v=rnd();y=eave(u)+(-20-eave(u))*v;z=tz+10.6+Math.sin(u*70)*.4;a=.1+.3*Math.pow(.5+.5*Math.sin(u*70),2);if(Math.abs(u)<.315)a=.6;}put(X,y,z,W1,a);}
@@ -584,18 +683,21 @@ const SCENE={
  // 12:36 — a cell with one window; two dreams on either side of the light that will explain them
  zindon(){const G=-21,wood=[.9,.82,.7];
   const block=(id,fr,vy)=>Math.sin(fr*Math.PI)*Math.sin(vy*Math.PI)*.6+hsh(id)*.4;
-  for(let i=0,n=F(.25);i<n;){const x=-62+rnd()*124,y=G+rnd()*56,row=Math.floor((y-G)/5),vy=(y-G)/5-row,u=x/9+(row%2)*.5,fr=u-Math.floor(u);if(Math.abs(x)<7.4&&y>14.5&&y<28.5)continue;if((fr<.05||fr>.95||vy<.08||vy>.92)&&rnd()>.06)continue;
-   const d=Math.hypot(x*.8,y-12);put(x,y,-26+block(row*97+Math.floor(u),fr,vy)*1.4,W1,(.14+.44*block(row*97+Math.floor(u),fr,vy))*Math.max(.22,1.25-d/42));i++;}
+  const wu=tall?14:0,wx=tall?42:62;
+  for(let i=0,n=F(.25);i<n;){const x=wx*(rnd()*2-1),y=G+rnd()*(56+wu),row=Math.floor((y-G)/5),vy=(y-G)/5-row,u=x/9+(row%2)*.5,fr=u-Math.floor(u);if(Math.abs(x)<7.4&&y>14.5+wu&&y<28.5+wu)continue;if((fr<.05||fr>.95||vy<.08||vy>.92)&&rnd()>.06)continue;
+   const d=Math.hypot(x*.8,(y-12-wu*.6)*(tall?.75:1));put(x,y,-26+block(row*97+Math.floor(u),fr,vy)*1.4,W1,(.14+.44*block(row*97+Math.floor(u),fr,vy))*Math.max(.22,1.25-d/42));i++;}
+  const w0=wi;
   // window: stone frame, bars, the bright sky behind them
   for(let i=0,n=F(.012);i<n;i++){const s=rnd()*4;let x,y;if(s<2){x=(s<1?-1:1)*(7.6+rnd());y=14+rnd()*15;}else{x=(rnd()-.5)*17;y=s<3?14-rnd():28.6+rnd();}put(x,y,-24.5+rnd(),W1,.8);}
   for(let b=-2;b<=2;b++)solid([[b*2.7,14,-24.6,b*2.7,28.6,-24.6,.3,.3]],[0,0,0],F(.0022),W1,1);
   ptype=6;for(let i=0,n=F(.012);i<n;i++)put((rnd()-.5)*14.6,14.2+rnd()*14.2,-27,WARM,.22+rnd()*.3);
+  for(let j=w0;j<wi;j++)tP[j*3+1]+=wu;
   // the shaft of light falling to the floor
-  ptype=3;for(let i=0,n=F(.075);i<n;i++){const t=rnd(),b=Math.floor(rnd()*4),w=((b+.12+rnd()*.76)/4-.5)*2,x=w*(7+t*5),y=28-t*(27-G-14)-rnd()*(13-t*4)*(1-t*.55);put(x,Math.max(G+.2,y-t*12),-24+t*30,WARM,(.3-.18*t)*(.4+.6*rnd()));}
+  ptype=3;for(let i=0,n=F(.075);i<n;i++){const t=rnd(),b=Math.floor(rnd()*4),w=((b+.12+rnd()*.76)/4-.5)*2,x=w*(7+t*5),y=28-t*(27-G-14)-rnd()*(13-t*4)*(1-t*.55);put(x,G+(Math.max(G+.2,y-t*12)-G)*(1+wu/49),-24+t*30,WARM,(.3-.18*t)*(.4+.6*rnd()));}
   for(let i=0,n=F(.03);i<n;i++){const b=Math.floor(rnd()*4),w=((b+.1+rnd()*.8)/4-.5)*2;put(w*13,G+.3,-3+rnd()*18,WARM,.18+rnd()*.3);}ptype=0;
-  light(0,-11.5,3,7.5,.05,WARM);
+  light(0,tall?-14.5:-11.5,3,tall?6.4:7.5,.05,WARM);
   // stone floor
-  ptype=0;for(let i=0,n=F(.15);i<n;){const x=-70+rnd()*140,z=-26+rnd()*66,u=x/10+Math.floor((z+26)/8)%2*.5,fx=u-Math.floor(u),fz=(z+26)/8%1;if((fx<.04||fz<.05)&&rnd()>.08)continue;put(x,G,z,W1,(.08+.2*hsh(Math.floor(u)*31+Math.floor((z+26)/8)))*Math.max(.3,1.3-Math.hypot(x,z)/50));i++;}
+  ptype=0;for(let i=0,n=F(.15);i<n;){const x=(tall?45:70)*(rnd()*2-1),z=-26+rnd()*66,u=x/10+Math.floor((z+26)/8)%2*.5,fx=u-Math.floor(u),fz=(z+26)/8%1;if((fx<.04||fz<.05)&&rnd()>.08)continue;put(x,G,z,W1,(.08+.2*hsh(Math.floor(u)*31+Math.floor((z+26)/8)))*Math.max(.3,1.3-Math.hypot(x,z)/50));i++;}
   // dream cloud around each vision
   const s0=wi;for(const cx of[-31,31])for(let i=0,n=F(.022);i<n;i++){const a=rnd()*6.283,k=Math.floor(rnd()*7),q=14.4+Math.sin(a*3+k)*1.1+Math.sin(a*5-k*2)*.6+gs()*(.35+k*.16);put(cx+Math.cos(a)*q,1+Math.sin(a)*q*1.03,-3+Math.sin(a*2+k)*2,DUSK.map(v=>v*1.45),.12+rnd()*.32);}
   // first dream: grapes pressed into a cup
@@ -611,18 +713,20 @@ const SCENE={
   const bird=(x,y,z,s,d,up)=>{solid([[-1.5,0,0,.9,.25,0,.42,.6],[.9,.25,0,1.8,.75,0,.5,.42],[2.1,.75,0,2.9,.5,0,.16,.04],[-1.5,0,0,-3.2,.1,0,.32,.12]],[x,y,z],F(.0024),W1,1,s,d);
    for(const w of[-1,1])for(let i=0,n=F(.0021);i<n;i++){const t=rnd(),c=rnd(),ch=1.7*(1-t*.75);put(x+d*s*(.7-c*ch-t*t*1.3),y+s*(.3+t*3.3*up-t*t*1.5*up),z+w*s*(.4+t*3.4),W1,(c>.88||c<.08?.8:.28)+.1*rnd());}};
   bird(bx-6.2,4.2,-2,1.05,1,1.1);bird(bx+5.6,5.8,-3,1.05,-1,1.25);bird(bx+.6,10.3,-5,.85,1,.9);
+  // upright: the two dreams hang closer together, between the window and the light
+  if(tall)for(let j=s0;j<wi;j++){tP[j*3]=tP[j*3]*.9+(tP[j*3]>0?-13.4:13.4);tP[j*3+1]=tP[j*3+1]*.9+9;}
   move(s0,wi,1,(x,y)=>[x>0?3:-3,5,-5]);mvT=[[1,8]];mvEnd=wi;},
  // 12:43 — the king’s dream: seven fat and seven lean cows, seven green ears and seven dry
- podshoh(){const ty=(x,z)=>-29+20*ease(-4,16,-z+12)+11*ease(9,20,-z)+Math.min(1,Math.abs(x)/60)*1.5*Math.sin(x*.07+z*.05)+Math.min(1,Math.max(0,(-z-30)/40))*4*Math.sin(x*.04+z*.03);
+ podshoh(){const cs=tall?.9:1.35,ty=tall?(x,z)=>-41+53*ease(0,1,(26-z)/170+.12)*1.9+Math.min(1,Math.abs(x)/40)*1.2*Math.sin(x*.07+z*.05):(x,z)=>-29+20*ease(-4,16,-z+12)+11*ease(9,20,-z)+Math.min(1,Math.abs(x)/60)*1.5*Math.sin(x*.07+z*.05)+Math.min(1,Math.max(0,(-z-30)/40))*4*Math.sin(x*.04+z*.03);
   const legs=(r0,r1)=>[[-3.5,3.8,1,-3.7,.2,1,r0,r1],[-3.1,3.8,-1,-2.7,.2,-1,r0,r1],[2.7,3.8,1,3.1,.2,1,r0,r1],[2.4,3.8,-1,2.1,.2,-1,r0,r1]];
   const FAT=[[-3,4.9,0,2.5,4.9,0,2.15,2],[-1.6,4.1,0,1.2,4.1,0,2.15,2.1],[2.8,5.4,0,5,6.6,0,1.45,.9],[5.1,6.8,0,7.1,5.7,0,.88,.52],[5,7.4,.5,5.5,8.7,1.1,.17,.06],[5,7.4,-.5,5.5,8.7,-1.1,.17,.06],[4.8,7,.8,4.2,6.9,1.7,.25,.1],[-4.9,6,0,-5.5,2.2,.2,.14,.3],...legs(.8,.36)];
   const LEAN=[[-3.2,5.2,0,2.6,5.3,0,1.05,1.15],[-3.4,5.9,.5,-3.4,5.9,-.5,.5,.5],[2.8,5.4,0,5.1,5.6,0,.75,.5],[5.2,5.7,0,7,4.4,0,.62,.36],[5.1,6.1,.4,5.4,7.6,1.1,.14,.05],[5.1,6.1,-.4,5.4,7.6,-1.1,.14,.05],[4.9,5.8,.5,4.3,5.4,1.3,.2,.08],[-4.2,5.9,0,-4.6,2.4,.2,.1,.18],...legs(.42,.2)];
   mvT=[[1,9]];const s0=wi;
-  [[-52,-6],[-34.5,-6],[-17,-6],[-62,-22],[-45,-22],[-28,-22],[-11,-22]].forEach(([x,z],k)=>{const fr=z>-10;
-   solid(FAT,[x,ty(x,z),z],F(.024),[1,.88,.66],fr?1.25:.8,1.35);
-   solid(LEAN,[-x,ty(-x,z),z],F(.014),[.78,.82,.86],fr?1.2:.75,1.35,-1);
+  (tall?[[-22,-12],[-8.5,-12],[-22,-29],[-8.5,-29],[-22,-47],[-8.5,-47],[-15,-66]]:[[-52,-6],[-34.5,-6],[-17,-6],[-62,-22],[-45,-22],[-28,-22],[-11,-22]]).forEach(([x,z],k)=>{const fr=z>(tall?-35:-10);
+   solid(FAT,[x,ty(x,z),z],F(.024),[1,.88,.66],fr?1.25:.8,cs);
+   solid(LEAN,[-x,ty(-x,z),z],F(.014),[.78,.82,.86],fr?1.2:.75,cs,-1);
    // ribs
-   for(let r=0;r<6;r++)for(let i=0,n=F(.0004);i<n;i++){const a=-.9+rnd()*2.1;put(-x-1.35*(-2.3+r*.8),ty(-x,z)+1.35*(5.2+Math.sin(a)*1.2),z+1.35*Math.cos(a)*1.2,W1,fr?.36:.2);}});
+   for(let r=0;r<6;r++)for(let i=0,n=F(.0004);i<n;i++){const a=-.9+rnd()*2.1;put(-x-cs*(-2.3+r*.8),ty(-x,z)+cs*(5.2+Math.sin(a)*1.2),z+cs*Math.cos(a)*1.2,W1,fr?.36:.2);}});
   move(s0,wi,1,x=>[x<0?-9:9,0,0]);mvEnd=wi;
   // ears of grain
   const ear=(x,z,h,dry,k)=>{const g=ty(x,z),c=dry?[.74,.62,.44]:[.6,.86,.62],bend=dry?4.2:1.1,s=(k%2?1:-1)*(dry?1:.7),at=t=>[x+s*bend*t*t*t,g+h*(t-(dry?.13*t*t*t*t:0)),z];ptype=5;
@@ -632,10 +736,10 @@ const SCENE={
    for(let r=0;r<rows;r++)for(const e of[-1,0,1]){if(dry&&hsh(r*5+e+k*11)<.3)continue;const l=r*(dry?.85:.92),sz=Math.sin(Math.PI*(.24+.7*r/rows)),w=(dry?.5:.95)*sz*e,px=A[0]+vx*l-vy*w,py=A[1]+vy*l+vx*w,pz=z+(e?0:.6);
     solid([[0,0,0,vx*.7-vy*e*.25,vy*.7+vx*e*.25,0,kr*(.45+.55*sz),kr*.3]],[px,py,pz],F(dry?.0003:.00052),c,1);
     if(e)for(let i=0,n=F(.00016);i<n;i++){const t=rnd();put(px+(vx*4.2-vy*e*1.5)*t,py+(vy*4.2+vx*e*1.5)*t,pz,c,(dry?.4:.6)*(1-t*.6));}}ptype=0;};
-  for(let k=0;k<7;k++){const x=-53+k*7.4,z=16+(k%2)*4;ear(x,z,9.5+hsh(k)*2.5,false,k);ear(-x,z,10+hsh(k+9)*2,true,k);}
+  for(let k=0;k<7;k++){const x=tall?-26+k*3.7:-53+k*7.4,z=tall?(k%2?24:13):16+(k%2)*4;ear(x,z,9.5+hsh(k)*2.5,false,k);ear(-x,z,10+hsh(k+9)*2,true,k);}
   land(ty,.8,.25);},
  // 12:96 — the shirt arrives on the wind, and closed darkness opens into light
- koz(){const cx=16,cy=-15,cz=-38,Wd=58,Hh=31,dome=x=>Hh*Math.sqrt(Math.max(0,1-x*x));
+ koz(){const cx=tall?0:16,cy=tall?-18:-15,cz=-38,Wd=tall?40:58,Hh=31,dome=x=>Hh*Math.sqrt(Math.max(0,1-x*x));
   const s0=wi;
   for(let i=0,n=F(.15);i<n;i++){const q=Math.pow(rnd(),.75),a=rnd()*Math.PI,x=Math.cos(a)*q*Wd,y=Math.sin(a)*q*Hh;put(cx+x,cy+y,cz-3+rnd()*2,rnd()<.45?GOLD:WARM,(.06+.62*Math.pow(1-q,1.5))*(.45+.55*rnd()));}
   for(let k=0;k<6;k++)for(let i=0,n=F(.0075-k*.0006);i<n;i++){const a=rnd()*Math.PI,q=.36+k*.128;put(cx+Math.cos(a)*q*Wd,cy+Math.sin(a)*q*Hh+gs()*.16,cz,k<3?GOLD:WARM,(.5-k*.065)*(.35+.65*Math.sin(a)));}
@@ -643,16 +747,16 @@ const SCENE={
   for(let i=0,n=F(.05);i<n;i++){const id=Math.floor(rnd()*44),a=(id+.5)/44*Math.PI,t=Math.pow(rnd(),1.4),q=1.06+t*(.18+hsh(id)*.34);put(cx+Math.cos(a)*q*Wd,cy+Math.sin(a)*q*Hh,cz,GOLD,.4*(1-t)*(.3+.7*Math.sin(a)));}
   mvT=[[2,11]];move(s0,wi,1,(x,y)=>[0,-(y-cy)*.97,0]);const s2=wi;
   // the shirt, carried by the wind
-  const T=-.82,f=(x,y,z)=>{const u=(9-y)/21,s=1.02,X=x*(1-.1*u)+Math.sin(u*4.4+.4)*1.5*u,Y=y-u*1.5,Z=z*1.15+Math.sin(u*5.2+x*.2)*1.7*u+x*.12;return[-21+(X*Math.cos(T)-Y*Math.sin(T))*s,0+(X*Math.sin(T)+Y*Math.cos(T))*s,10+Z*s];};
+  const T=-.82,f=(x,y,z)=>{const u=(9-y)/21,s=1.02,X=x*(1-.1*u)+Math.sin(u*4.4+.4)*1.5*u,Y=y-u*1.5,Z=z*1.15+Math.sin(u*5.2+x*.2)*1.7*u+x*.12;return[(tall?-1:-21)+(X*Math.cos(T)-Y*Math.sin(T))*s,(tall?25:0)+(X*Math.sin(T)+Y*Math.cos(T))*s,10+Z*s];};
   garment(.2,f,(x,y,z,a)=>[WARM,Math.min(1,a*1.12)]);
   // its scent on the wind: fine streams from the far side to the light
-  ptype=2;for(let i=0,n=F(.05);i<n;i++){const id=Math.floor(rnd()*16),t=rnd(),x=-95+t*112,o=hsh(id)*2-1;put(x,-5+o*8*(1-t*.45)+Math.sin(x*.05+id*.7)*2.6+t*t*3,8-t*t*34+hsh(id+40)*5,WARM,.42*Math.sin(t*Math.PI)*(.4+.6*rnd()));}ptype=0;
+  ptype=2;for(let i=0,n=F(.05);i<n;i++){const id=Math.floor(rnd()*16),t=rnd(),x=tall?-80+t*82:-95+t*112,o=hsh(id)*2-1;put(x,(tall?12-t*22:-5)+o*8*(1-t*.45)+Math.sin(x*.05+id*.7)*2.6+t*t*3,8-t*t*34+hsh(id+40)*5,WARM,.42*Math.sin(t*Math.PI)*(.4+.6*rnd()));}ptype=0;
   move(s2,wi,2,[-13,-3,0]);mvT.push([.5,9]);mvEnd=wi;
   land(hills(-24,20),.85,.24);
   ptype=3;for(let i=0,n=F(.03);i<n;i++){const z=-24+rnd()*52,w=gs();put(cx+w*(30+z*.3),-23.6,z,GOLD,.34*(1-Math.abs(w)*.5)*rnd());}ptype=0;},
  // 12:100 — the same sky as the first dream; its eleven stars have come down as lights around the raised throne
  royob(){const G=-22,tz=-10,warm=[1,.9,.7];mvT=[];
-  for(let s=0;s<11;s++){const a=Math.PI*(.05+.9*s/10),x=Math.cos(a)*45,y=2+Math.sin(a)*23,z=-24,b=Math.PI*(.09+.82*s/10),fx=Math.cos(b)*42,fz=2+Math.sin(b)*19,fy=G+1.7;
+  for(let s=0;s<11;s++){const a=Math.PI*(.05+.9*s/10),x=Math.cos(a)*(tall?29:45),y=2+Math.sin(a)*(tall?40:23),z=-24,b=Math.PI*(.09+.82*s/10),fx=Math.cos(b)*(tall?25:42),fz=2+Math.sin(b)*(tall?24:19),fy=G+1.7;
    star(x,y,z,.85,.0032,W1,.7);
    for(let i=0,n=F(.0022);i<n;i++){const t=rnd();put(x+(fx-x)*t+gs()*.07,y+(fy-y)*(t*.55+t*t*.45)+gs()*.07,z+(fz-z)*t,GOLD,.26*(1-.45*Math.sin(t*3.14)));}
    const s0=wi,g=mvT.length+1;light(fx,fy,fz,2.4,.0085,GOLD);const e0=wi;ptype=3;for(let i=0,n=F(.004);i<n;i++){const q=rnd()*6.283,r=Math.pow(rnd(),.7)*4.6;put(fx+Math.cos(q)*r*1.3,G+.25,fz+Math.sin(q)*r,GOLD,.45*(1-r/4.8));}ptype=0;
@@ -667,17 +771,26 @@ const SCENE={
     else{const s=rnd()<.5?-1:1;x=s*(12+rnd()*1.2);y=rnd()*8;z=tz-5+rnd()*8;a=y>7.3||z>tz+2.4?.85:.24;}put(x,y0+y,z,warm,a);i++;}
   light(0,y0+9.6,tz-1,5.6,.04,WARM);light(-7.4,y0+7,tz,3.4,.017,GOLD);light(7.4,y0+7,tz,3.4,.017,SIL);
   // two rows of columns fading into the distance
-  for(const s of[-1,1])for(let c=0;c<3;c++){const x=s*(33+c*13),z=-20-c*9,al=1-c*.22;for(let i=0,n=F(.014);i<n;i++){const a=rnd()*6.283,k=rnd(),fl=.45+.55*Math.pow(Math.abs(Math.sin(a*6)),.6);let y,r;if(k<.8){y=rnd()*44;r=2.5;}else if(k<.9){const t=rnd();y=44+t*4;r=2.5+t*2.2;}else{y=rnd()*1.4;r=3.4;}put(x+Math.cos(a)*r,G+y,z+Math.sin(a)*r,warm,(k<.8?(.55*fl):.8)*al*(.35+.65*Math.max(0,Math.cos(a-(s>0?2.4:.7)))));}}
+  for(const s of[-1,1])for(let c=0;c<3;c++){const x=s*(tall?27+c*6:33+c*13),z=-20-c*(tall?14:9),al=1-c*.22;for(let i=0,n=F(.014);i<n;i++){const a=rnd()*6.283,k=rnd(),fl=.45+.55*Math.pow(Math.abs(Math.sin(a*6)),.6);let y,r;if(k<.8){y=rnd()*44;r=2.5;}else if(k<.9){const t=rnd();y=44+t*4;r=2.5+t*2.2;}else{y=rnd()*1.4;r=3.4;}put(x+Math.cos(a)*r,G+y,z+Math.sin(a)*r,warm,(k<.8?(.55*fl):.8)*al*(.35+.65*Math.max(0,Math.cos(a-(s>0?2.4:.7)))));}}
   // polished floor with rings that open out from the throne
   ptype=0;for(let i=0,n=F(.17);i<n;i++){const ring=rnd()<.45,r=ring?27+Math.floor(rnd()*11)*7+gs()*.15:24+Math.pow(rnd(),.8)*85,a=rnd()*6.283;put(Math.cos(a)*r,G,tz+Math.sin(a)*r*.75,warm,(ring?.42:.14+rnd()*.2)*Math.max(.12,1.15-r/95));}}
 };
-function placeScene(){const s=SCN[EV[curMoon].id];if(!s)return;const as=innerWidth/innerHeight,cx=s.cam[0]-s.look[0],cy=s.cam[1]-s.look[1],D=Math.hypot(cx,cy,s.cam[2]),k=Math.min(1.7,Math.max(1,s.half/(Math.tan(27.5*Math.PI/180)*as*D)));
- tcP.set(s.look[0]+cx*k,s.look[1]+cy*k,s.cam[2]*k);tcL.set(...s.look);U.uFar.value=420;sizeT=s.size*(k>1?1.15:1);}
+const scn=id=>tall?{...SCN[id],...SCN[id].tall}:SCN[id];
+function placeScene(){const id=EV[curMoon].id,as=innerWidth/innerHeight,T=Math.tan(27.5*Math.PI/180);
+ if(id==='yirtiq'){U.uFar.value=420;sizeT=1.35;
+  // upright: seen from behind her, along the way to the door, so that hand, light and door stay in one view
+  if(tall){const D=Math.max(104,29/(T*as));tcL.set(-10,-17,3);tcP.set(-10+D*.77,-17+D*.12,3-D*.63);sizeT=1.55;}else{tcP.set(14,-12,-98);tcL.set(-10,-22,0);}return;}
+ if(!SCN[id])return;const s=scn(id),cx=s.cam[0]-s.look[0],cy=s.cam[1]-s.look[1],D=Math.hypot(cx,cy,s.cam[2]),k=tall?Math.max(s.half/(T*as*D),54/(T*D)):Math.min(1.7,Math.max(1,s.half/(T*as*D)));
+ tcP.set(s.look[0]+cx*k,s.look[1]+cy*k,s.cam[2]*k);tcL.set(...s.look);U.uFar.value=420;sizeT=s.size*(tall?1.5:k>1?1.15:1);
+ for(const h of glows){const u=h.userData;if(u.id!==id)continue;const [x,y,z,w,op]=s.glow[u.i];h.position.set(x,y,z);h.scale.set(w,w,1);u.y=y;u.op=op;}}
 // halos for these scenes: they fade in and out in place
-const glows=[];for(const id in SCN)for(const [x,y,z,s,op,g] of SCN[id].glow){const h=new THREE.Sprite(halo.material.clone());h.position.set(x,y,z);h.scale.set(s,s,1);h.visible=false;h.userData={id,op,g,y};grp.add(h);glows.push(h);}
+const glows=[];for(const id in SCN)for(const [i,[x,y,z,s,op,g]] of SCN[id].glow.entries()){const h=new THREE.Sprite(halo.material.clone());h.position.set(x,y,z);h.scale.set(s,s,1);h.visible=false;h.userData={id,op,g,y,i};grp.add(h);glows.push(h);}
 // a still, soft light around the planet whose story is open, so a visitor sees where to begin
 const lamp=new THREE.Sprite(halo.material.clone());lamp.material.color.setRGB(.86,.97,.87);lamp.material.opacity=0;lamp.scale.set(58,58,1);lamp.visible=false;grp.add(lamp);
-const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;const x=Math.cos(a)*36,z=Math.sin(a)*36;return{x,y:Math.sin(a)*7,z};};
+const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;if(tall)return{x:Math.cos(a)*23,y:-Math.sin(a)*23,z:Math.sin(a)*24};if(low)return{x:Math.cos(a)*47,y:-Math.sin(a)*13,z:Math.sin(a)*24};const x=Math.cos(a)*36,z=Math.sin(a)*36;return{x,y:Math.sin(a)*7,z};};
+// upright: the ring of moons is centred in the space left under the title
+const planetCam=()=>{U.uFar.value=tall?260:200;if(!tall){tcP.set(0,12,88);tcL.set(0,0,0);return;}
+ const T=Math.tan(27.5*Math.PI/180),h=innerHeight,D=Math.max(88,29*h/(T*innerWidth),37*h/(T*(h-235)));tcP.set(0,14,D);tcL.set(0,2*T*D*((205+h-66)/2/h-.5),0);};
 
 /* ---------- state machine ---------- */
 let state='point',speed=2.2,sel=YUSUF,curMoon=0,clock=0,introDone=false;
@@ -685,7 +798,7 @@ const camP=new THREE.Vector3(0,0,60),camL=new THREE.Vector3(0,0,0),tcP=camP.clon
 const layers={qa:$('qa'),gal:$('gal'),list:$('list'),pl:$('pl'),st:$('st'),au:$('au'),hint:$('hint'),end:$('end')};
 const show=(...on)=>{for(const k in layers)layers[k].classList.toggle('on',on.includes(k));const inSt=on.includes('st');$('hud').classList.toggle('off',inSt);$('views').classList.toggle('on',on.includes('gal')||on.includes('list')||on.includes('pl'));};
 let flowT=0,dofT=0,sizeT=1;
-function go(s,sp=1.6){state=s;speed=sp;ptype=0;G[s]();ptype=0;aTy.needsUpdate=true;const t=s==='tunnel';flowT=t?1:0;dofT=0;sizeT=t?.6:1;save();}
+function go(s,sp=1.6){state=s;speed=sp;ptype=0;if(N>QN[q]){N=QN[q];geo.setDrawRange(0,N);}G[s]();ptype=0;aTy.needsUpdate=true;const t=s==='tunnel';flowT=t?1:0;dofT=0;sizeT=t?.6:1;save();}
 /* remember where the visitor is, so a reload or an update returns to the same place */
 const SK='atlas.place.v1';let restoring=false,view='G';
 function save(){if(restoring||!['galaxy','planet','story','ending'].includes(state))return;const o={s:state,sel,m:curMoon,a:typeof curAudio!=='undefined'&&curAudio,v:view,t:Date.now()};
@@ -744,20 +857,20 @@ function card(){const i=sel;$('card').classList.toggle('soon',!hasStory(i));$('c
 function select(i){sel=i;save();card();
  if(state==='galaxy')G.galaxy();if(state==='planet')openPlanet();
  nmEls[i].scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'});lens();}
-let rotT=0,rot=0,sRotT=0,sPitT=0,sRot=0,sPit=0,sVel=0;
+let face=0,rotT=0,rot=0,sRotT=0,sPitT=0,sRot=0,sPit=0,sVel=0;
 
 /* list */
 $('lgrid').innerHTML=NAMES.map((n,i)=>`<button class="row ${hasStory(i)?'ok':''}" data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}${i===24?' <i style="font-family:Amiri;font-style:normal">ﷺ</i>':' (a.s.)'}</span><em>${hasStory(i)?'Qissa tayyor →':'Tez orada'}</em></button>`).join('');
 $('lgrid').onclick=e=>{const b=e.target.closest('.row');if(!b)return;sel=+b.dataset.i;setView('G');openPlanet();};
 function setView(v){view=v;save();$('vG').classList.toggle('sel',v==='G');$('vL').classList.toggle('sel',v==='L');if(v==='L')show('list');else if(state==='galaxy')show('gal');}
-$('vG').onclick=()=>{focus=false;setView('G');if(state==='planet')$('toGal').onclick();};$('vL').onclick=()=>setView('L');
+$('vG').onclick=()=>{focus=false;if(tall)rotT=0;setView('G');if(state==='planet')$('toGal').onclick();};$('vL').onclick=()=>setView('L');
 
 /* planet */
 $('mlabels').innerHTML=EV.map((e,i)=>`<button class="ml" data-m="${i}">${String(i+1).padStart(2,'0')} · ${e.t}</button>`).join('');
 const mlEls=[...$('mlabels').children];
 // no story yet: stay in the galaxy and move close to the planet instead of opening an empty page
 function openSoon(){focus=true;view='G';$('vG').classList.add('sel');$('vL').classList.remove('sel');if(state!=='galaxy')go('galaxy',1.2);U.uFar.value=640;select(sel);show('gal');}
-function openPlanet(){if(!hasStory(sel))return openSoon();card();go('planet',1.4);rotT=0;pPitT=0;tcP.set(0,12,88);tcL.set(0,0,0);U.uFar.value=200;
+function openPlanet(){if(!hasStory(sel))return openSoon();card();go('planet',1.4);rotT=0;pPitT=0;planetCam();
  $('pn').innerHTML=sel===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[sel]+' (a.s.)';show('pl');lens();}
 $('enter').onclick=openPlanet;$('toYusuf').onclick=()=>{focus=true;select(YUSUF);};
 $('pPrev').onclick=()=>{focus=true;select(Math.max(0,sel-1));};$('pNext').onclick=()=>{focus=true;select(Math.min(24,sel+1));};
@@ -777,12 +890,13 @@ const LINK={tush:['Bu qissa bir tushdan boshlanadi.','12:4'],
 let lkT=0;
 function sayLink(m){const [t,src]=LINK[EV[m].id],el=$('lk');clearTimeout(lkT);el.classList.remove('on');
  lkT=setTimeout(()=>{$('lkT').textContent=t;$('lkS').textContent='Yusuf surasi · '+src;el.classList.add('on');lkT=setTimeout(()=>el.classList.remove('on'),10000);},900);}
+const pill=()=>{$('sPill').innerHTML=(curAudio?'YUSUF ':'YUSUF <span class="wd">SURASI ·</span>')+EV[curMoon].ref;};
 function enterMoon(m){curMoon=m;const c0=moonPos(m),c=new THREE.Vector3(c0.x,c0.y,c0.z).applyMatrix4(grp.matrixWorld);go('enter',1.6);show();tcL.copy(c);tcP.set(c.x*1.05,c.y+2,c.z+26);
  setTimeout(()=>openStory(m),1300);}
-function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].id==='quduq'){tcP.set(0,-12,15);tcL.set(2,34,4);U.uFar.value=200;}else if(EV[m].id==='yirtiq'){tcP.set(14,-12,-98);tcL.set(-10,-22,0);U.uFar.value=420;sizeT=1.35;}else placeScene();
+function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].id==='quduq'){tcP.set(0,-12,15);tcL.set(2,34,4);U.uFar.value=200;}else if(EV[m].id==='yirtiq'){placeScene();}else placeScene();
  {const s=SCN[EV[m].id];U.uFocusP.value.set(...(s?s.focus:[-19,-22,5.5]));U.uRange.value.set(...(s?s.range:[28,78]));}sayLink(m);
- const fin=m===EV.length-1;$('next').textContent=fin?'Qissa yakuni ›':'Keyingi voqea ›';$('auNext').textContent=fin?'Qissa yakuni →':'Keyingi voqea →';
- const e=EV[m];$('sPill').textContent=(curAudio?'YUSUF ':'YUSUF SURASI · ')+e.ref;
+ const fin=m===EV.length-1;$('next').innerHTML=fin?'Qissa yakuni ›':'Keyingi<span class="wd">voqea</span> ›';$('auNext').textContent=fin?'Qissa yakuni →':'Keyingi voqea →';
+ const e=EV[m];pill();
  const st=$('st');st.classList.remove('up','up2','aud');show('st');requestAnimationFrame(()=>{st.classList.add('up');setTimeout(()=>st.classList.add('up2'),450);});stopAudio();}
 const step=d=>{if(d>0&&curMoon===EV.length-1)return openEnding();const a=curAudio;openStory((curMoon+d+EV.length)%EV.length);if(a)openAudio();};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('auNext').onclick=()=>step(1);
 $('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet();};
@@ -803,20 +917,25 @@ wv.innerHTML=dots+'<circle id="head" cy="14" r="3" fill="#A6C8B4"/>';const wdots
 let arW=[];
 function openAudio(){const e=EV[curMoon];const ar=$('arT');
  ar.innerHTML=e.ar?e.ar.split(' ').map(w=>`<span>${w}</span>`).join(' ')+(e.n?`<b class="ayn">${e.n}</b>`:''):'';arW=e.ar?[...ar.querySelectorAll('span')]:[];
- const tr=$('trT');tr.textContent=e.uz||'';tr.hidden=!e.uz;requestAnimationFrame(fitAr);
- curAudio=true;save();$('sPill').textContent='YUSUF '+e.ref;aT=0;show('st','au');$('st').classList.add('up','up2','aud');
+ const tr=$('trT');tr.textContent=e.uz||'';tr.hidden=!e.uz;ar.scrollTop=tr.scrollTop=0;ar._y=tr._y=undefined;requestAnimationFrame(fitAr);
+ curAudio=true;save();pill();aT=0;show('st','au');$('st').classList.add('up','up2','aud');
  if(e.au){aud.src=e.au;aud.currentTime=0;aud.play().catch(()=>{playing=false;syncIcon();});}syncIcon();}
-function fitAr(){const ar=$('arT');ar.querySelectorAll('br').forEach(b=>b.remove());if(!arW.length||ar.scrollWidth<=ar.clientWidth+1)return;
+function fitAr(){const ar=$('arT');ar.querySelectorAll('br').forEach(b=>b.remove());if(getComputedStyle(ar).whiteSpace!=='nowrap'||!arW.length||ar.scrollWidth<=ar.clientWidth+1)return;
  const k=Math.ceil(ar.scrollWidth/ar.clientWidth*1.08),tot=arW.reduce((a,w)=>a+w.textContent.length,0);let acc=0,line=1;
  for(const w of arW){acc+=w.textContent.length;if(line<k&&acc>=tot*line/k){w.after(document.createElement('br'));line++;}}}
 addEventListener('resize',()=>{if(layers.au.classList.contains('on'))fitAr();});
-function stopAudio(){clearTimeout(endWait);aud.pause();curAudio=false;save();$('sPill').textContent='YUSUF SURASI · '+EV[curMoon].ref;playing=false;layers.au.classList.remove('on');$('st').classList.remove('aud');}
+// on a phone the ayah and its translation scroll by themselves with the recitation, until the reader scrolls by hand
+let handT=0;['arT','trT'].forEach(id=>['pointerdown','wheel'].forEach(ev=>$(id).addEventListener(ev,()=>handT=performance.now()+6000,{passive:true})));
+const roll=(el,y,dt)=>{const m=el.scrollHeight-el.clientHeight;if(m<2)return;const d=Math.max(0,Math.min(m,y))-el.scrollTop;el._y=(el._y===undefined||Math.abs(el._y-el.scrollTop)>2?el.scrollTop:el._y)+d*Math.min(1,dt*1.5);el.scrollTop=el._y;};
+function follow(p,dt){if(!playing||performance.now()<handT||!arW.length)return;const ar=$('arT'),tr=$('trT'),w=arW[Math.min(arW.length-1,Math.floor(p*arW.length))];
+ roll(ar,w.offsetTop-ar.offsetTop-ar.clientHeight*.4,dt);roll(tr,p*tr.scrollHeight-tr.clientHeight*.5,dt);}
+function stopAudio(){clearTimeout(endWait);aud.pause();curAudio=false;save();pill();playing=false;layers.au.classList.remove('on');$('st').classList.remove('aud');}
 function syncIcon(){$('pauseI').style.display=playing?'':'none';$('playI').style.display=playing?'none':'';$('pp').setAttribute('aria-label',playing?'To‘xtatish':'Davom ettirish');}
 $('listen').onclick=openAudio;$('pp').onclick=()=>{if(aud.ended)aud.currentTime=0;if(aud.paused)aud.play().catch(()=>{});else aud.pause();};
 $('auHide').onclick=()=>{stopAudio();show('st');};
 function audioTick(dt){if(!layers.au.classList.contains('on'))return;DUR=aud.duration||1;aT=aud.currentTime||0;
  $('auNext').hidden=!aud.ended;
- const p=aT/DUR;$('arc').style.strokeDashoffset=(132*(1-p)).toFixed(2);const hx=3+p*426;$('head').setAttribute('cx',hx.toFixed(2));
+ const p=aT/DUR;follow(p,dt);$('arc').style.strokeDashoffset=(132*(1-p)).toFixed(2);const hx=3+p*426;$('head').setAttribute('cx',hx.toFixed(2));
  const fp=p*71;wdots.forEach(d=>{const t=Math.max(0,Math.min(1,fp-(+d.dataset.i)+1));d.setAttribute('fill-opacity',(.22+.68*t).toFixed(3));});
  const r=p*arW.length;arW.forEach((w,k)=>w.style.color=lerpC(DM,LIT,Math.min(1,Math.max(0,r-k))));
  const ft=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');$('tm').textContent=ft(aT)+' / '+ft(aud.duration||0);}
@@ -856,12 +975,24 @@ cv.addEventListener('pointermove',e=>{mouse.px=e.clientX;mouse.py=e.clientY;U.uM
  if(drag&&state==='planet'){rotT+=(e.clientX-drag.x)*.005;pPitT=Math.max(-.45,Math.min(.75,pPitT+(e.clientY-drag.y)*.003));drag.moved+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;}
  if(drag&&state==='story'){sVel=(e.clientX-drag.x)*.006;sRotT+=sVel;sPitT=Math.max(-.45,Math.min(.45,sPitT+(e.clientY-drag.y)*.003));drag.moved+=Math.abs(e.clientX-drag.x);drag.x=e.clientX;drag.y=e.clientY;}});
 cv.addEventListener('pointerleave',()=>U.uMouse.value.set(9,9));
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};});
-addEventListener('pointerup',()=>{if(drag&&drag.moved<6){if(state==='galaxy'){if(hov>=0){focus=true;select(hov);}else if(focus)focus=false;}if(state==='planet'&&hovM>=0)enterMoon(hovM);}drag=null;});
+cv.addEventListener('pointerdown',e=>{mouse.px=e.clientX;mouse.py=e.clientY;drag={x:e.clientX,y:e.clientY,moved:0};});
+// nearest planet or moon to a point on the screen
+const pick=(n,at,rad,ok)=>{let b=rad,h=-1;for(let i=0;i<n;i++){const c=at(i),s=scr(c.x,c.y,c.z),d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<b&&(!ok||ok(i))){b=d;h=i;}}return h;};
+const pickPlanet=()=>pick(25,i=>PL[i],40),pickMoon=()=>pick(EV.length,i=>moonPos(i),48,m=>mVis[m]>.5);
+// a finger leaves nothing hovering behind it, so after a touch the pointer is put away
+const away=e=>{if(e.pointerType!=='mouse')mouse.px=mouse.py=-9999;};
+addEventListener('pointerup',e=>{if(drag&&drag.moved<(e.pointerType==='touch'?12:6)){if(state==='galaxy'){hov=pickPlanet();if(hov>=0){focus=true;select(hov);}else if(focus)focus=false;}if(state==='planet'&&sel===YUSUF){hovM=pickMoon();if(hovM>=0)enterMoon(hovM);}}drag=null;away(e);});
+addEventListener('pointercancel',e=>{drag=null;away(e);});
 
+/* watch the real frame rate: when it stays low, sharpness drops at once and the particle count at the next change of scene, where it cannot be seen */
+let qT=0,qF=0,qRest=3;
+function watch(ms){if(document.hidden||ms>400){qT=qF=0;qRest=Math.max(qRest,1);return;}if(qRest>0){qRest-=ms/1000;return;}
+ qT+=ms;qF++;if(qT<2500)return;const avg=qT/qF;qT=qF=0;if(avg<26||q>1)return;
+ q++;qRest=4;const pr=ratio();R.setPixelRatio(pr);U.uPR.value=nebP.material.uniforms.uPR.value=pr;nebP.geometry.setDrawRange(0,nebP.userData.M*[1,.6,.35][q]);document.body.classList.add('lite');size();
+ try{localStorage.setItem(QK,JSON.stringify({q,t:Date.now()}));}catch(e){}}
 /* loop */
 const tmpC=new THREE.Vector3();let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  if(!introDone)intro();
  if(state==='planet'&&sel===YUSUF){for(let i=0;i<N;i++){const m=moonOf[i];if(m<0)continue;const c=moonPos(m),s=m===hovM?1.35:1;tP[i*3]=c.x+mLoc[i*3]*s;tP[i*3+1]=c.y+mLoc[i*3+1]*s;tP[i*3+2]=c.z+mLoc[i*3+2]*s;}}
  if(state==='ending')endTick();
@@ -872,13 +1003,16 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  for(let i=0;i<N;i++)A[i]+=(tA[i]-A[i])*k;
  const uk=Math.min(1,dt*(flowT?.6:2.5));U.uFlowMix.value+=(flowT-U.uFlowMix.value)*uk;U.uDof.value+=(dofT-U.uDof.value)*uk;U.uSizeMul.value+=(sizeT-U.uSizeMul.value)*uk;U.uTime.value=clock;
   if(state==='point'||state==='sphere')grp.rotation.z+=dt*.03;else if(state==='tunnel')grp.rotation.z+=(camP.z*-.0025-grp.rotation.z)*Math.min(1,dt*4);else grp.rotation.z*=.95;
- if(state==='galaxy'){gPit+=(gPitT-gPit)*Math.min(1,dt*3);const el=.3+gPit*1.24;
+ if(state==='galaxy'){gPit+=(gPitT-gPit)*Math.min(1,dt*3);const el=(tall?.66:.3)+gPit*(tall?.88:1.24);
   if(focus){const p=PL[sel];fv.set(p.x,p.y,p.z).applyMatrix4(grp.matrixWorld);const D=24+p.R*7,h=Math.hypot(fv.x,fv.z),ux=h>1?fv.x/h:0,uz=h>1?fv.z/h:1,sw=.62,dx=ux*Math.cos(sw)-uz*Math.sin(sw),dz=ux*Math.sin(sw)+uz*Math.cos(sw);
    tcP.set(fv.x+dx*Math.cos(el)*D,fv.y+Math.sin(el)*D,fv.z+dz*Math.cos(el)*D);tcL.copy(fv);dofT=1;U.uFocus.value=D;}
-  else{const D=280+gPit*140;tcP.set(0,-8+Math.sin(el)*D,Math.cos(el)*D);tcL.set(0,-8,0);dofT=0;}}
+  else{const D=(tall?330:280)+gPit*140,ly=tall?-22-Math.max(0,720-innerHeight)*.17:-8;tcP.set(0,ly+Math.sin(el)*D,Math.cos(el)*D);tcL.set(0,ly,0);dofT=0;}}
  {const no=state==='galaxy'?1:state==='planet'||state==='enter'?.55:state==='ending'?.4:0;neb.material.opacity+=(no*.38-neb.material.opacity)*Math.min(1,dt*.8);neb.visible=neb.material.opacity>.01;neb.rotation.y=rot*.35+clock*.002;
   const nu=nebP.material.uniforms;nu.uOp.value+=(no-nu.uOp.value)*Math.min(1,dt*.8);nu.uT.value=clock;nebP.visible=nu.uOp.value>.01;nebP.rotation.y=rot*.35+clock*.002;}
- if(state!=='galaxy'&&state!=='planet'&&state!=='enter')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);grp.rotation.y=rot;
+ if(state!=='galaxy'&&state!=='planet'&&state!=='enter')rotT=0;rot+=(rotT-rot)*Math.min(1,dt*3);
+ // on an upright screen the galaxy turns along with Yusuf (a.s.)'s planet, so the open story always waits in front
+ {const p=PL[YUSUF],to=state==='galaxy'&&tall?p.a0+orbT*p.w-1.571:0,d=to-face;face+=(d-Math.round(d/6.2832)*6.2832)*Math.min(1,dt*3);}
+ grp.rotation.y=rot+face;
  {const kk=Math.min(1,dt*4);if(state!=='story'){sRotT=0;sPitT=0;}sRot+=(sRotT-sRot)*kk;sPit+=(sPitT-sPit)*kk;
   if(!drag&&Math.abs(sVel)>1e-4){sRotT+=sVel;sVel*=Math.pow(.9,dt*60);}
   if(state==='story'&&EV[curMoon].id!=='quduq'){sRotT=Math.max(-.85,Math.min(.85,sRotT));sPitT=Math.max(-.25,Math.min(.2,sPitT));}
@@ -896,13 +1030,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   for(let j=0;j<pShell;j++){const x=P[j*3],y=P[j*3+1],z=P[j*3+2],wx=e[0]*x+e[4]*y+e[8]*z,wy=e[1]*x+e[5]*y+e[9]*z,wz=e[2]*x+e[6]*y+e[10]*z,vx=cx-wx,vy=cy-wy,vz=cz-wz,f=(wx*vx+wy*vy+wz*vz)/(R*Math.hypot(vx,vy,vz));tA[j]=BA[j]*(.16+.84*ss(-.28,.3,f));}
   for(let j=pShell;j<pRing;j++)tA[j]=BA[j]*(1-occ(P[j*3],P[j*3+1],P[j*3+2],1.2));
   if(sel===YUSUF){for(let m=0;m<EV.length;m++){const c=moonPos(m);mVis[m]=1-occ(c.x,c.y,c.z,2.8);}for(let j=pRing;j<N;j++){const m=moonOf[j];if(m>=0)tA[j]=BA[j]*mVis[m];}}}
- if(state==='galaxy'&&layers.gal.classList.contains('on')){hov=-1;let best=40;PL.forEach((p,i)=>{const s=scr(p.x,p.y,p.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best){best=d;hov=i;}});
+ if(state==='galaxy'&&layers.gal.classList.contains('on')){hov=pickPlanet();
   const tip=$('tip');if(hov>=0&&hov!==sel&&(focus||hov!==YUSUF)){const p=PL[hov],s=scr(p.x,p.y-p.R-1,p.z);tip.hidden=false;tip.innerHTML=String(hov+1).padStart(2,'0')+' · '+(hov===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[hov]+' (a.s.)')+(hasStory(hov)?'':' <span class="mut">· Tez orada</span>');tip.style.left=s.x+'px';tip.style.top=(s.y-36)+'px';}else tip.hidden=true;
   cv.style.cursor=hov>=0?'pointer':(drag?'grabbing':'grab');
   const p=PL[sel],s=scr(p.x,p.y,p.z),e2=scr(p.x,p.y+p.R,p.z),mk=$('mark'),d=Math.max(18,Math.hypot(e2.x-s.x,e2.y-s.y)*2+16);mk.style.left=s.x+'px';mk.style.top=s.y+'px';mk.style.width=mk.style.height=d+'px';
   const y=PL[YUSUF],gs=scr(y.x,y.y,y.z),ge=scr(y.x,y.y+y.R,y.z),gd=$('guide');gd.style.left=gs.x+'px';gd.style.top=(gs.y+Math.max(9,Math.hypot(ge.x-gs.x,ge.y-gs.y)+8)+8)+'px';gd.style.opacity=focus?0:1;}
  {const y=PL[YUSUF],o=state==='galaxy'?(focus?.3:.8):0,m=lamp.material,z=lamp.scale.x+((focus?30:58)-lamp.scale.x)*Math.min(1,dt*1.6);lamp.scale.set(z,z,1);lamp.position.set(y.x,y.y,y.z);m.opacity+=(o-m.opacity)*Math.min(1,dt*(o?1.2:4));lamp.visible=m.opacity>.01;}
- if(state==='planet'&&sel===YUSUF){hovM=-1;let best=48;for(let m=0;m<EV.length;m++){const c=moonPos(m),s=scr(c.x,c.y,c.z);const d=Math.hypot(s.x-mouse.px,s.y-mouse.py);if(d<best&&mVis[m]>.5){best=d;hovM=m;}const l=mlEls[m],sl=scr(c.x,c.y-3.4,c.z);l.style.left=sl.x+'px';l.style.top=sl.y+'px';l.style.opacity=mVis[m].toFixed(2);l.style.pointerEvents=mVis[m]<.4?'none':'';}
+ if(state==='planet'&&sel===YUSUF){hovM=pickMoon();for(let m=0;m<EV.length;m++){const c=moonPos(m),l=mlEls[m],sl=scr(c.x,c.y-3.4,c.z);l.style.left=(tall||low?Math.max(l.offsetWidth/2+4,Math.min(innerWidth-l.offsetWidth/2-4,sl.x+Math.max(-1,Math.min(1,c.x/9))*l.offsetWidth*.36)):sl.x)+'px';l.style.top=((tall||low)&&c.y>0?scr(c.x,c.y+3,c.z).y-l.offsetHeight:sl.y)+'px';l.style.opacity=mVis[m].toFixed(2);l.style.pointerEvents=mVis[m]<.4?'none':'';}
   mlEls.forEach((l,m)=>l.classList.toggle('hov',m===hovM));const mc=$('mcard');
   if(hovM>=0){const c=moonPos(hovM),s=scr(c.x,c.y,c.z);mc.hidden=false;mc.style.left=(s.x+40)+'px';mc.style.top=s.y+'px';$('mr').textContent='YUSUF '+EV[hovM].ref;$('mt').textContent=EV[hovM].h;}else mc.hidden=true;
   cv.style.cursor=hovM>=0?'pointer':(drag?'grabbing':'grab');}
@@ -914,9 +1048,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  {const rp=0;U.uRepel.value+=(rp-U.uRepel.value)*Math.min(1,dt*4);}
  {const an=(state==='story'&&EV[curMoon].id!=='quduq')?1:0;U.uAnim.value+=(an-U.uAnim.value)*Math.min(1,dt*1.5);if(an&&!drag)grp.rotation.y+=Math.sin(clock*.15)*.015*U.uAnim.value;}
  audioTick(dt);
+ // on an upright screen the scene moves up and back to leave room for the ayah
+ {const to=tall&&state==='story'&&curAudio?1:0;if(Math.abs(to-lift)>.001||lift&&!to){lift=Math.abs(to-lift)<.002?to:lift+(to-lift)*Math.min(1,dt*1.8);lens3();}}
  R.render(scene,cam);requestAnimationFrame(frame);}
-function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();U.uAspect.value=cam.aspect;U.uScale.value=innerHeight*.14;}
-addEventListener('resize',()=>{size();lens();if(state==='ending'){endPlace();U.uFar.value=eD*2.3;}if(state==='story')placeScene();});size();
+let lift=0;
+function lens3(){cam.zoom=1-.24*lift;if(lift)cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.2*lift,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix();}
+function size(){R.setSize(innerWidth,innerHeight,false);tall=innerWidth/innerHeight<.8;low=!tall&&innerHeight<500;cam.aspect=innerWidth/innerHeight;lens3();U.uAspect.value=cam.aspect;U.uScale.value=innerHeight*(low?.21:.14);}
+addEventListener('resize',()=>{const was=tall+'|'+low;size();lens();if(was!==tall+'|'+low&&['story','ending','planet'].includes(state)){G[state]();ptype=0;aTy.needsUpdate=true;}if(state==='planet')planetCam();if(state==='ending'){endPlace();U.uFar.value=eD*2.3;}if(state==='story')placeScene();});size();
 function restore(){const o=readPlace();if(!o)return;restoring=true;
  introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
  const i=Math.max(0,Math.min(24,o.sel|0));select(i);
