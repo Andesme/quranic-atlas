@@ -638,8 +638,8 @@ const SCN={
   tall:{cam:[0,10,78],look:[0,1,0],half:27,range:[80,140],glow:[[0,7,4,42,.4]]}},
  soginch:{cam:[0,-2,82],look:[2,0,0],half:50,size:1.4,focus:[0,-6,-10],range:[70,130],glow:[[4,-12,7,36,.55],[34,-9,-84,20,.6]],
   tall:{cam:[0,5,82],look:[0,2,0],half:27,range:[84,150],glow:[[3,-12,7,34,.55],[3,-9,-84,20,.6]]}},
- kechirim:{cam:[0,6,82],look:[0,-4,0],half:50,size:1.45,focus:[0,-10,0],range:[66,125],glow:[[0,-10,-5,44,.65],[0,-20,-72,150,.3]],
-  tall:{cam:[0,17,82],look:[0,1,0],half:27,range:[80,140],glow:[[0,-10,-5,40,.65],[0,-12,-72,110,.3]]}},
+ kechirim:{cam:[0,3,84],look:[0,-1,0],half:50,size:1.4,focus:[0,-6,0],range:[66,125],glow:[[0,-11,6,40,.65],[0,-2,-34,36,.25]],
+  tall:{cam:[0,13,84],look:[0,5,0],half:27,range:[80,140],glow:[[0,-11,6,36,.65],[0,2,-34,34,.25]]}},
  tush:{cam:[0,-3,84],look:[0,2,0],half:50,size:1.5,focus:[0,0,0],range:[62,120],glow:[[0,-15,6,34,.6],[-12,15,-10,30,.4,11],[13,15,-10,20,.2,12]],
   tall:{look:[0,4,0],cam:[0,3,84],half:27,glow:[[0,-23,6,34,.6],[-9,13,-10,28,.4,11],[10,13,-10,19,.2,12]]}},
  qon:{cam:[6,-4,62],look:[3,-2,0],half:44,size:1.4,focus:[0,-4,-6],range:[48,105],glow:[[30,-15,-14,30,.55]],
@@ -982,24 +982,12 @@ const SCENE={
   const fx=tall?13:52,fz=-74,fy=ty(fx,fz)+4;star(fx,fy,fz,1.5,.011,GOLD,1);
   ptype=3;for(let i=0,n=F(.014);i<n;i++){const t=rnd();put(lx+(fx-lx)*t+gs()*.12,-10+(fy+10)*t+Math.sin(t*3.14)*(tall?13:9)+gs()*.12,8+(fz-8)*t,GOLD,.24*Math.pow(t,1.2)+.03);}ptype=0;
   ptype=4;for(let i=0,n=F(.02);i<n;i++)put(-150+rnd()*300,-19+Math.pow(rnd(),1.5)*14,-50+rnd()*70,W1,.08+rnd()*.16);ptype=0;},
- // 12:92 — no blame today: around the light the bare ground comes into flower, ring after ring
- kechirim(){const G=-21,cz=-4,h0=hills(G,46),ty=(x,z)=>h0(x,z)+(tall?9*ease(-4,-46,z):0),lx=0;land(ty,.62,.24);
-  // dawn along the horizon
-  const Wd=tall?44:76,dy=tall?-12:-20;for(let i=0,n=F(.075);i<n;i++){const q=Math.pow(rnd(),.8),a=rnd()*3.14;put(Math.cos(a)*q*Wd,dy+Math.sin(a)*q*24,-72,rnd()<.5?GOLD:[1,.78,.66],.4*Math.pow(1-q,1.4)*(.4+.6*rnd()));}
-  light(lx,-10,cz,7.6,.06,WARM,ty(lx,cz));
-  // those who asked: ten lights, and the youngest beside him. They turn from grey to gold
-  const s9=wi;for(let k=0;k<10;k++){const a=3.1416*(.04+.92*k/9),R=tall?18:31,x=Math.cos(a)*R,z=cz+Math.sin(a)*(tall?25:17);light(x,ty(x,z)+3.8,z,2.8,.0098,GOLD,ty(x,z));}
-  light(tall?9:12,-15.4,cz+1,3.4,.018,WARM,G);
-  // flowers
-  mvT=[];const PK=[[1,.93,.88],[1,.8,.76],[.96,.86,1],[1,.9,.66]],RN=tall?6:7;
-  for(let r=0;r<RN;r++){const R=11+r*(tall?6:7),cnt=Math.round((tall?6:9)+r*(tall?3.4:5)),s0=wi;mvT.push([.8+r*1.1,5.5+r*1.1]);
-   for(let k=0;k<cnt;k++){const id=r*50+k,a=(k+hsh(id)*.7)/cnt*6.283+r,x=Math.cos(a)*(R+hsh(id+3)*4),z=cz+Math.sin(a)*(R+hsh(id+5)*4)*.72;if(z>30||z<-60)continue;const y=ty(x,z),h=2+hsh(id+7)*2.6,sz=1.15+hsh(id+11)*.85,c=PK[Math.floor(hsh(id+13)*4)],tl=.72+hsh(id+17)*.26,ta=hsh(id+19)*1.2-.6,bx=x+ta*h*.3,by=y+h,pn=5+(id%2);ptype=5;
-    for(let i=0,n=F(.00032);i<n;i++){const t=rnd();put(x+ta*h*.3*t*t,y+h*t,z,SAGE,.55);}
-    for(let i=0,n=F(.0003);i<n;i++){const t=rnd(),s=rnd()<.5?-1:1;put(x+s*Math.sin(t*3.14)*.25+s*t*1.1,y+h*(.2+t*.4),z,SAGE,.45);}
-    for(let i=0,n=F(tall?.002:.00125);i<n;i++){const p=Math.floor(rnd()*pn),t=Math.sqrt(rnd()),w=(rnd()*2-1),b=p/pn*6.283+w*.52*Math.sin(Math.min(1,t*1.15)*3.0),q=t*1.7*sz,X=Math.cos(b)*q,Y=Math.sin(b)*q,lf=.45*t*t*sz;put(bx+X,by+Y*tl+lf,z+Y*(1-tl)+lf*.4,c,.3+.6*(t>.86||Math.abs(w)<.1?1:.35+.4*rnd()));}
-    for(let i=0,n=F(.0003);i<n;i++)put(bx+gs()*.3*sz,by+gs()*.24*sz+.1,z+.3,GOLD,1);}
-   move(s0,wi,r+1,[0,-6.5,0]);}
-  mvEnd=wi;ptype=2;for(let i=0,n=F(.02);i<n;i++){const a=rnd()*6.283,q=8+rnd()*34;put(Math.cos(a)*q,-18+Math.pow(rnd(),1.6)*30,cz+Math.sin(a)*q*.6,WARM,.15+rnd()*.4);}ptype=0;}
+ // 12:92 — no blame today: the hall of 12:58 again, but he has come down from the high seat and stands among them
+ kechirim(){const G=-22,warm=[1,.92,.76];mvT=[];
+  for(let i=0,n=F(.17);i<n;){const x=(rnd()*2-1)*(tall?40:70),z=-50+rnd()*86,a=x/9,b=z/9,fa=a-Math.floor(a),fb=b-Math.floor(b);if((fa<.04||fb<.04)&&rnd()>.08)continue;put(x,G,z,warm,(.06+.2*hsh(Math.floor(a)*13+Math.floor(b)*7))*Math.max(.3,1.4-Math.hypot(x,z-6)/62));i++;}
+  for(let c=0;c<6;c++)column((c%2?1:-1)*(tall?21:31),[14,-13,-39][c>>1],G,tall?58:44,F(.022),warm,.8);
+  for(let k=0;k<4;k++){const R=(20-k*3.7)*1.2,h=2.6;for(let i=0,m=F(.018-k*.003);i<m;i++){const a=rnd()*6.283,e=rnd(),r=e<.7?R:R-rnd()*4;put(Math.cos(a)*r,G+(k+1)*h-(e>=.4&&e<.7?rnd()*h:0),-35+Math.sin(a)*r*.69,warm,e<.4?.85:.24);}}
+  forgiven();}
 };
 /* ---------- baked scenes ----------
    Each scene is modelled as solid shapes in tools/scenes.cpp, lit there by real lights with shadows, and saved as points in scenes/<id>.json
@@ -1077,9 +1065,9 @@ const LIVE={
   // a thin thread of light between the father and the far horizon
   ptype=3;for(let i=0,n=F(.02);i<n;i++){const t=rnd();put(lx+(hx-lx)*t+gs()*.15,-12+(hy_+12)*t+Math.sin(t*3.14)*11+gs()*.15,7+(hz-7)*t,WARM,.42*(1-Math.sin(t*3.14)*.7));}ptype=0;
   sky2(.045);drift(.025,150,-19,0,-50,25,[.8,.8,.7],.25);},
- kechirim(){light(0,-10,-5,7.6,.065,WARM,-21.6);rays(0,-10,-5,8,30,.03,WARM,.36);
-  for(let k=0;k<11;k++){const a=Math.PI*(.06+.88*k/10),x=Math.cos(a)*(tall?17:30),z=-6+Math.sin(a)*(tall?26:22);light(x,-14.4+2*hsh(k),z,1.9,.007,k%5===2?SIL:GOLD);}
-  ptype=2;for(let i=0,n=F(.035);i<n;i++){const a=rnd()*6.283,q=8+rnd()*38;put(Math.cos(a)*q*(tall?.6:1.2),-18+Math.pow(rnd(),1.6)*30,Math.sin(a)*q*.8,rnd()<.3?[1,.75,.7]:WARM,.15+rnd()*.45);}ptype=0;sky2(.015,.5,.22);},
+ // the threads that faded before the ten in 12:58 now reach every one of them
+ kechirim(){const G=-22,ly=-11,lz=6;forgiven();rays(0,ly,lz,7.5,22,.018,WARM,.32);
+  for(const s of[-1,1]){flame(s*(tall?14:21),G+12.4,-25);flame(s*(tall?11:16),G+(tall?46.8:33.8),-10);}},
  koz(){const cx=tall?0:18,cy=tall?-18:-16,cz=-70,Wd=tall?48:84,Hh=tall?44:42,s0=wi;
   for(let i=0,n=F(.1);i<n;i++){const q=Math.pow(rnd(),.75),a=rnd()*Math.PI;put(cx+Math.cos(a)*q*Wd,cy+Math.sin(a)*q*Hh,cz-3+rnd()*2,rnd()<.45?GOLD:WARM,(.05+.6*Math.pow(1-q,1.7))*(.4+.6*rnd()));}
   for(let i=0,n=F(.045);i<n;i++){const id=Math.floor(rnd()*44),a=(id+.5)/44*Math.PI,t=Math.pow(rnd(),1.4),q=.42+t*(.4+hsh(id)*.5);put(cx+Math.cos(a)*q*Wd,cy+Math.sin(a)*q*Hh,cz,GOLD,.42*(1-t)*(.3+.7*Math.sin(a)));}
@@ -1091,6 +1079,11 @@ const LIVE={
   mvEnd=wi;light(0,G+19.6,tz-1,5.6,.045,WARM);light(-7.4,G+17,tz,3.4,.017,GOLD);light(7.4,G+17,tz,3.4,.017,SIL);for(const s of[-1,1])flame(s*(tall?14:24),G+11.4,tall?14:12);sky2(.035,1,.3);}
 };
 function flame(x,y,z){ptype=6;for(let i=0,m=F(.004);i<m;i++){const t=Math.pow(rnd(),1.3),w=.75*Math.sin(Math.min(1,t*1.2+.18)*3);put(x+gs()*w*.7,y+t*3.4,z+gs()*w*.7,t<.4?WARM:GOLD,.95*(1-t*.6));}ptype=0;}
+// 12:92: his light on the rug, the youngest beside him, the ten around them
+function forgiven(){const G=-22,ly=-11,lz=6;light(0,ly,lz,7.4,.062,WARM,G+.4);light(tall?6.6:8.6,-15.2,lz-2,3.8,.019,WARM,G+.4);
+ for(let k=0;k<10;k++){const a=Math.PI*(.03+.94*k/9),x=Math.cos(a)*(tall?11:18.5),z=lz-1+Math.sin(a)*(tall?14:11.5),y=G+5,b=wi;light(x,y,z,3.3,.0135,GOLD,G+.3);move(b,wi,1,[x*.35,0,(z-lz)*.35]);
+  ptype=3;for(let i=0,n=F(.0042);i<n;i++){const t=rnd();put(x*t+gs()*.09,ly+(y-ly)*t+Math.sin(t*3.14)*5+gs()*.09,lz+(z-lz)*t,WARM,.95*(1-.4*Math.sin(t*3.14)));}ptype=0;}
+ mvT=[[1.2,9]];mvEnd=wi;}
 // sun and moon as real bodies: the sun with grain and a corona, the moon with its dark plains, lit from one side (k = how full)
 function sunReal(x,y,z,r,n){for(let i=0,m=F(n*.6);i<m;i++){const a=rnd()*6.283,q=Math.sqrt(rnd()),px=Math.cos(a)*q,py=Math.sin(a)*q,h=Math.sqrt(1-q*q),g=.5+.5*Math.sin(px*13+Math.sin(py*17)*2)*Math.sin(py*15+px*6);if(rnd()>.35+.5*h+.25*g)continue;put(x+px*r,y+py*r,z+h*r*.6,h<.45?GOLD:[1,.9,.66],.45+.5*h);}
  ptype=6;for(let i=0,m=F(n*.4);i<m;i++){const a=rnd()*6.283,k=.5+.5*Math.sin(a*9+Math.sin(a*4)*2),t=Math.pow(rnd(),2.2);put(x+Math.cos(a)*r*(1.02+t*(.5+k*.9)),y+Math.sin(a)*r*(1.02+t*(.5+k*.9)),z+gs()*.3,GOLD,.5*(1-t)*(.4+.6*k));}ptype=0;}

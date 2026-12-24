@@ -15,6 +15,12 @@ static void tiles(Scene&s,f G,f w,V c,f sp=.35f,Hgt extra=nullptr){s.add(V(0),1e
 static void bowl(Scene&s,V at,f h,bool lit=true){s.add(at+V(0,h*.5f,0),h,mat(V(.75f,.55f,.35f),5,.12f,1,.7f,24),[=](V q){V p=q+V(0,h*.5f,0);f R=hy(p.x,p.z);f d=mx(R-(p.y<1?1.7f-1.2f*p.y:.42f+.16f*sinf(p.y*3)*expf(-powf((p.y-h*.5f)*.4f,2))),mx(p.y-h+1.2f,-p.y));f b=mx(fabsf(len((p-V(0,h+.8f,0))*V(1,1.3f,1))-2.4f)-.18f,p.y-h-.6f);return mn(d,b)*.6f;});
  if(lit){Mat m;m.emit=V(3,2,1)*.9f;s.add(at+V(0,h+1.6f,0),3,m,[](V p){return rc(p,V(0,-1.2f,0),V(.1f,1.4f,0),.7f+.15f*sinf(p.y*5),.06f)*.7f;});s.lamp(at+V(0,h+3.2f,0),V(1.5f,.98f,.5f),9,7,1.5f);}}
 static Mat glow(V c){Mat m;m.emit=c;return m;}
+// the high seat of the hall and the round steps under it (12:58, 12:92)
+static void highSeat(Scene&s,V at,f rise,f k=1){s.add(at,30*k,mat(V(.92f,.82f,.68f),2,.12f,.6f,.35f,22),put([=](V p){f d=1e9;for(int k=0;k<4;k++){f R=20-k*3.7f;V q(p.x,p.y-rise*(k+.5f),p.z*1.45f);d=mn(d,cyl(q,R,rise*.5f,.18f));d=mn(d,hy(hy(q.x,q.z)-R,p.y-rise*(k+1)+.2f)-.22f);}return d*.6f;},k));
+ s.add(at+V(0,rise*4,-3.6f)*k,20*k,mat(V(1,.8f,.5f),3,.12f,.6f,.7f,20),put([](V p){f d=box(p-V(0,2.4f,0),V(5.4f,.7f,4),.2f);d=mn(d,mx(box(p-V(0,7.6f,-3.6f),V(5.4f,7,.6f),.3f),-1e9f));f u=p.x/2.1f,v=(p.y-3)/2.1f;if(p.z>-3.4f&&p.y>3.8f&&p.y<13.6f&&fabsf(p.x)<4.6f)d+=.2f*(1-signs(u+20,v+20));for(f a:{-1.f,1.f})for(f b:{-1.f,1.f})d=mn(d,rc(p,V(a*4.8f,0,b*3.5f),V(a*4.8f,2,b*3.5f),.75f,.55f));for(f a:{-1.f,1.f}){d=mn(d,rc(p,V(a*5.3f,5.6f,-3.4f),V(a*5.3f,5.6f,3.6f),.5f,.55f));d=mn(d,rc(p,V(a*5.3f,2,3.4f),V(a*5.3f,5.6f,3.6f),.42f,.42f));d=mn(d,len(p-V(a*5,15.1f,-3.6f))-.9f);}return d*.6f;},k));}
+// a bronze lamp on three chains
+static void hangLamp(Scene&s,V at,f top){f L=top-at.y;s.add(at+V(0,L*.5f,0),L*.5f+4,mat(GOLDM,6,.05f,1,1.2f,22),[=](V q){V p=q+V(0,L*.5f,0);f R=hy(p.x,p.z);f d=mx(fabsf(len(p*V(1,1.25f,1)-V(0,1.9f,0))-3)-.16f,p.y-.7f);d=mn(d,hy(R-2.75f,p.y-.7f)-.24f);d=mn(d,len(p-V(0,-1.3f,0))-.42f);for(int i=0;i<3;i++){f a=i*2.094f+.4f;d=mn(d,rc(p,V(cosf(a)*2.7f,.7f,sinf(a)*2.7f),V(0,8,0),.09f,.09f));}d=mn(d,rc(p,V(0,8,0),V(0,L,0),.1f,.1f)-.05f*fabsf(sinf(p.y*3)));return d*.6f;});
+ Mat m;m.emit=V(3,2,1)*.9f;s.add(at+V(0,1.6f,0),2.4f,m,[](V p){return rc(p,V(0,-.8f,0),V(.1f,1.2f,0),.6f+.12f*sinf(p.y*5),.06f)*.7f;});s.lamp(at+V(0,3.4f,0),V(1.5f,.98f,.5f),11,7,1.5f);}
 typedef std::function<void(Scene&,bool)> Build;static std::map<std::string,Build> S;
 static void build(){
 // 12:4 the dream: desert at night under the sun, the moon and eleven stars
@@ -165,9 +171,7 @@ S["akalar"]=[](Scene&s,bool T){s.cam=T?V(0,13,84):V(0,2,84);s.look=T?V(0,4,0):V(
  for(f z:{-36.f,-12.f})for(int i=0;i<(T?2:5);i++){f x=T?(i?1:-1)*(z<-20?24:28):-84+i*42+(z<-20?21:0);if(!T&&z>-20&&fabsf(x-dx)<32&&x>0)continue;if(!T&&z>-20&&x==0)x=-14;s.add(V(x,G+H*.5f,z),H*.62f,mat(V(.95f,.82f,.62f),2,.2f,.7f),[=](V p){return column(H,T?3.4f:4)(p+V(0,H*.5f,0));});}
  if(!T)for(int i=0;i<4;i++){f x=-63+i*42;s.add(V(x,G+H*.5f,-36),H*.62f,mat(V(.95f,.82f,.62f),2,.2f,.7f),[=](V p){return column(H,4)(p+V(0,H*.5f,0));});}
  for(int i=0;i<(T?1:4);i++){f x=T?0:-63+i*42;s.add(V(x+(T?0:10.5f),G+H*.94f,-37),T?30:18,mat(V(.78f,.4f,.32f),4,.15f,1.4f,0,20,.35f),[=](V p){f w=T?20:6.4f;f sg=cosf(cl(p.x/w,-1,1)*1.57f);f y=p.y+7*sg;f fo=.7f*sinf(p.x*2.6f+p.y*.2f);return mx(fabsf(p.z-fo)-.12f,mx(fabsf(p.x)-w,mx(y-1,-6-y+3*sg)))*.45f;});}
- s.add(V(dx,G,dz),30,mat(V(.92f,.82f,.68f),2,.12f,.6f,.35f,22),[=](V p){f d=1e9;for(int k=0;k<4;k++){f R=20-k*3.7f;V q(p.x,p.y-rise*(k+.5f),p.z*1.45f);d=mn(d,cyl(q,R,rise*.5f,.18f));d=mn(d,hy(hy(q.x,q.z)-R,p.y-rise*(k+1)+.2f)-.22f);}return d*.6f;});
- // the high seat, empty but for the light
- f sy=G+rise*4;s.add(V(dx,sy,dz-3.6f),20,mat(V(1,.8f,.5f),3,.12f,.6f,.7f,20),[](V p){f d=box(p-V(0,2.4f,0),V(5.4f,.7f,4),.2f);d=mn(d,mx(box(p-V(0,7.6f,-3.6f),V(5.4f,7,.6f),.3f),-1e9f));f u=p.x/2.1f,v=(p.y-3)/2.1f;if(p.z>-3.4f&&p.y>3.8f&&p.y<13.6f&&fabsf(p.x)<4.6f)d+=.2f*(1-signs(u+20,v+20));for(f a:{-1.f,1.f})for(f b:{-1.f,1.f})d=mn(d,rc(p,V(a*4.8f,0,b*3.5f),V(a*4.8f,2,b*3.5f),.75f,.55f));for(f a:{-1.f,1.f}){d=mn(d,rc(p,V(a*5.3f,5.6f,-3.4f),V(a*5.3f,5.6f,3.6f),.5f,.55f));d=mn(d,rc(p,V(a*5.3f,2,3.4f),V(a*5.3f,5.6f,3.6f),.42f,.42f));d=mn(d,len(p-V(a*5,15.1f,-3.6f))-.9f);}return d*.6f;});
+ highSeat(s,V(dx,G,dz),rise);
  f sx[]={52,60.5f,56,68,49.5f},sz[]={-6,-13,3,-2,-19};f tx[]={-21,21,-24,25,19},tz[]={-10,-10,-1,-2,-24};for(int i=0;i<5;i++){f k=.82f+.12f*h1(i),x=T?tx[i]:sx[i],z=T?tz[i]:sz[i];if(T)k*=.7f;s.add(V(x,G+7*k,z),13.5f*k,burlap(),[=](V p){return put(sack(i%2==0,i),k)(p+V(0,7*k,0));});if(i%2==0)s.add(V(x,G+11.4f*k,z),9*k,mat(V(1,.8f,.46f),6,.6f,2.6f),[=](V p){return (len(p*V(1,1,1)-V(0,-15*k,0))-17.4f*k-.25f*noise(p*4))*.6f;},nullptr);}
  // the measure on its stand
  f mx0=T?13:44,mz0=T?-2:8;s.add(V(mx0,G,mz0),15,mat(GOLDM,6,.08f,1,1.1f,22),[](V p){f d=cyl(p-V(0,.4f,0),2.4f,.4f,.1f);d=mn(d,rc(p,V(0,.4f,0),V(0,11.6f,0),.34f,.26f));d=mn(d,rc(p,V(-5.4f,10.6f,0),V(5.4f,11.6f,0),.2f,.2f));for(f g:{-1.f,1.f}){f y=g>0?11.6f:10.6f;V q=p-V(g*5.4f,y,0);f pan=mx(fabsf(len(q+V(0,4.9f,0))-2.9f)-.12f,q.y+6.4f);for(int i=0;i<3;i++){f a=i*2.09f;pan=mn(pan,rc(q,V(0),V(cosf(a)*2.5f,-6.4f,sinf(a)*2.5f),.05f,.05f));}d=mn(d,pan);}return d*.6f;});
@@ -196,20 +200,35 @@ S["soginch"]=[](Scene&s,bool T){s.cam=T?V(0,5,82):V(0,-2,82);s.look=T?V(0,2,0):V
  // fallen leaves
  s.add(V(0),1e4,mat(V(.75f,.7f,.42f),0,0,1,0,20,.3f),[=](V p){f g=p.y-h(p.x,p.z);if(g>1.4f)return g*.6f-.3f;f d=1,c=1.7f;int X=floorf(p.x/c),Z=floorf(p.z/c);for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){int a=X+i,e=Z+j;f ox=(a+hv(a,e,2))*c,oz=(e+hv(a,e,3))*c;f t=hy(ox-(T?-11:-23),oz+(T?8:6))/34;if(hv(a,e,1)>.6f*(1-t))continue;f an=hv(a,e,4)*6.3f;V q=rY(V(p.x-ox,g-.12f,p.z-oz),an);d=mn(d,ell(q,V(.5f,.07f,.17f)));}return d*.5f;});
  rocks(s,h,12,T?-26:-66,T?26:66,10,36,.4f,1.8f,340);s.fog0=88;s.v.push_back(dust(.03f,V(-70,G,-50),V(70,G+20,30),.15f,V(.8f,.86f,1)));};
-// 12:92 no blame today: a walled garden, water, roses, first light
-S["kechirim"]=[](Scene&s,bool T){s.cam=T?V(0,17,82):V(0,6,82);s.look=T?V(0,1,0):V(0,-4,0);f G=-22;f pw=T?6.5f:9,pz0=-4,pz1=T?46:44;s.add(V(0),1e4,mat(V(.6f,.62f,.42f),2,.3f,.8f),[=](V p){f y=G+.7f*(fbm(V(p.x*.12f,2,p.z*.12f),3)-.5f)+3*ss(-70,-120,p.z)*0;f d=p.y-y;f pool=mx(fabsf(p.x)-pw,mx(pz0+8-p.z,p.z-pz1));return mx(d,-pool)*.7f;});
- // pool with a stone edge
- s.add(V(0,G,pz1*.5f),50,mat(V(.9f,.84f,.74f),2,.2f,.6f,.2f,18),[=](V q){V p(q.x,q.y,q.z+pz1*.5f);f zc=(pz0+8+pz1)*.5f,zh=(pz1-pz0-8)*.5f;f o=box(V(p.x,p.y-.2f,p.z-zc),V(pw+2.4f,.75f,zh+2.4f),.15f),i=mx(fabsf(p.x)-pw,fabsf(p.z-zc)-zh);f u=fabsf(p.x)>pw?p.z:p.x;f e=fabsf(u/4.6f-roundf(u/4.6f))*4.6f;return mx(o+.14f*ss(.16f,.03f,e),-i)*.65f;});
- s.add(V(0,G-.4f,pz1*.5f),50,mat(V(.16f,.2f,.24f),0,0,1,2.6f,90),[=](V p){return (p.y-.035f*sinf(p.x*1.7f+p.z*.7f)-.05f*sinf(p.z*2.3f+2*noise(V(p.x*.3f,1,p.z*.3f)))+mx(0,mx(fabsf(p.x)-pw-.4f,0)))*.8f;});
- // arch and wall behind
- f az=-34,aw=T?9:12;s.add(V(0),1e4,mat(V(.92f,.84f,.72f),2,.3f,.55f),[=](V p){f d=fabsf(p.z-az)-2;if(d>4)return d-1;f y=p.y-G;f hh=17+15*ss(aw+9,aw+7.5f,fabsf(p.x));f w=mx(d,y-hh);if(w<1.4f)w+=bricks(p.x+500,y+100,5.6f,3,.2f,2)*.8f-.4f*(fbm(p*.3f,3)-.45f);f o=y<15?fabsf(p.x)-aw:hy(p.x,(y-15)*1.02f)-aw;w=mx(w,-o);f fr=mx(mx(o-1.5f,-o),d-.7f);f a=y<15?y*.45f:atan2f(y-15,p.x)*5;fr+=.14f*ss(.12f,.02f,fabsf(a-roundf(a)));w=mn(w,fr);w=mn(w,box(V(mx(fabsf(p.x)-aw-8,0)*(hh>20?1:0),y-hh-.5f,p.z-az),V(hh>20?1:1e4,.8f,2.9f),.2f));return w*.6f;});
- for(f g:{-1.f,1.f}){palm(s,V(g*(T?25:33),G,-46),T?26:28,-g*3,g+4);if(!T)palm(s,V(g*56,G,-42),24,g*3,g+9);}
- // rose bushes along the water: leaves, stems, open flowers
- int n=T?26:46;for(int i=0;i<n;i++){f g=i%2?1:-1,row=(i/2)%3,z=T?-20+(i/2)*4.9f:-22+(i/2)*2.75f,x=g*(pw+(T?5:6)+row*(T?5:8.5f)+3*h1(i+4)+(T?0:(i/2)%5*3.2f));if(z>42)continue;f R=3.6f+1.5f*h1(i+9);V at(x,G+R*.55f,z);
-  s.add(at,R*1.75f,mat(V(.42f,.62f,.34f),6,.3f,2,.25f,14,.35f),[=](V p){f d=len(p*V(1,1.15f,1))-R;if(d<1.6f){f m=noise(p*1.9f+V(i*3))*.6f+noise(p*4.1f)*.4f;d=mx(d-.6f,(.5f-m)*.8f);}return d*.5f;});V col=(V[]){V(1,.55f,.5f),V(1,.9f,.82f),V(1,.72f,.6f),V(.95f,.4f,.42f)}[i%4];
-  for(int j=0;j<15;j++){f a=j*2.4f+i,e=.05f+1.35f*h1(i*7+j);V d(cosf(a)*cosf(e),sinf(e),sinf(a)*cosf(e));V c=at+d*(R+.6f)*V(1,.9f,1);f k=.62f+.34f*h1(i+j*5);V ax=norm(d+V(0,.5f,.55f));f yw=atan2f(ax.x,ax.z),pt=acosf(cl(ax.y,-1,1));s.add(c,2.2f*k,mat(col,7,.05f,1,.1f,12,.45f),[=](V p){V q=rY(p,-yw);q=rX(q,-pt);return rose(j+i)(q*(1/k))*k;});}}
- f lz=-5;s.lamp(V(0,-10.5f,lz),WL*2.1f,20,8,1);s.sun(V(.05f,.32f,-.9f),V(1.5f,1.1f,.78f)*1.1f,8);s.sun(V(-.45f,.6f,.6f),V(.7f,.66f,.72f)*.75f,7);s.amb=V(.06f,.055f,.055f);s.fog0=100;s.exp=1.7f;s.v.push_back(dust(.04f,V(-50,G,-40),V(50,G+26,30),.22f,V(1,.88f,.7f)));
- tiles(s,G-.0f,1,V(0),0);s.o.pop_back();};
+// 12:92 no blame today: the same hall; the high seat is empty, he has come down the steps and stands among them
+S["kechirim"]=[](Scene&s,bool T){s.cam=T?V(0,13,84):V(0,3,84);s.look=T?V(0,5,0):V(0,-1,0);f G=-22,H=T?66:50,X=T?33:60,ZB=-56,lz=6,cx=T?21:31;s.clip=true;s.bl=V(-X+.4f,G-3,-104);s.bh=V(X-.4f,G+H+20,200);
+ tiles(s,G,8.5f,V(.86f,.78f,.66f),.6f);f aw=T?3.6f:5.4f,ax=T?15.6f:24,ah=T?26:20,nw=T?9.4f:13,nh=T?32:25;
+ // back wall: a tall niche behind the seat, an open arch on each side with the garden beyond
+ s.add(V(0),1e4,mat(V(.88f,.74f,.56f),2,.25f,.45f),[=](V p){f d=fabsf(p.z-ZB+3)-3;if(d>5)return d-2.5f;f y=p.y-G,x=fabsf(p.x);f b=d+bricks(p.x+500,y+100,9,5,.15f,6)*.8f;auto arch=[&](f u,f w,f h){return y<h?u-w:hy(u,y-h)-w;};f o=arch(fabsf(x-ax),aw,ah),n=arch(x,nw,nh);
+  if(p.z>ZB-1&&o>2.4f&&n>2.4f){if(y>4.5f&&y<nh+nw&&x<ax-aw-2)b-=0;if(y>H-11&&y<H-6)b+=.3f*signs(p.x/4+50,(y-H+11)/5);if(y>7&&y<ah+aw&&(x>ax+aw+3||x<ax-aw-3))b+=.28f*signs(p.x/4+50,y/5);}
+  if(fabsf(y-H+5)<.35f||fabsf(y-H+12)<.35f||y<4)b-=.3f;b=mx(b,-o);b=mx(b,-mx(n,ZB-4-p.z));
+  for(f q:{o,n}){f fr=mx(mx(q-1.8f,-q),d-.8f);b=mn(b,fr);}return b*.6f;});
+ // side walls: high windows on both sides, painted bands
+ f sl=T?1.28f:.74f,wy=X*sl,wz0=lz-X*.16f;for(f g:{-1.f,1.f})s.add(V(0),1e4,mat(V(.88f,.74f,.56f),2,.25f,.45f),[=](V p){f d=X-g*p.x;if(d>4)return d-2;f y=p.y-G;f b=fabsf(d+1.4f)-1.4f+bricks(p.z+500,y+100,9,5,.15f,3+(int)g)*.8f;if(y>8&&y<(T?30:24))b+=.28f*signs(p.z/4+50,y/5);if(y<4||fabsf(y-(T?32:26))<.4f)b-=.3f;f z=(p.z-wz0)/22;z=(z-roundf(z))*22;f w=mx(fabsf(z)-3.4f,fabsf(y-wy)-5.6f);b=mx(b,-w);b=mn(b,mx(mx(w-1.2f,-w),fabsf(d+1.4f)-2.1f));for(f q:{-1.3f,1.3f})b=mn(b,mx(hy(z-q,d+1)-.2f,fabsf(y-wy)-6));return b*.6f;});
+ // two rows of columns, the beams they carry and the wooden ceiling
+ std::vector<f> cz={T?12.f:14.f,-13,-39};for(f z:cz)for(f g:{-1.f,1.f})s.add(V(g*cx,G+H*.5f,z),H*.62f,mat(V(.96f,.83f,.62f),2,.2f,.7f),[=](V p){return column(H,T?2.9f:3.9f)(p+V(0,H*.5f,0));}),s.o.back().w=2.3f;
+ for(f g:{-1.f,1.f})s.add(V(g*cx,G+H+1.9f,-10),70,mat(V(.92f,.78f,.58f),2,.25f,.5f),[=](V p){f d=box(p,V(T?3.4f:4.4f,1.9f,60),.2f);if(g*p.x<0)d+=.22f*signs(p.z/3.2f+50,p.y/3.6f+.5f);return d*.6f;});
+ s.add(V(0,G+H+5.6f,0),1e4,mat(WOOD,3,.3f,.4f),[=](V p){f z=(p.z+500)/9;z=(z-floorf(z)-.5f)*9;f d=box(V(mx(fabsf(p.x)-X,0),p.y,z),V(1,1.8f,1.4f),.2f);return mn(d,box(V(mx(fabsf(p.x)-X,0),p.y-2.4f,0),V(1,.6f,1)))*.8f;});
+ // the seat, empty, and the cloth that runs down its steps to the rug where he stands
+ f k=T?1.1f:1.35f,rise=T?2.7f:2,dz=-35;highSeat(s,V(0,G,dz),rise,k);f rw=T?14:23,rd=T?17:13;
+ s.add(V(0),1e4,mat(V(.62f,.22f,.2f),4,.2f,1.6f),[=](V p){if(fabsf(p.x)>7)return fabsf(p.x)-6.f;f v=.3f+.05f*sinf(p.z*1.3f+p.x),q=p.y-G-v,r=hy(p.x,(p.z-dz)*1.45f);for(int i=0;i<4;i++)q=mn(q,mx((r-(20-i*3.7f)*k)*.69f-.35f,p.y-G-rise*k*(i+1)-v));return mx(mx(q,fabsf(p.x)-4.4f),mx(dz+3-p.z,p.z-lz+rd-1.5f))*.45f;},[](V p){f a=fabsf(p.x);if(a>3.7f)return V(1.5f,2.6f,1.5f);f z=fabsf(fmodf(p.z+99*3,3)-1.5f)+a*.8f;return z<.7f?V(1.5f,2.6f,1.5f):V(1);});
+ rug(s,V(0,G+.1f,lz),rw,rd,0,V(.62f,.24f,.2f),V(.22f,.28f,.46f));
+ // stores of Egypt on the right, and the little the brothers brought on the left (12:88)
+ f sx[]={43,51,46.5f,54},sz[]={-8,-3,-19,-14};f tx[]={26,27.5f},tz[]={-2,-12};for(int i=0;i<(T?2:4);i++){f q=(T?.55f:.85f)+.1f*h1(i),x=T?tx[i]:sx[i],z=T?tz[i]:sz[i];s.add(V(x,G+7*q,z),13.5f*q,burlap(),[=](V p){return put(sack(i%2==0,i),q)(p+V(0,7*q,0));});if(i%2==0)s.add(V(x,G+11.4f*q,z),9*q,mat(V(1,.8f,.46f),6,.6f,2.6f),[=](V p){return (len(p-V(0,-15*q,0))-17.4f*q-.25f*noise(p*4))*.6f;});}
+ for(int i=0;i<(T?1:3);i++)s.add(V(T?27:42+i*6.2f,G,T?8:9-i*3+(i==2?-2:0)),14,mat(MUD,2,.22f,1),jar(T?9:10.5f+1.5f*h1(i+3),T?3.4f:4));
+ f bx[]={-43,-49,-44},bz[]={6,1,-2};f ux[]={-26,-27,-27},uz[]={9,3,-4};for(int i=0;i<3;i++){f q=(T?.27f:.36f)+.07f*h1(i+2),x=T?ux[i]:bx[i],z=T?uz[i]:bz[i];s.add(V(x,G+7*q,z),13.5f*q,burlap(),[=](V p){return put(sack(false,i+5),q)(p+V(0,7*q,0));});}
+ for(f g:{-1.f,1.f}){bowl(s,V(g*(T?14:21),G,-25),11);hangLamp(s,V(g*(T?11:16),G+(T?46:33),-10),G+H+3.6f);
+  // cloth drawn aside in the open arches
+  s.add(V(g*(ax+aw-2.2f),G+ah+aw*.6f,ZB+1.4f),ah+4,mat(V(.75f,.35f,.3f),4,.15f,1.6f,0,20,.3f),curtain(2.6f,ah+aw*.6f-.3f,0,g+3));
+  palm(s,V(g*(ax-1),G,-82),T?25:22,-g*2,g+4,.9f);palm(s,V(g*(ax+9),G,-94),T?28:25,g*2,g+9,.9f);}
+ // light: his, the lamps', and morning sun through the high windows on the left
+ V sd=norm(V(-1,sl,-.16f));s.lamp(V(0,-10.5f,lz),WL*1.7f,22,8,1);s.sun(sd,V(1.7f,1.4f,1)*3.6f,150);s.lamp(V(0,G+rise*4*k+12,dz+10),WL*.6f,17,7,1);s.lamp(V(0,G+20,-84),V(1.7f,1.35f,.95f)*1.6f,34,8,1);s.lamp(V(0,G+30,46),V(1,.88f,.74f)*.6f,46,8);for(f g:{-1.f,1.f}){s.lamp(V(g*(T?27:45),G+17,20),V(1,.84f,.62f)*.95f,17,8);s.lamp(V(g*(T?6:10),G+H-14,-26),V(1,.8f,.55f)*.6f,20,8);}s.amb=V(.055f,.05f,.045f);s.fog0=130;
+ Scene*q=&s;s.v.push_back({.07f,[=](Rng&r,V&p,f&w,V&c){p=V((r()*2-1)*X,G+r()*H,ZB+r()*95);if(q->map(p)<.05f||q->shadow(p,sd,130,150)<.5f)return false;w=.6f*(.4f+noise(p*.2f));c=V(1,.9f,.7f);return true;}});};
 // 12:96 the shirt comes on the wind and the dark opens
 S["koz"]=[](Scene&s,bool T){s.cam=T?V(0,2,76):V(0,-4,76);s.look=T?V(0,4,0):V(0,2,0);f G=-24;Hgt h=dunes(G,24,1.05f);ground(s,h,SAND,.26f);V c0=T?V(0,22,8):V(-22,4,8);f k=T?1.08f:1.25f;
  Sdf sh=shirt(1);Sdf fly=[=](V p){p=p*(1/k);p=rZ(p,.78f);p=rY(p,.3f);f u=(9-p.y)/21;p.x-=1.8f*sinf(u*4+.4f)*u;p.z-=2.3f*sinf(u*4.6f+p.x*.16f)*(.3f+u)+.9f*sinf(p.x*.45f+p.y*.2f);return sh(p)*k*.72f;};s.add(c0,23*k,mat(LINEN,4,.05f,1.5f,0,20,.4f),fly);
@@ -232,7 +251,7 @@ S["royob"]=[](Scene&s,bool T){s.cam=T?V(0,10,84):V(0,1,84);s.look=T?V(0,5,0):V(0
  s.lamp(V(0,G+20,tz+4),WL*1.45f,22,7,1);for(int i=0;i<11;i++){f b=3.1416f*(.09f+.82f*i/10);s.lamp(V(cosf(b)*(T?25:42),G+2.4f,2+sinf(b)*(T?24:19)),V(1.5f,1,.5f)*.55f,5,6,.5f);}
  V sd=norm(V(.25f,.8f,-.5f));s.l.push_back({1,sd,MOONL*.6f,0,14,0});s.lamp(V(0,G+24,52),V(.75f,.66f,.55f)*.75f,34,8);s.amb=V(.05f,.048f,.05f);s.exp=1.8f;s.fog0=105;s.v.push_back(dust(.04f,V(-40,G,-50),V(40,G+H,30),.2f,V(1,.88f,.66f)));};
 }
-int main(int c,char**v){build();std::string id=v[1],md=v[2];bool T=id.size()>2&&id.substr(id.size()-2)=="-t";std::string k=T?id.substr(0,id.size()-2):id;if(!S.count(k)){printf("no scene %s\n",k.c_str());return 1;}Scene s;S[k](s,T);if(s.clip||k=="royob"){s.gam=1.75f;s.exp=k=="eshik"?1.7f:k=="zindon"?1.9f:k=="royob"?1.35f:k=="akalar"?1.6f:2.3f;}for(auto&o:s.o)if(o.r>900&&o.w>1.5f)o.w=k=="hosil"?1.f:s.clip?.85f:.62f;
+int main(int c,char**v){build();std::string id=v[1],md=v[2];bool T=id.size()>2&&id.substr(id.size()-2)=="-t";std::string k=T?id.substr(0,id.size()-2):id;if(!S.count(k)){printf("no scene %s\n",k.c_str());return 1;}Scene s;S[k](s,T);if(s.clip||k=="royob"){s.gam=1.75f;s.exp=k=="eshik"?1.7f:k=="zindon"?1.9f:k=="royob"?1.35f:k=="akalar"?1.6f:k=="kechirim"?1.7f:2.3f;}for(auto&o:s.o)if(o.r>900&&o.w>1.5f)o.w=k=="hosil"?1.f:s.clip?.85f:.62f;
  // the page moves an upright camera back until the scene fits; bake from the same place
  f as=T?390.f/844:1.6f;if(T&&k!="yirtiq"){f Th=tanf(27.5f*3.14159f/180);V d=s.cam-s.look;f D=len(d),q=mx(27/(Th*as*D),54/(Th*D));s.cam=s.look+d*q;}s.asp=T?.56f:2.05f;
  if(md=="p"){preview(s,v[3],atoi(v[4]),as,c>5?atof(v[5]):0);}else bake(s,v[3],atoi(v[4]));}
