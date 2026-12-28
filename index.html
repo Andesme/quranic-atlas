@@ -67,7 +67,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #qa .a{font-size:calc(74*var(--u));line-height:1.02;max-width:calc(1120*var(--u))}
 #qa .a.end{font-size:calc(72*var(--u));max-width:calc(1000*var(--u))}
 #qa .lbl{font:500 calc(15*var(--u)) var(--mono);letter-spacing:.06em;color:var(--sage);text-transform:uppercase}
-#qa .src{font:calc(14*var(--u)) var(--mono);letter-spacing:.04em;color:var(--mut)}
+#qa .src{font:calc(14*var(--u)) var(--mono);line-height:1.6;letter-spacing:.04em;color:var(--mut);max-width:calc(1000*var(--u))}
+#qa bdi{font-family:Amiri}
 #qa .step{position:fixed;right:calc(72*var(--u));bottom:calc(56*var(--u));font:calc(14*var(--u)) var(--mono);color:var(--mut)}
 #hint{position:fixed;inset:auto;bottom:calc(40*var(--u));left:50%;transform:translateX(-50%);font-size:calc(14*var(--u));color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
 #hint i{width:1px;height:38px;background:linear-gradient(var(--iv),transparent);animation:drip 2.2s ease-in-out infinite}
@@ -331,12 +332,12 @@ const YUSUF=10;
 // prophets whose story is open; everyone else is shown with a quiet “Tez orada”
 const hasStory=i=>i===YUSUF;
 const QA=[
- ['Payg‘ambarlar kim?','Ular inson edilar. Vahiy olish uchun tanlangan insonlar. Alloh ular orqali odamlarga hidoyat yubordi.','Anbiyo 21:7 · Baqara 2:213'],
- ['Ular nega yuborilgan?','Allohga ibodat qilishga da’vat. Ular xushxabar va ogohlantirish bilan kelib, odamlarni yolg‘iz Allohga ibodat qilishga chaqirdilar.','Nahl 16:36 · Baqara 2:213'],
- ['Alloh kimni tanlaydi?','Kimni tanlashni Alloh biladi. O‘z risolatini qayerga qo‘yishni Alloh yaxshiroq biladi.','An’om 6:124'],
- ['Ular nimalarni boshdan kechirdi?','Mashaqqat va umid. Sabr va kechirim. Ularning qissalari aynan shu lahzalarni ochib beradi.','Masalan: Yusuf 12:90–92'],
- ['Qur’onda nechta payg‘ambar nomi zikr qilingan?','25 payg‘ambar. Har birining bu atlasda o‘z o‘rni bor.','Nomlari zikr qilingan payg‘ambarlarning umumqabul ro‘yxati'],
- ['Ularni qanday tanishimiz mumkin?','O‘qing. Tinglang. Tafakkur qiling. Oyatlarni toping, tilovatini tinglang va bir lahza o‘ylab ko‘ring.','']];
+ ['Payg‘ambarlar kim?','Alloh bilan bandalari orasidagi elchilar. Alloh ularni bandalari ichidan tanlab, vahiy yuborgan.','Manba: siyrat.uz, «Nubuvvat va risolatning ma’nosi», «Ilohiy payg‘ambarlar va Payg‘ambarimiz alayhissalom»'],
+ ['Ular insonlarga nimaga yuborilgan?','Yolg‘iz Allohga ibodat qilishga chaqirish, xushxabar berish va ogohlantirish, Allohning amr va qaytariqlarini yetkazish hamda yaxshi o‘rnak bo‘lish uchun.','Baqara 2:213 · Nahl 16:36 · Anbiyo 21:25<br>Manba: siyrat.uz, «Payg‘ambarlarning vazifalari»'],
+ ['Alloh kimni tanlaydi?','Alloh payg‘ambarlikni O‘zi «loyiq ko‘rgan quliga» topshiradi. Ular vahiy olgan erkak kishilar bo‘lgan.','Yusuf 12:109<br>Manba: siyrat.uz, «Ilohiy payg‘ambarlar va Payg‘ambarimiz alayhissalom», «Payg‘ambar erkak kishilardan bo‘ladi»'],
+ ['Qur’onda nechta payg‘ambar nomi zikr qilingan?','25 ta: Odam (a.s.)dan Muhammad <bdi>ﷺ</bdi> gacha.','Manba: siyrat.uz, «Qur’onda zikri kelgan payg‘ambarlar»'],
+ ['Payg‘ambarlar hayotidan nima o‘rganamiz?','Sabr va matonatni, go‘zal xulqni. Ular «barcha basharga yaxshi o‘rnakdir».','Ahqof 46:35<br>Manba: siyrat.uz, «Payg‘ambarlar ma’sumdirlar», «Ulul azm payg‘ambarlar»'],
+ ['Biz ularni taniymizmi?','Ba’zilarini. Alloh ayrimlarining qissasini aytib bergan, boshqalarini faqat O‘zi biladi.','Niso 4:164 · G‘ofir 40:78<br>Manba: siyrat.uz, «Anbiyo va rasullarga iymon»']];
 const EV=[
  {id:'tush',t:'Tush',ref:'12:4',h:'Tush: o‘n bir yulduz, quyosh va oy',f:'Yusuf (a.s.) otasi Ya’qub (a.s.)ga tushida o‘n bir yulduz, quyosh va oyning unga sajda qilayotganini ko‘rganini aytdi.',ar:"إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَٰجِدِينَ",uz:"Yusuf otasiga: «Ey otajonim, men o‘n bitta yulduzni ham quyosh va oyni ko‘rdim, ularning menga sajda qilayotganlarini ko‘rdim», deganini esla.",n:"٤",au:'audio/12-4.mp3'},
  {id:'bori',t:'Ota xavotiri',ref:'12:13',h:'Otaning xavotiri',f:'Ya’qub (a.s.) o‘g‘lini uzoqqa yuborishdan xavotir oldi: uni bo‘ri yeb ketishidan qo‘rqdi.',ar:"قَالَ إِنِّى لَيَحْزُنُنِىٓ أَن تَذْهَبُوا۟ بِهِۦ وَأَخَافُ أَن يَأْكُلَهُ ٱلذِّئْبُ وَأَنتُمْ عَنْهُ غَٰفِلُونَ",uz:"U: «Uni olib ketishingiz meni xafa qiladir. Siz undan g‘ofil qolsangiz, uni bo‘ri yeb ketishidan qo‘rqaman», dedi.",n:"١٣"},
