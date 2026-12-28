@@ -1303,10 +1303,28 @@ function buildSpace(ac){const gain=ac.createGain();gain.gain.value=0;
  const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=380;bp.Q.value=1.6;
  const ng=ac.createGain();ng.gain.value=.16;lfo(.013,120,bp.frequency);lfo(.03,.025,ng.gain);ns.connect(bp);bp.connect(ng);ng.connect(rv);ng.connect(dry);ns.start();
  return gain;}
+/* the opening questions: a faint rush of fine dust that follows the particles as the page is scrolled. Its level and brightness come from
+   how fast the camera really travels through them, so it swells and settles with the picture and is silent when nothing moves. */
+const DUST=.32;let dust=null,dustV=0;
+function buildDust(ac){const sr=ac.sampleRate,n=sr*7,x=sr>>1,ib=ac.createBuffer(2,n,sr);
+ for(let c=0;c<2;c++){const d=ib.getChannelData(c),t=new Float32Array(n+x);let a=0,b=0;
+  for(let i=0;i<n+x;i++){const w=Math.random()*2-1;a=a*.97+w*.03;b=b*.8+w*.2;t[i]=a*1.1+b*.16;}
+  for(let i=0;i<n;i++)d[i]=i<x?t[i]*Math.sqrt(i/x)+t[n+i]*Math.sqrt(1-i/x):t[i];}
+ // single grains passing by: very short, soft-edged, each at its own pitch and place
+ for(let k=0;k<7*46;k++){const at=Math.floor(Math.random()*n),l=Math.floor(sr*(.008+Math.random()*.022)),f=1300*Math.pow(2.6,Math.random()),v=.028*Math.pow(Math.random(),2),pan=Math.random();
+  for(let i=0;i<l;i++){const y=Math.sin(6.2832*f*i/sr)*Math.pow(Math.sin(Math.PI*i/l),2)*v,j=(at+i)%n;ib.getChannelData(0)[j]+=y*Math.sqrt(1-pan);ib.getChannelData(1)[j]+=y*Math.sqrt(pan);}}
+ const src=ac.createBufferSource();src.buffer=ib;src.loop=true;
+ const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=170;hp.Q.value=.5;
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.Q.value=.3;
+ const g=ac.createGain();g.gain.value=0;src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(ac.destination);src.start();return{g,lp,src};}
+// v: camera speed, in scene units per second
+function dustSet(d,v,t){const k=Math.min(1,v/55),e=k<.015?0:Math.pow(k,.6);d.g.gain.setTargetAtTime(DUST*e,t,.09);d.lp.frequency.setTargetAtTime(700+3000*k,t,.14);d.src.playbackRate.setTargetAtTime(.92+.16*k,t,.2);}
+function dustTick(dz,dt){if(!dust)return;const on=sndOn&&!playing&&!document.hidden&&introDone&&state==='tunnel';
+ dustV+=((on?Math.abs(dz)/Math.max(dt,.004):0)-dustV)*Math.min(1,dt*9);if(dustV<.01)dustV=0;dustSet(dust,dustV,ac.currentTime);}
 function ambLevel(){if(!ac)return;clearTimeout(ambT);const on=sndOn&&!playing&&!document.hidden;if(on)ac.resume().catch(()=>{});
  gain.gain.setTargetAtTime(on?AMB:0,ac.currentTime,on?1.6:.25);if(!on)ambT=setTimeout(()=>ac.suspend().catch(()=>{}),1600);}
 const sndLabel=()=>{$('snd').textContent=sndOn?'Ovoz: yoqilgan':'Ovoz: o‘chiq';$('snd').setAttribute('aria-pressed',sndOn);};
-$('snd').onclick=()=>{if(!ac)try{ac=new AudioContext();gain=buildSpace(ac);}catch(e){ac=null;return toast('Bu brauzerda ovoz yoqilmadi.');}sndOn=!sndOn;sndLabel();ambLevel();if(sndOn)sandEls.forEach(a=>{if(!a.src){a.src='audio/'+a.f+'.mp3';a.preload='auto';}});else sandStop();};
+$('snd').onclick=()=>{if(!ac)try{ac=new AudioContext();gain=buildSpace(ac);dust=buildDust(ac);}catch(e){ac=null;return toast('Bu brauzerda ovoz yoqilmadi.');}sndOn=!sndOn;sndLabel();ambLevel();if(sndOn)sandEls.forEach(a=>{if(!a.src){a.src='audio/'+a.f+'.mp3';a.preload='auto';}});else sandStop();};
 ['play','pause','ended'].forEach(ev=>aud.addEventListener(ev,()=>setTimeout(ambLevel,0)));
 document.addEventListener('visibilitychange',ambLevel);
 /* wind-blown sand while the particles scatter and gather between stories; follows the "Ovoz" button and never sounds over the recitation */
@@ -1374,7 +1392,7 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
   else{if(state==='story')grp.rotation.y=sRot;grp.rotation.x=sPit;}}
  if(state==='planet'||state==='enter'){pPit+=(pPitT-pPit)*Math.min(1,dt*4);grp.rotation.x=pPit;}else{pPit=pPitT=0;}
  aP.needsUpdate=aC.needsUpdate=aA.needsUpdate=true;
- const ck=Math.min(1,dt*(state==='enter'?2.4:(state==='galaxy'&&focus)?2.6:1.6));camP.lerp(tcP,ck);camL.lerp(tcL,ck);cam.position.copy(camP);cam.lookAt(camL);U.uCamZ.value=camP.z;
+ const ck=Math.min(1,dt*(state==='enter'?2.4:(state==='galaxy'&&focus)?2.6:1.6));const z0=camP.z;camP.lerp(tcP,ck);dustTick(camP.z-z0,dt);camL.lerp(tcL,ck);cam.position.copy(camP);cam.lookAt(camL);U.uCamZ.value=camP.z;
  grp.updateMatrixWorld();bakeTick(dt);
  if(state==='planet'&&pShell){const e=grp.matrixWorld.elements,cx=camP.x,cy=camP.y,cz=camP.z,R=15;
   const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
