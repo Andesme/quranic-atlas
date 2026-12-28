@@ -14,7 +14,7 @@ Qur’onda nomi zikr qilingan payg‘ambarlar qissalari haqidagi interaktiv hiko
 
 - Arabcha matn: Tanzil (Usmoniy yozuv).
 - O‘zbekcha tarjima: Shayx Muhammad Sodiq Muhammad Yusuf (Tanzil), kirilldan lotin yozuviga o‘girilgan, tafsir izohlari olib tashlangan.
-- Kirishdagi olti savol-javob: siyrat.uz maqolalari asosida qisqartirilgan, har birining manbasi ekranda ko‘rsatilgan (`QA` ro‘yxati).
+- Kirishdagi besh savol-javob: siyrat.uz maqolalari asosida qisqartirilgan, har birining manbasi ekranda ko‘rsatilgan (`QA` ro‘yxati).
 - Tilovat: Husayn Buxoriy. `audio/` papkasidagi qismlar to‘liq sura yozuvidan kesib olingan; oyat chegaralari avtomatik aniqlangan, tekshirib chiqish tavsiya etiladi. 18 voqeadan 8 tasida tilovat bor; qolgan 10 tasida hozircha faqat oyat matni va tarjimasi. Tilovat qo‘shish uchun faylni `audio/` ga qo‘yib, `EV` ro‘yxatidagi voqeaga `au:'audio/12-13.mp3'` kabi yozing.
 - Sahnalar: quduqdan boshqa 17 sahna `tools/scenes.cpp` da shakl, yorug‘lik va soyasi bilan modellangan, `scenes/<id>.json` (kompyuter) va `scenes/<id>-t.json` (telefon) ga zarracha qilib saqlangan. O‘zgartirgandan keyin `tools/build.sh` bilan qayta hisoblang, masalan: `tools/build.sh karvon`. Payg‘ambarlar faqat nur bilan ko‘rsatiladi: bu nurlar `index.html` dagi `LIVE` ro‘yxatida. Fayl ochilmasa, eski chizilgan sahna ko‘rinadi.
 - Fon ovozi: bir maromdagi sokin kosmik ohang, brauzerning o‘zida (Web Audio) hosil qilinadi, alohida fayli yo‘q. Tilovat paytida jim turadi. `audio/qum-o1…o6.mp3` (qissadan qissaga) va `audio/qum-k1…k2.mp3` (sayyoradan qissaga): qissalar orasidagi shamol va qum tovushi, Magnific orqali yaratilgan.

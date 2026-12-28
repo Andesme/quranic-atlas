@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <section id="qa" class="layer" aria-live="polite"><div class="box" id="qabox"></div><span class="step" id="qstep"></span></section>
 <div id="hint" class="layer"><span>Aylantiring</span><i></i></div>
-<div id="sp" style="height:1400vh"></div>
+<div id="sp" style="height:1200vh"></div>
 
 <style>
 #gal .card{position:fixed;display:flex;flex-direction:row;flex-wrap:wrap;gap:calc(28*var(--u));align-items:center;left:calc(72*var(--u));bottom:calc(88*var(--u));max-width:calc(100vw - 144*var(--u))}
@@ -332,12 +332,11 @@ const YUSUF=10;
 // prophets whose story is open; everyone else is shown with a quiet “Tez orada”
 const hasStory=i=>i===YUSUF;
 const QA=[
- ['Payg‘ambarlar kim?','Alloh bilan bandalari orasidagi elchilar. Alloh ularni bandalari ichidan tanlab, vahiy yuborgan.','Manba: siyrat.uz, «Nubuvvat va risolatning ma’nosi», «Ilohiy payg‘ambarlar va Payg‘ambarimiz alayhissalom»'],
- ['Ular insonlarga nimaga yuborilgan?','Yolg‘iz Allohga ibodat qilishga chaqirish, xushxabar berish va ogohlantirish, Allohning amr va qaytariqlarini yetkazish hamda yaxshi o‘rnak bo‘lish uchun.','Baqara 2:213 · Nahl 16:36 · Anbiyo 21:25<br>Manba: siyrat.uz, «Payg‘ambarlarning vazifalari»'],
- ['Alloh kimni tanlaydi?','Alloh payg‘ambarlikni O‘zi «loyiq ko‘rgan quliga» topshiradi. Ular vahiy olgan erkak kishilar bo‘lgan.','Yusuf 12:109<br>Manba: siyrat.uz, «Ilohiy payg‘ambarlar va Payg‘ambarimiz alayhissalom», «Payg‘ambar erkak kishilardan bo‘ladi»'],
- ['Qur’onda nechta payg‘ambar nomi zikr qilingan?','25 ta: Odam (a.s.)dan Muhammad <bdi>ﷺ</bdi> gacha.','Manba: siyrat.uz, «Qur’onda zikri kelgan payg‘ambarlar»'],
- ['Payg‘ambarlar hayotidan nima o‘rganamiz?','Sabr va matonatni, go‘zal xulqni. Ular «barcha basharga yaxshi o‘rnakdir».','Ahqof 46:35<br>Manba: siyrat.uz, «Payg‘ambarlar ma’sumdirlar», «Ulul azm payg‘ambarlar»'],
- ['Biz ularni taniymizmi?','Ba’zilarini. Alloh ayrimlarining qissasini aytib bergan, boshqalarini faqat O‘zi biladi.','Niso 4:164 · G‘ofir 40:78<br>Manba: siyrat.uz, «Anbiyo va rasullarga iymon»']];
+ ['Alloh insonlarga kimlar orqali xabar yuborgan?','Payg‘ambarlar orqali. Ular Alloh bilan bandalari orasidagi elchilar. Alloh ularni bandalari ichidan tanlab, vahiy yuborgan.','Manba: siyrat.uz, «Nubuvvat va risolatning ma’nosi», «Ilohiy payg‘ambarlar va Payg‘ambarimiz alayhissalom»'],
+ ['Ular bizni nimaga chaqirgan?','Yolg‘iz Allohga ibodat qilishga. Ular xushxabar berdi, ogohlantirdi, Allohning amr va qaytariqlarini yetkazdi va yaxshi o‘rnak bo‘ldi.','Baqara 2:213 · Nahl 16:36 · Anbiyo 21:25<br>Manba: siyrat.uz, «Payg‘ambarlarning vazifalari»'],
+ ['Payg‘ambarlik kimga beriladi?','Alloh payg‘ambarlikni O‘zi «loyiq ko‘rgan quliga» topshiradi. Ular vahiy olgan erkak kishilar bo‘lgan.','Yusuf 12:109<br>Manba: siyrat.uz, «Ilohiy payg‘ambarlar va Payg‘ambarimiz alayhissalom», «Payg‘ambar erkak kishilardan bo‘ladi»'],
+ ['Qur’onda nomi kelgan nechta payg‘ambarni bilasiz?','Qur’onda 25 payg‘ambar nomi zikr qilingan: Odam (a.s.)dan Muhammad <bdi>ﷺ</bdi> gacha.','Manba: siyrat.uz, «Qur’onda zikri kelgan payg‘ambarlar»'],
+ ['Ularning hayoti bizga nimani o‘rgatadi?','Sabr va matonatni, go‘zal xulqni. Ular «barcha basharga yaxshi o‘rnakdir».','Ahqof 46:35<br>Manba: siyrat.uz, «Payg‘ambarlar ma’sumdirlar», «Ulul azm payg‘ambarlar»']];
 const EV=[
  {id:'tush',t:'Tush',ref:'12:4',h:'Tush: o‘n bir yulduz, quyosh va oy',f:'Yusuf (a.s.) otasi Ya’qub (a.s.)ga tushida o‘n bir yulduz, quyosh va oyning unga sajda qilayotganini ko‘rganini aytdi.',ar:"إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَٰجِدِينَ",uz:"Yusuf otasiga: «Ey otajonim, men o‘n bitta yulduzni ham quyosh va oyni ko‘rdim, ularning menga sajda qilayotganlarini ko‘rdim», deganini esla.",n:"٤",au:'audio/12-4.mp3'},
  {id:'bori',t:'Ota xavotiri',ref:'12:13',h:'Otaning xavotiri',f:'Ya’qub (a.s.) o‘g‘lini uzoqqa yuborishdan xavotir oldi: uni bo‘ri yeb ketishidan qo‘rqdi.',ar:"قَالَ إِنِّى لَيَحْزُنُنِىٓ أَن تَذْهَبُوا۟ بِهِۦ وَأَخَافُ أَن يَأْكُلَهُ ٱلذِّئْبُ وَأَنتُمْ عَنْهُ غَٰفِلُونَ",uz:"U: «Uni olib ketishingiz meni xafa qiladir. Siz undan g‘ofil qolsangiz, uni bo‘ri yeb ketishidan qo‘rqaman», dedi.",n:"١٣"},
@@ -1141,16 +1140,17 @@ if(RM){go('tunnel',9);tcP.set(0,0,26);introDone=true;document.body.classList.rem
 const lerpC=(a,b,t)=>`rgb(${Math.round(a[0]+(b[0]-a[0])*t)},${Math.round(a[1]+(b[1]-a[1])*t)},${Math.round(a[2]+(b[2]-a[2])*t)})`;
 const LIT=[239,236,227],DM=[112,118,116];
 let seg=-1,words=[];
+const NQ=String(QA.length).padStart(2,'0');
 const wrap=s=>s.split(' ').map(w=>`<span>${w}</span>`).join(' ');
 function qaScroll(){if(!introDone||state==='chaos'||state==='galaxy'||!$('sp').offsetHeight)return;
  const max=document.documentElement.scrollHeight-innerHeight,p=Math.min(1,Math.max(0,scrollY/Math.max(1,max)));
  tcP.z=26-p*360;tcL.set(0,0,tcP.z-60);
- const S=13,v=p*S*.999,i=Math.floor(v),loc=v-i;
+ const S=QA.length*2+1,v=p*S*.999,i=Math.floor(v),loc=v-i;
  if(i!==seg){seg=i;const box=$('qabox');
-  if(i<12){const [q,a,src]=QA[i>>1];box.innerHTML=i%2===0?`<div class="q serif">${wrap(q)}</div>`:`<div class="lbl">${q}</div><div class="a serif">${wrap(a)}</div>${src?`<div class="src">${src}</div>`:''}`;}
-  else box.innerHTML=`<div class="lbl">07 / 07</div><div class="a end serif">${wrap('Qissalarini o‘rganing. Bir nurni tanlang va Qur’oniy lahzani kashf eting.')}</div><button class="glass ivb act" id="start">Boshlaymiz →</button><div id="ear">Quloqchin bilan tinglash tavsiya etiladi</div>`;
-  words=[...box.querySelectorAll('.q span,.a span')];$('qstep').textContent=i<12?`${String((i>>1)+1).padStart(2,'0')} / 07`:'';const st=$('start');if(st)st.onclick=startGalaxy;}
- const op=i===12?Math.min(1,loc/.15):Math.min(1,loc/.15,(1-loc)/.15);$('qabox').style.opacity=op;
+  if(i<S-1){const [q,a,src]=QA[i>>1];box.innerHTML=i%2===0?`<div class="q serif">${wrap(q)}</div>`:`<div class="lbl">${q}</div><div class="a serif">${wrap(a)}</div>${src?`<div class="src">${src}</div>`:''}`;}
+  else box.innerHTML=`<div class="a end serif">${wrap('Qissalarini o‘rganing. Bir nurni tanlang va Qur’oniy lahzani kashf eting.')}</div><button class="glass ivb act" id="start">Boshlaymiz →</button><div id="ear">Quloqchin bilan tinglash tavsiya etiladi</div>`;
+  words=[...box.querySelectorAll('.q span,.a span')];$('qstep').textContent=i<S-1?`${String((i>>1)+1).padStart(2,'0')} / ${NQ}`:'';const st=$('start');if(st)st.onclick=startGalaxy;}
+ const op=i===S-1?Math.min(1,loc/.15):Math.min(1,loc/.15,(1-loc)/.15);$('qabox').style.opacity=op;
  const r=Math.min(1,Math.max(0,(loc-.1)/.6))*words.length;words.forEach((w,k)=>{const t=Math.min(1,Math.max(0,r-k));w.style.color=lerpC(DM,LIT,t);});
  show('qa');if(p<.02)layers.hint.classList.add('on');const st=$('start');if(st)st.style.opacity=loc>.35?1:0;}
 addEventListener('scroll',qaScroll,{passive:true});
