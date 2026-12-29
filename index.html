@@ -1040,32 +1040,46 @@ function bakeTick(dt){const w=state==='story'?detWant:null;
  det.visible=!!detCur&&dU.uOn.value>0;if(!w&&!detCur)return;setSides(grp.rotation.y);dU.uS.value=U.uDot.value=dot();
  if(bk&&state==='story'){const {b,s,n}=bk,e=Math.min(s+n,N);for(let j=s;j<e;j++)tA[j]=BA[j]*visOf[b.m[j-s]];}}
 /* scenes made in X-ray Particle Studio: they keep their own player (xray/xray.js, three.js r180) and are drawn on a canvas of their own
-   over the site's own; their black ground hides it, so the site is not drawn meanwhile. XSC = view on wide and upright screens: cam and look in the scene's own units. If one cannot be shown, the baked scene is used. */
+   over the site's own; their black ground hides it, so the site is not drawn meanwhile.
+   scenes/<id>-x.json holds the studio's settings; the points are laid out here from its picture (-x.jpg) and depth (-x.png), as many as the studio shows. XSC = view on wide and upright screens: cam and look in the scene's own units. If one cannot be shown, the baked scene is used. */
 const XSC={baho:{look:[0,0,0],cam:[.105,-.14,4.841],tall:{look:[.02,.02,0],cam:[.1,-.12,7.2]}}},xD={};let xLib=null,xBad=false,xs=null;
 const xOk=id=>!!XSC[id]&&!xBad&&xD[id]!==null;
 function xFail(id){xD[id]=null;if(state==='story'&&EV[curMoon].id===id){G.story();ptype=0;aTy.needsUpdate=true;placeScene();}}
 function xLoad(id){if(id in xD)return;xD[id]=undefined;
  xLib=xLib||new Promise((y,n)=>{const e=document.createElement('script');e.src='xray/xray.js';e.onload=()=>window.XRAY?y():n();e.onerror=n;document.head.append(e);});
  const ab=new AbortController(),to=setTimeout(()=>ab.abort(),40000);
- Promise.all([fetch('scenes/'+id+'-x.json',{signal:ab.signal}).then(r=>{if(!r.ok)throw 0;return r.json();}),xLib]).then(([o])=>{const t=atob(o.xray),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);xD[id]=XRAY.unpack(u.buffer);})
-  .catch(()=>{xLib=null;xFail(id);}).finally(()=>clearTimeout(to));}
+ const get=e=>fetch('scenes/'+id+'-x.'+e,{signal:ab.signal}).then(r=>{if(!r.ok)throw 0;return e==='json'?r.json():r.blob().then(xPix);});
+ Promise.all([get('json'),get('jpg'),get('png'),xLib]).then(([o,c,z])=>xPoints(o,c,z)).then(d=>{xD[id]=d;}).catch(()=>{xLib=null;xFail(id);}).finally(()=>clearTimeout(to));}
+async function xPix(b){const m=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(m,0,0);m.close();return g.getImageData(0,0,c.width,c.height);}
+// every point is a random spot of the picture, pushed back along the line of sight to its depth
+async function xPoints(o,c,z){const n=PHONE?XN[1]:o.count,W=z.width,H=z.height,D=new Float32Array(W*H),pos=new Float32Array(n*3),nrm=new Int8Array(n*3),col=new Uint8Array(n*3),[hx,hy]=o.half,E=o.eye,px=2*hx/W;
+ for(let i=0;i<W*H;i++)D[i]=o.lo+(z.data[i*4]*16+(z.data[i*4+1]>>4))/4095*(o.hi-o.lo);
+ for(let i=0;i<n;i++){if(i%150000===149999)await new Promise(y=>setTimeout(y));
+  const a=Math.random(),b=Math.random(),fx=a*W,fy=b*H,x=Math.min(W-2,Math.max(1,fx|0)),y=Math.min(H-2,Math.max(1,fy|0)),k=y*W+x,d=D[k];
+  let sx=(D[k+1]-D[k-1])/2,sy=(D[k+W]-D[k-W])/2;if(Math.abs(sx)>.02)sx=0;if(Math.abs(sy)>.02)sy=0;
+  const q=d+sx*(fx-x-.5)+sy*(fy-y-.5),f=(E-q)/E,j=i*3,p=px*f,l=126/Math.hypot(sx,sy,p),t=((b*c.height|0)*c.width+(a*c.width|0))*4;
+  pos[j]=(2*a-1)*hx*f;pos[j+1]=(1-2*b)*hy*f;pos[j+2]=q;nrm[j]=-sx*l;nrm[j+1]=sy*l;nrm[j+2]=p*l;col[j]=c.data[t];col[j+1]=c.data[t+1];col[j+2]=c.data[t+2];}
+ return{meta:o,data:{count:n,pos,nrm,col}};}
+// how many points are drawn: steps down when the pictures come too slowly, without touching the quality of the other scenes
+const XN=[3394000,1300000,700000,320000];let xLv=PHONE?1:0;
+function xWatch(ms){const x=xs;if(x.on<1){x.wT=x.wF=0;return;}x.wT+=ms;x.wF++;if(x.wT<2000)return;if(x.wT/x.wF>30&&xLv<3)xLv++;x.wT=x.wF=0;}
 function xOpen(id){const c=document.createElement('canvas');c.className='xcv';c.setAttribute('aria-hidden','true');cv.after(c);
  try{const r=new XRAY.WebGLRenderer({canvas:c,alpha:true,antialias:false,powerPreference:'high-performance'});r.outputColorSpace=XRAY.LinearSRGBColorSpace;
-  const p=new XRAY.XrayParticles(),m=new XRAY.XrayRenderer(r,p),{meta,data}=xD[id];p.setData(data);p.params={...meta.params};p.lights=meta.lights;m.alpha=false;if(RM)p.params.camMotion=0;
+  const p=new XRAY.XrayParticles(),m=new XRAY.XrayRenderer(r,p),{meta,data}=xD[id];p.setData(data);p.data=null;p.params={...meta.params};p.lights=meta.lights;m.alpha=false;if(RM)p.params.camMotion=0;
   c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(xs&&xs.c===c){xClose();xBad=true;xFail(id);}});
-  xs={id,c,r,p,m,cam:new XRAY.PerspectiveCamera(p.params.fov,1,.02,200),look:new XRAY.Vector3(),on:0,t:0,n:0,size:p.params.size,count:p.params.count};}
+  xs={id,c,r,p,m,cam:new XRAY.PerspectiveCamera(p.params.fov,1,.02,200),look:new XRAY.Vector3(),on:0,t:0,n:0,wT:0,wF:0,size:p.params.size,count:data.count,meta:meta.count};}
  catch(e){c.remove();xBad=true;xFail(id);}}
 function xClose(){const x=xs;xs=null;x.m.dispose();x.r.dispose();x.r.forceContextLoss();x.c.remove();}
 function xTick(dt){const id=state==='story'?EV[curMoon].id:null,want=XSC[id]&&!xBad&&xD[id];
  if(xs&&xs.id!==id){xs.on-=dt*1.5;if(xs.on<=0){xClose();return;}}
  else if(!xs){if(want)xOpen(id);if(!xs)return;}
  else xs.on=Math.min(1,xs.on+dt*(RM?4:.4));
- const x=xs,v=XSC[x.id],w=tall?v.tall:v,P=x.p.params,c=x.c,pr=Math.min(devicePixelRatio,1.5)*[1,.8,.62][q],W=Math.max(2,Math.round(innerWidth*pr)),H=Math.max(2,Math.round(c.clientHeight*pr)),e=x.on*x.on*(3-2*x.on);
+ const x=xs,v=XSC[x.id],w=tall?v.tall:v,P=x.p.params,c=x.c,pr=Math.min(devicePixelRatio,1.5)*[1,1,.8,.65][xLv],W=Math.max(2,Math.round(innerWidth*pr)),H=Math.max(2,Math.round(c.clientHeight*pr)),e=x.on*x.on*(3-2*x.on);
  if(c.width!==W||c.height!==H)x.r.setSize(W,H,false);x.m.setSize(W,H);if(!RM)x.t+=dt;
  // the scene turns with the hand, like the others: the camera goes round its middle
  const a=[0,1,2].map(i=>w.cam[i]-w.look[i]),R=Math.hypot(...a),yaw=Math.atan2(a[0],a[2])-sRot*.7,pit=Math.max(-.12,Math.min(.5,Math.asin(a[1]/R)+sPit));
  x.look.set(...w.look);x.cam.position.set(w.look[0]+Math.sin(yaw)*Math.cos(pit)*R,w.look[1]+Math.sin(pit)*R,w.look[2]+Math.cos(yaw)*Math.cos(pit)*R);x.cam.lookAt(x.look);
- P.assemble=RM?1:.35+.65*e;P.size=x.size*(tall?1.5:1);P.count=x.count*(PHONE?.7:1)*[1,.7,.45][q];
+ P.assemble=RM?1:.35+.65*e;P.count=Math.min(x.count,XN[xLv]);P.size=x.size*Math.pow(x.meta/P.count,.36)*(tall?1.5:1);
  // as in lens3: room for the ayah on an upright screen
  x.m.view.zoom=1-.24*lift;if(lift)x.m.view.setViewOffset(W,H,0,H*.2*lift,W,H);else x.m.view.clearViewOffset();
  c.style.opacity=Math.min(1,e*1.4);x.m.render(x.m.motionCamera(x.cam,x.look,x.t),x.t,x.n++);}
@@ -1426,7 +1440,7 @@ addEventListener('pointercancel',e=>{drag=null;away(e);});
 
 /* watch the real frame rate: when it stays low, sharpness drops at once and the particle count at the next change of scene, where it cannot be seen */
 let qT=0,qF=0,qRest=3;
-function watch(ms){if(document.hidden||ms>400){qT=qF=0;qRest=Math.max(qRest,1);return;}if(qRest>0){qRest-=ms/1000;return;}
+function watch(ms){if(document.hidden||ms>400){qT=qF=0;qRest=Math.max(qRest,1);return;}if(xs){xWatch(ms);qT=qF=0;return;}if(qRest>0){qRest-=ms/1000;return;}
  qT+=ms;qF++;if(qT<2500)return;const avg=qT/qF;qT=qF=0;if(avg<26||q>1)return;
  q++;qRest=4;const pr=ratio();R.setPixelRatio(pr);U.uPR.value=nebP.material.uniforms.uPR.value=pr;nebP.geometry.setDrawRange(0,nebP.userData.M*[1,.6,.35][q]);document.body.classList.add('lite');size();
  try{localStorage.setItem(QK,JSON.stringify({q,t:Date.now()}));}catch(e){}}
