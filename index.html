@@ -498,8 +498,7 @@ const G={
   // a band of distant stars across the sky
   {const n=Math.floor(N*.08);for(let j=0;j<n;j++){const t=rnd()*6.283,w=(rnd()+rnd()-1)*.13,r=520+rnd()*260;const x=Math.cos(t)*r,y0=Math.sin(t)*r;put(x,y0*Math.sin(w+.35)*.4+Math.sin(w)*r*.3,-Math.abs(y0)*.9-160,IV,.02+rnd()*.09);}}
   bg(.55);},
- planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.33),IV,.8);pShell=wi;
-  for(let i=0;i<Math.floor(N*.05);i++){const a=rnd()*6.283;const m=moonPos(0,a);put(m.x,m.y,m.z,IV,.12);}pRing=wi;
+ planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.38),IV,.8);pShell=pRing=wi;mAt.length=0;
   if(sel===YUSUF){const per=Math.floor(N*.42/EV.length);for(let m=0;m<EV.length;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=MR*(1+(rnd()-.5)*.08);mLoc[wi*3]=s*Math.cos(t)*r;mLoc[wi*3+1]=u*r;mLoc[wi*3+2]=s*Math.sin(t)*r;const j=wi;put(0,0,0,m===EV.length-1?GOLD:IV,.85);moonOf[j]=m;}}
   bg(1);BA.set(tA);mVis.fill(1);},
  enter(){wi=0;const c=moonPos(curMoon);for(let i=0;i<N;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=26*(1+(rnd()-.5)*.1);put(c.x+s*Math.cos(t)*r,c.y+u*r,c.z+s*Math.sin(t)*r,IV,.55);}},
@@ -1114,10 +1113,24 @@ const glows=[];for(const id in SCN)for(const [i,[x,y,z,s,op,g]] of SCN[id].glow.
 const lamp=new THREE.Sprite(halo.material.clone());lamp.material.color.setRGB(.86,.97,.87);lamp.material.opacity=0;lamp.scale.set(58,58,1);lamp.visible=false;grp.add(lamp);
 // a soft warm light at the centre of the galaxy, so the eye settles there first
 const sun=new THREE.Sprite(halo.material.clone());sun.material.opacity=0;sun.scale.set(92,92,1);sun.visible=false;grp.add(sun);
-const moonPos=(m,ang)=>{const a=ang!==undefined?ang:m/EV.length*6.283+clock*.07;if(tall)return{x:Math.cos(a)*23,y:-Math.sin(a)*23,z:Math.sin(a)*24};if(low)return{x:Math.cos(a)*47,y:-Math.sin(a)*13,z:Math.sin(a)*24};return{x:Math.cos(a)*49,y:-Math.sin(a)*14,z:Math.sin(a)*34};};
+/* opening the planet: it stands alone for a moment, then the moons come out from behind it one after another, the first event leading,
+   and travel round until the ring closes; the whole movement eases in and out and passes into the slow orbit. pClk: seconds on this page */
+const P_ALONE=2.4,P_RING=11,P_ORB=.07,P_SPIN=.15,STEP=6.2832/EV.length,mAt=[];let pClk=0;
+const ringOpen=()=>ease(P_ALONE,P_ALONE+P_RING,pClk);
+// how far moon m has travelled from its starting place behind the planet, in radians
+const moonGone=m=>Math.max(0,6.2832*ringOpen()+P_ORB*Math.max(0,pClk-P_ALONE)-m*STEP);
+const nameIn=m=>ease(0,1.2,pClk-P_ALONE-P_RING*.8-m*.12);
+const moonPos=(m,ang)=>{if(ang===undefined){const g=moonGone(m),c=moonPos(m,-1.5708-g),z=tall||low?24:34,k=ease(0,1.7,g),s=17.5/z*(1-k)+k;return{x:c.x*s,y:c.y*s*(.3+.7*k),z:c.z*s};}
+ const a=ang;if(tall)return{x:Math.cos(a)*23,y:-Math.sin(a)*23,z:Math.sin(a)*24};if(low)return{x:Math.cos(a)*47,y:-Math.sin(a)*13,z:Math.sin(a)*24};return{x:Math.cos(a)*49,y:-Math.sin(a)*14,z:Math.sin(a)*34};};
 // upright: the ring of moons is centred in the space left under the title
-const planetCam=()=>{U.uFar.value=tall?260:200;if(!tall){tcP.set(0,12,88);tcL.set(0,0,0);return;}
+const planetCam=()=>{U.uFar.value=tall?260:200;if(!tall){let D=88;if(!low){const w=Math.tan(27.5*Math.PI/180)*innerWidth/innerHeight;for(let a=0;a<1.6;a+=.1)D=Math.max(D,(49*Math.cos(a)+7)/w+34*Math.sin(a));}
+  tcP.set(0,12*D/88,D);tcL.set(0,0,0);return;}
  const T=Math.tan(27.5*Math.PI/180),h=innerHeight,D=Math.max(88,29*h/(T*innerWidth),37*h/(T*(h-235)));tcP.set(0,14,D);tcL.set(0,2*T*D*((205+h-66)/2/h-.5),0);};
+
+// each frame on the planet page: the planet turns on its own slightly tilted axis, and the camera draws back as the ring opens
+function planetTick(dt){pClk+=dt;planetCam();tcP.sub(tcL).multiplyScalar(.76+.24*ease(P_ALONE-.4,P_ALONE+P_RING*.42,pClk)).add(tcL);if(RM)return;
+ const c=Math.cos(P_SPIN*dt),s=Math.sin(P_SPIN*dt),ax=-.28,ay=.96,q=1-c;
+ for(const B of [P,tP])for(let j=0,e=pShell*3;j<e;j+=3){const x=B[j],y=B[j+1],z=B[j+2],d=(ax*x+ay*y)*q;B[j]=x*c+ay*z*s+ax*d;B[j+1]=y*c-ax*z*s+ay*d;B[j+2]=z*c+(ax*y-ay*x)*s;}}
 
 /* ---------- state machine ---------- */
 let state='point',speed=2.2,sel=YUSUF,curMoon=0,clock=0,introDone=false;
@@ -1197,13 +1210,13 @@ $('vG').onclick=()=>{focus=false;if(tall)rotT=0;setView('G');if(state==='planet'
 /* planet */
 $('mlabels').innerHTML=EV.map((e,i)=>`<button class="ml" data-m="${i}">${String(i+1).padStart(2,'0')}<span> · ${e.t}</span></button>`).join('');
 const mlEls=[...$('mlabels').children],mlW=[],mlRow=new Float32Array(EV.length);
-const mlMeasure=()=>mlEls.forEach((l,m)=>{const s=l.lastElementChild.offsetWidth;mlW[m]=[l.offsetWidth,s];});
+const mlMeasure=()=>mlEls.forEach((l,m)=>{l.classList.remove('sm');const s=l.lastElementChild.offsetWidth;mlW[m]=[l.offsetWidth,s];});
 // the names nearest to the visitor come first; a name with no room steps down a line, and if that is taken too only its number stays
 function mlPlace(){if(!mlW.length||!mlW[0][0])mlMeasure();const H=mlEls[0].offsetHeight*(tall||low?.5:.78),took=[];
  const S=EV.map((e,m)=>{const c=moonPos(m),p=scr(c.x,c.y,c.z),q=scr(c.x,c.y+2.6,c.z),r=Math.abs(q.y-p.y),up=(tall||low)&&c.y>0;if(mVis[m]>.25)took.push([p.x-r*.7,p.y-r*.7,p.x+r*.7,p.y+r*.7,m]);
    return{m,up,x:p.x,y:up?p.y-r:p.y+r,p,r,d:p.z,c,side:tall&&Math.abs(c.y)<14};}).sort((a,b)=>(b.m===hovM)-(a.m===hovM)||a.d-b.d);
  const free=(b,m)=>!took.some(t=>t[4]!==m&&b[0]<t[2]&&b[2]>t[0]&&b[1]<t[3]-1&&b[3]>t[1]+1);
- for(const o of S){const l=mlEls[o.m],[w,sp]=mlW[o.m],nw=w-sp,was=!l.classList.contains('sm'),pad=was?2:10,shown=mVis[o.m]>.25,h=l.offsetHeight;let row=-1,op=mVis[o.m];
+ for(const o of S){const l=mlEls[o.m],[w,sp]=mlW[o.m],nw=w-sp,was=!l.classList.contains('sm'),pad=was?2:10,shown=mVis[o.m]>.25,h=l.offsetHeight;let row=-1,op=mVis[o.m]*nameIn(o.m);
   let x=tall||low?o.x+Math.max(-1,Math.min(1,o.c.x/9))*w*.3:o.x;x=Math.max(w/2+4,Math.min(innerWidth-w/2-4,x));
   if(shown&&!o.side)for(let r=0;r<2&&row<0;r++){const y=o.up?o.y-(r+1)*H:o.y+r*H,b=[x-w/2-pad,y,x+w/2+pad,y+H,o.m];if(free(b,o.m)){row=r;took.push(b);}}
   const sm=row<0;let top;l.classList.toggle('sm',sm);
@@ -1213,7 +1226,7 @@ function mlPlace(){if(!mlW.length||!mlW[0][0])mlMeasure();const H=mlEls[0].offse
 document.fonts&&document.fonts.ready.then(()=>{mlW.length=0;});addEventListener('resize',()=>{mlW.length=0;});
 // no story yet: stay in the galaxy and move close to the planet instead of opening an empty page
 function openSoon(){focus=true;view='G';$('vG').classList.add('sel');$('vL').classList.remove('sel');if(state!=='galaxy')go('galaxy',1.2);U.uFar.value=640;select(sel);show('gal');}
-function openPlanet(){if(!hasStory(sel))return openSoon();card();go('planet',1.4);rotT=0;pPitT=0;planetCam();
+function openPlanet(back){if(!hasStory(sel))return openSoon();card();pClk=RM||back===true?Math.max(pClk,P_ALONE+P_RING+4):0;go('planet',1.4);rotT=0;pPitT=0;planetCam();
  $('pn').innerHTML=sel===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[sel]+' (a.s.)';show('pl');lens();}
 $('enter').onclick=openPlanet;$('toYusuf').onclick=()=>{focus=true;select(YUSUF);};
 $('pPrev').onclick=()=>{focus=true;select(Math.max(0,sel-1));};$('pNext').onclick=()=>{focus=true;select(Math.min(24,sel+1));};
@@ -1252,7 +1265,7 @@ function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].
  const e=EV[m];pill();$('listen').firstElementChild.style.display=e.au?'':'none';$('lisT').textContent=e.au?'Tinglash':'Oyatni o‘qish';
  const st=$('st');st.classList.remove('up','up2','aud');show('st');requestAnimationFrame(()=>{st.classList.add('up');setTimeout(()=>st.classList.add('up2'),450);});stopAudio();}
 const step=d=>{const a=curAudio;if(d>0&&curMoon===EV.length-1){openEnding();return sand('o');}openStory((curMoon+d+EV.length)%EV.length);if(!a||!EV[curMoon].au)sand('o');if(a)openAudio();};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('auNext').onclick=()=>step(1);
-$('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet();};
+$('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet(true);};
 $('sHome').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');$('toGal').onclick();};
 /* ending: opens from the last event, or by itself a few quiet seconds after the recitation of 12:100 is over */
 $('elabels').innerHTML=EV.map((e,i)=>`<span class="el ${CSIDE[i]}${CKEY.includes(i)?'':' mi'}">${e.t}</span>`).join('');const elEls=[...$('elabels').children];let endWait=0;
@@ -1385,7 +1398,9 @@ function watch(ms){if(document.hidden||ms>400){qT=qF=0;qRest=Math.max(qRest,1);r
 const tmpC=new THREE.Vector3();let last=performance.now();
 function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  if(!introDone)intro();
- if(state==='planet'&&sel===YUSUF){for(let i=0;i<N;i++){const m=moonOf[i];if(m<0)continue;const c=moonPos(m),s=m===hovM?1.35:1;tP[i*3]=c.x+mLoc[i*3]*s;tP[i*3+1]=c.y+mLoc[i*3+1]*s;tP[i*3+2]=c.z+mLoc[i*3+2]*s;}}
+ if(state==='planet')planetTick(dt);
+ if(state==='planet'&&sel===YUSUF){const at=EV.map((e,m)=>moonPos(m)),mv=at.map((c,m)=>{const o=mAt[m]||c;mAt[m]=c;return[c.x-o.x,c.y-o.y,c.z-o.z];});
+  for(let i=pRing;i<N;i++){const m=moonOf[i];if(m<0)continue;const c=at[m],d=mv[m],s=m===hovM?1.35:1;P[i*3]+=d[0];P[i*3+1]+=d[1];P[i*3+2]+=d[2];tP[i*3]=c.x+mLoc[i*3]*s;tP[i*3+1]=c.y+mLoc[i*3+1]*s;tP[i*3+2]=c.z+mLoc[i*3+2]*s;}}
  if(state==='ending')endTick();
  if(state==='story')moveTick();
  if(state==='galaxy'&&!RM&&plRange.length){orbT+=dt;const ox=PL.map(p=>p.x),oz=PL.map(p=>p.z);orbitPos();PL.forEach((p,i)=>{if(!p.r)return;const dx=p.x-ox[i],dz=p.z-oz[i],[a,b]=plRange[i];for(let j=a;j<b;j++){tP[j*3]=p.x+plLoc[j*3];tP[j*3+2]=p.z+plLoc[j*3+2];P[j*3]+=dx;P[j*3+2]+=dz;}});}
@@ -1420,7 +1435,7 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
    if(L<=t)return 0;const px=cx+dx/L*t,py=cy+dy/L*t,pz=cz+dz/L*t;return ss(R+soft,R-soft*.6,Math.hypot(px,py,pz))*ss(0,5,L-t);};
   for(let j=0;j<pShell;j++){const x=P[j*3],y=P[j*3+1],z=P[j*3+2],wx=e[0]*x+e[4]*y+e[8]*z,wy=e[1]*x+e[5]*y+e[9]*z,wz=e[2]*x+e[6]*y+e[10]*z,vx=cx-wx,vy=cy-wy,vz=cz-wz,f=(wx*vx+wy*vy+wz*vz)/(R*Math.hypot(vx,vy,vz));tA[j]=BA[j]*(.16+.84*ss(-.28,.3,f));}
   for(let j=pShell;j<pRing;j++)tA[j]=BA[j]*(1-occ(P[j*3],P[j*3+1],P[j*3+2],1.2));
-  if(sel===YUSUF){for(let m=0;m<EV.length;m++){const c=moonPos(m);mVis[m]=1-occ(c.x,c.y,c.z,2.8);}for(let j=pRing;j<N;j++){const m=moonOf[j];if(m>=0)tA[j]=BA[j]*mVis[m];}}}
+  if(sel===YUSUF){for(let m=0;m<EV.length;m++){const c=moonPos(m);mVis[m]=(1-occ(c.x,c.y,c.z,2.8))*ease(.02,.3,moonGone(m));}for(let j=pRing;j<N;j++){const m=moonOf[j];if(m>=0)tA[j]=BA[j]*mVis[m];}}}
  if(state==='galaxy'&&layers.gal.classList.contains('on')){hov=pickPlanet();
   const tip=$('tip');if(hov>=0&&hov!==sel&&(focus||hov!==YUSUF)){const p=PL[hov],s=scr(p.x,p.y-p.R-1,p.z);tip.hidden=false;tip.innerHTML=String(hov+1).padStart(2,'0')+' · '+(hov===24?'Muhammad <span style="font-family:Amiri">ﷺ</span>':NAMES[hov]+' (a.s.)')+(hasStory(hov)?'':' <span class="mut">· Tez orada</span>');tip.style.left=s.x+'px';tip.style.top=(s.y-36)+'px';}else tip.hidden=true;
   cv.style.cursor=hov>=0?'pointer':(drag?'grabbing':'grab');
