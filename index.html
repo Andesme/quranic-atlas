@@ -22,6 +22,7 @@
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--iv);font:16px/1.55 var(--ui);overflow-x:clip}
 body.lock{overflow:hidden}
+canvas.xcv{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;display:block;pointer-events:none;opacity:0}
 canvas#c{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;display:block;touch-action:none}
 body:not(.lock) canvas#c{touch-action:pan-y}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -507,7 +508,7 @@ const G={
   bg(1);BA.set(tA);mVis.fill(1);},
  enter(){wi=0;const c=moonPos(curMoon);for(let i=0;i<N;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=26*(1+(rnd()-.5)*.1);put(c.x+s*Math.cos(t)*r,c.y+u*r,c.z+s*Math.sin(t)*r,IV,.55);}},
  story(){wi=0;mvEnd=0;bk=null;const id=EV[curMoon].id;detWant=null;if(id==='quduq'){well();bg(.12);return;}
-  const b=getBake(id);if(b!==null){mvT=[];mvG.fill(0);LIVE[id]();if(!mvEnd)mvT=[];mvB.set(tP);sT0=performance.now();moveTick();if(b)placeBake(b);else bg(.5);return;}
+  const b=getBake(id);if(xOk(id)){mvT=[];mvG.fill(0);sky2(.01,.5);mvB.set(tP);sT0=performance.now();moveTick();bg(.4);return;}if(b!==null){mvT=[];mvG.fill(0);LIVE[id]();if(!mvEnd)mvT=[];mvB.set(tP);sT0=performance.now();moveTick();if(b)placeBake(b);else bg(.5);return;}
   if(id==='yirtiq'){roomScene();return;}
   mvT=[];mvEnd=0;mvG.fill(0);SCENE[id]();mvB.set(tP);sT0=performance.now();moveTick();bg(.8);}
 };
@@ -1015,7 +1016,7 @@ function decodeBake(o){const s=atob(o.d),n=o.n,u=new Uint8Array(s.length);for(le
   const r=(h>>>20&15)/15,g=(h>>>24&15)/15,b=(h>>>28)/15,y=r*.35+g*.5+b*.15;c[j]=(y+(r-y)*.8)*1.02;c[j+1]=(y+(g-y)*.8);c[j+2]=(y+(b-y)*.8)*.97;}
  return{n,p,c,a,m};}
 // undefined while the file is on its way, null when it could not be had
-function getBake(id){const k=bakeKey(id);if(k in BK)return BK[k]===1?undefined:BK[k];if(!SCN[id]&&id!=='yirtiq')return null;BK[k]=1;
+function getBake(id){if(xOk(id)){xLoad(id);return undefined;}const k=bakeKey(id);if(k in BK)return BK[k]===1?undefined:BK[k];if(!SCN[id]&&id!=='yirtiq')return null;BK[k]=1;
  const ab=new AbortController(),to=setTimeout(()=>ab.abort(),25000);
  fetch('scenes/'+k+'.json',{signal:ab.signal}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(o=>{BK[k]=decodeBake(o);const ks=Object.keys(BK).filter(x=>BK[x]&&BK[x]!==1&&x!==k&&x!==bakeKey(EV[curMoon].id));while(ks.length>3)delete BK[ks.shift()];}).catch(()=>{BK[k]=null;}).finally(()=>{clearTimeout(to);
   if(state==='story'&&bakeKey(EV[curMoon].id)===k){G.story();ptype=0;aTy.needsUpdate=true;placeScene();}});return undefined;}
@@ -1038,6 +1039,36 @@ function bakeTick(dt){const w=state==='story'?detWant:null;
  else if(w)dU.uOn.value=Math.min(1,dU.uOn.value+dt*(RM?4:.42));
  det.visible=!!detCur&&dU.uOn.value>0;if(!w&&!detCur)return;setSides(grp.rotation.y);dU.uS.value=U.uDot.value=dot();
  if(bk&&state==='story'){const {b,s,n}=bk,e=Math.min(s+n,N);for(let j=s;j<e;j++)tA[j]=BA[j]*visOf[b.m[j-s]];}}
+/* scenes made in X-ray Particle Studio: they keep their own player (xray/xray.js, three.js r180) and are drawn on a canvas of their own
+   over the site's own; their black ground hides it, so the site is not drawn meanwhile. XSC = view on wide and upright screens: cam and look in the scene's own units. If one cannot be shown, the baked scene is used. */
+const XSC={baho:{look:[0,0,0],cam:[.105,-.14,4.841],tall:{look:[.02,.02,0],cam:[.1,-.12,7.2]}}},xD={};let xLib=null,xBad=false,xs=null;
+const xOk=id=>!!XSC[id]&&!xBad&&xD[id]!==null;
+function xFail(id){xD[id]=null;if(state==='story'&&EV[curMoon].id===id){G.story();ptype=0;aTy.needsUpdate=true;placeScene();}}
+function xLoad(id){if(id in xD)return;xD[id]=undefined;
+ xLib=xLib||new Promise((y,n)=>{const e=document.createElement('script');e.src='xray/xray.js';e.onload=()=>window.XRAY?y():n();e.onerror=n;document.head.append(e);});
+ const ab=new AbortController(),to=setTimeout(()=>ab.abort(),40000);
+ Promise.all([fetch('scenes/'+id+'-x.json',{signal:ab.signal}).then(r=>{if(!r.ok)throw 0;return r.json();}),xLib]).then(([o])=>{const t=atob(o.xray),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);xD[id]=XRAY.unpack(u.buffer);})
+  .catch(()=>{xLib=null;xFail(id);}).finally(()=>clearTimeout(to));}
+function xOpen(id){const c=document.createElement('canvas');c.className='xcv';c.setAttribute('aria-hidden','true');cv.after(c);
+ try{const r=new XRAY.WebGLRenderer({canvas:c,alpha:true,antialias:false,powerPreference:'high-performance'});r.outputColorSpace=XRAY.LinearSRGBColorSpace;
+  const p=new XRAY.XrayParticles(),m=new XRAY.XrayRenderer(r,p),{meta,data}=xD[id];p.setData(data);p.params={...meta.params};p.lights=meta.lights;m.alpha=false;if(RM)p.params.camMotion=0;
+  c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(xs&&xs.c===c){xClose();xBad=true;xFail(id);}});
+  xs={id,c,r,p,m,cam:new XRAY.PerspectiveCamera(p.params.fov,1,.02,200),look:new XRAY.Vector3(),on:0,t:0,n:0,size:p.params.size,count:p.params.count};}
+ catch(e){c.remove();xBad=true;xFail(id);}}
+function xClose(){const x=xs;xs=null;x.m.dispose();x.r.dispose();x.r.forceContextLoss();x.c.remove();}
+function xTick(dt){const id=state==='story'?EV[curMoon].id:null,want=XSC[id]&&!xBad&&xD[id];
+ if(xs&&xs.id!==id){xs.on-=dt*1.5;if(xs.on<=0){xClose();return;}}
+ else if(!xs){if(want)xOpen(id);if(!xs)return;}
+ else xs.on=Math.min(1,xs.on+dt*(RM?4:.4));
+ const x=xs,v=XSC[x.id],w=tall?v.tall:v,P=x.p.params,c=x.c,pr=Math.min(devicePixelRatio,1.5)*[1,.8,.62][q],W=Math.max(2,Math.round(innerWidth*pr)),H=Math.max(2,Math.round(c.clientHeight*pr)),e=x.on*x.on*(3-2*x.on);
+ if(c.width!==W||c.height!==H)x.r.setSize(W,H,false);x.m.setSize(W,H);if(!RM)x.t+=dt;
+ // the scene turns with the hand, like the others: the camera goes round its middle
+ const a=[0,1,2].map(i=>w.cam[i]-w.look[i]),R=Math.hypot(...a),yaw=Math.atan2(a[0],a[2])-sRot*.7,pit=Math.max(-.12,Math.min(.5,Math.asin(a[1]/R)+sPit));
+ x.look.set(...w.look);x.cam.position.set(w.look[0]+Math.sin(yaw)*Math.cos(pit)*R,w.look[1]+Math.sin(pit)*R,w.look[2]+Math.cos(yaw)*Math.cos(pit)*R);x.cam.lookAt(x.look);
+ P.assemble=RM?1:.35+.65*e;P.size=x.size*(tall?1.5:1);P.count=x.count*(PHONE?.7:1)*[1,.7,.45][q];
+ // as in lens3: room for the ayah on an upright screen
+ x.m.view.zoom=1-.24*lift;if(lift)x.m.view.setViewOffset(W,H,0,H*.2*lift,W,H);else x.m.view.clearViewOffset();
+ c.style.opacity=Math.min(1,e*1.4);x.m.render(x.m.motionCamera(x.cam,x.look,x.t),x.t,x.n++);}
 // the night sky over the open scenes
 const sky2=(n,al=1,lift=.16)=>{ptype=6;for(let i=0,m=F(n);i<m;i++){const a=rnd()*6.283,e=lift+Math.pow(rnd(),1.5)*1.1,r=330;const b=rnd();put(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r,b<.2?WARM:b<.4?SIL:IV,(b>.94?1:.16+rnd()*.4)*al);}ptype=0;};
 const drift=(n,x,y0,y1,z0,z1,c,al)=>{ptype=4;for(let i=0,m=F(n);i<m;i++)put(-x+rnd()*2*x,y0+Math.pow(rnd(),1.5)*(y1-y0),z0+rnd()*(z1-z0),c,al*(.3+rnd()*.7));ptype=0;};
@@ -1487,7 +1518,7 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
  audioTick(dt);
  // on an upright screen the scene moves up and back to leave room for the ayah
  {const to=tall&&state==='story'&&curAudio?1:0;if(Math.abs(to-lift)>.001||lift&&!to){lift=Math.abs(to-lift)<.002?to:lift+(to-lift)*Math.min(1,dt*1.8);lens3();}}
- R.render(scene,cam);requestAnimationFrame(frame);}
+ xTick(dt);if(!(xs&&xs.on>=1))R.render(scene,cam);requestAnimationFrame(frame);}
 let lift=0;
 function lens3(){cam.zoom=1-.24*lift;if(lift)cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.2*lift,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix();}
 function size(){R.setSize(innerWidth,innerHeight,false);tall=innerWidth/innerHeight<.8;low=!tall&&innerHeight<500;cam.aspect=innerWidth/innerHeight;lens3();U.uAspect.value=cam.aspect;U.uScale.value=innerHeight*(low?.21:.14);}
