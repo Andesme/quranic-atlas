@@ -1,5 +1,6 @@
 // The seventeen scenes of Yusuf (a.s.)'s story that are baked into points. The well has its own code in index.html and is not touched.
 // No prophet is drawn: where one stands there is only a light, which index.html adds; here that light falls on the things around it.
+// The one exception is 12:20, where Andes chose the picture with the boy, seen from behind and without a face (2026-12-29).
 #include "models.h"
 #include "people.h"
 #include <map>
@@ -73,20 +74,25 @@ S["karvon"]=[](Scene&s,bool T){s.cam=T?V(0,12,82):V(0,8,82);s.look=T?V(0,2,0):V(
  V K(1.02f,.99f,.93f);s.lamp(at+V(-16,80,13),K*2.3f,40,9);s.lamp(at+V(-34,50,50),V(.36f,.38f,.42f)*.95f,46,8);s.lamp(at+V(26,12,56),K*.4f,40,9);s.lamp(at+V(24,60,-34),K*.95f,36,8);
  V cl0=T?V(8,58,-52):V(76,66,-22);s.lamp(cl0,K*1.75f,46,8);s.lamp(cl0+(T?V(-40,4,-24):V(-46,4,-44)),K*.75f,44,8);
  s.amb=V(.028f,.03f,.034f);s.exp=1.45f;s.gam=1.75f;s.fog0=T?135:125;s.fogK=.012f;s.v.push_back(dust(.02f,V(-50,G,-40),V(40,G+60,24),.14f,V(1,.97f,.9f)));};
-// 12:20 a few counted coins, the gate of the city behind
-S["baho"]=[](Scene&s,bool T){s.cam=T?V(0,10,84):V(-2,1,84);s.look=T?V(0,1,0):V(0,-3,0);f G=-21;Hgt b=dunes(G,60,.6f);Hgt h=[=](f x,f z){return b(x,z)+(T?9*ss(0,-42,z):0);};ground(s,h,SAND,.14f);hills(s,-170,G,36,V(.5f,.46f,.5f),17);f gx=T?0:22,gz=-52,gy=h(gx,gz),k=T?.72f:1.05f;
- s.add(V(gx,gy+22*k,gz),62*k,mat(V(.95f,.8f,.58f),2,.3f,.5f),[=](V q){V p=q*(1/k)+V(0,22,0);f X=fabsf(p.x)-18;f t=cl(p.y/41);f w=12.2f-2.8f*t,dp=6-1.6f*t;f d=box(V(X,p.y-20.5f,p.z),V(w,20.5f,dp),.3f);if(d<1.2f&&p.y>1){d+=bricks(p.x+300,p.y+100,5.2f,2.7f,.16f)*.8f;f fz=p.z-dp;if(fz>-.9f&&p.y<37&&p.y>7){f u=(p.x+100)/2.5f,v=p.y/2.9f;f col=fabsf(fabsf(X)-w*.62f);if(col<1.5f)d+=.24f*signs(u,v);}}
-  f co=box(V(X,p.y-42,p.z),V(w+1.4f*ss(40.6f,43.4f,p.y),1.6f,dp+1.4f*ss(40.6f,43.4f,p.y)),.2f)+.12f*fabsf(sinf(p.x*2.4f));d=mn(d,co);d=mn(d,hy(hy(mx(fabsf(X)-w-.1f,0),fabsf(p.y-40.4f)),mx(fabsf(p.z)-dp-.1f,0))-.45f);f li=box(p-V(0,27.5f,0),V(8,3.4f,4.6f),.2f);li=mn(li,box(p-V(0,31.5f,0),V(9,1,5.8f),.2f));d=mn(d,li);f fl=1e9;for(f g:{-1.f,1.f})fl=mn(fl,rc(V(fabsf(p.x)-18+g*6.2f,p.y,p.z),V(0,3,7.2f),V(0,52,6.6f),.34f,.24f));return mn(d,fl)*.6f*k;});
- s.add(V(gx,gy+50*k,gz+7*k),32*k,mat(V(.85f,.4f,.32f),4,.2f,1,0,20,.4f),[=](V q){V p=q*(1/k);f X=fabsf(p.x)-18;f d=1e9;for(f g:{-1.f,1.f}){f x=X+g*6.2f;f y=p.y+.9f*sinf(x*.9f+g)*.5f+x*.12f;d=mn(d,mx(fabsf(p.z+.6f-.5f*sinf(x*1.6f))-.08f,mx(fabsf(y)-1.3f,mx(-x,x-6))));}return d*.6f*k;});
- for(f g:{-1.f,1.f}){f x=gx+g*(T?23:35),z=gz+12,y=h(x,z);s.add(V(x,y+18*k,z),24*k,mat(V(.95f,.74f,.58f),2,.12f,.8f,.2f,20),[=](V q){V p=q*(1/k)+V(0,18,0);f w=2.4f-.9f*cl(p.y/33);if(p.y>33)w=1.5f-(p.y-33)*.42f;f d=mx(mx(fabsf(p.x),fabsf(p.z))-w,mx(p.y-36.6f,-p.y));if(p.z>w-.4f&&fabsf(p.x)<1&&p.y>4&&p.y<31)d+=.2f*signs(p.x*.5f+.5f,p.y/2.1f);d=mn(d,box(p-V(0,1,0),V(3.4f,1,3.4f),.1f));return d*.65f*k;});}
- s.lamp(V(gx,gy+8*k,gz-9*k),V(2.4f,1.6f,.8f)*1.2f,20,8,1);f lx=T?1:12,lz=-16;s.lamp(V(lx,h(lx,lz)+8,lz),WL*1.3f,13,7,1);s.sun(V(-.62f,.34f,.5f),V(1.1f,.78f,.5f)*.85f,9);s.sun(V(.5f,.4f,-.6f),COOL*.9f,9);s.amb=V(.05f,.05f,.06f);
- // stone slab with the cloth, the purse and the coins
- f cx=T?-3:-26,cz=T?22:24,cy=T?-14.4f:-13;s.add(V(cx,(cy+G)/2,cz),26,mat(STONE,2,.4f,.6f),[=](V p){f H=(cy-G)/2;f d=box(p,V(15,H,7.6f),.5f)+.8f*(fbm(p*.35f,4)-.5f)*ss(H,H-1.4f,p.y);return d*.6f;});
- s.add(V(cx-1,cy,cz+1),18,mat(V(.55f,.24f,.22f),4,.22f,2,0,20,.15f),[=](V p){f e=mx(0,p.z-6.6f);f y=.32f+.2f*sinf(p.x*.9f+p.z*.6f)+.16f*sinf(p.z*1.7f-p.x*.5f);if(p.z<6.7f)return mx(fabsf(p.y-y)-.13f,mx(fabsf(p.x)-9.6f-.3f*sinf(p.z),fabsf(p.z-.6f)-6.4f))*.5f;f z=7.1f+.45f*sinf(p.x*1.5f)*cl(-p.y*.4f);(void)e;return mx(fabsf(p.z-z)-.13f,mx(fabsf(p.x)-9.6f,mx(p.y-y,-6.3f+.6f*sinf(p.x*.8f)-p.y)))*.5f;},[](V p){f v=fabsf(p.x);return v>8.4f&&v<8.9f?V(1.9f,1.7f,1.2f):V(1);});
- f co[][3]={{-7.4f,2.6f,0},{-3.6f,-.6f,0},{-3.3f,4.2f,0},{.6f,1.4f,0},{4.2f,-1.4f,0},{4.4f,4,0},{-8.3f,-2.2f,0},{-3,3.4f,1},{.9f,2.2f,1}};for(int i=0;i<9;i++){f R=1.9f;V at(cx-1+co[i][0],cy+.75f+co[i][2]*.42f,cz+1+co[i][1]);f tx=.12f*(h1(i)-.5f)+(i>6?.16f:0),tz=.14f*(h1(i+5)-.5f)+(i==4?.5f:0);s.add(at+V(0,i==4?.5f:0,0),2.6f,mat(V(.95f,.95f,1),6,.12f,2,1.1f,18),[=](V p){p=rZ(rX(p,tx),tz);f r=hy(p.x,p.z)+.06f*sinf(atan2f(p.z,p.x)*5+i);f d=cyl(V(r,p.y,0),R,.2f,.06f);if(p.y>.05f){d+=.1f*ss(R-.3f,R-.38f,r)-.08f*(fabsf(r-R*.55f)<.09f)-.09f*signs(p.x*.9f+20,p.z*.9f+20)*(r<R*.5f);}return d*.6f;});}
- s.add(V(cx+9.4f,cy,cz-.8f),9,mat(V(.6f,.42f,.28f),5,.3f,1,.15f,12),put([](V p){f t=p.y/8,a=atan2f(p.z,p.x),R=hy(p.x,p.z);f r=t<.62f?3.7f*powf(mx(0,1-powf(fabsf(t-.27f)/.4f,2.4f)),.5f)+.5f:.75f+ss(.66f,1,t)*1.5f;f d=mx(R-r-.16f*sinf(a*9+t*3)*ss(.3f,.7f,t)-.2f*(noise(p*.8f)-.5f),mx(p.y-7.6f,-p.y));return mn(d,hy(R-.95f,p.y-5.1f)-.2f)*.55f;},1));
- s.lamp(V(cx-14,cy+15,cz+16),V(1.5f,1.2f,.85f)*1.05f,20,9);
- palm(s,V(T?-24:-56,h(T?-24:-56,-30)-.5f,-30),23,3,3);palm(s,V(T?25:-47,h(T?25:-47,-42)-.5f,-42),19,-3,8);rocks(s,h,9,T?-25:-60,T?25:60,-14,16,.5f,1.8f,150);s.fog0=95;s.fogK=.01f;s.v.push_back(dust(.03f,V(-70,G,-60),V(80,G+18,20),.18f,V(1,.85f,.65f)));};
+// 12:20 the sale in Egypt, from Andes's picture: the seller with the boy, the buyer with three coins in his palm.
+// The people and the awning are Andes's Tripo model (build/savdo.bin, see tools/fbx-prep); the wall, the column and the jars stand here.
+S["baho"]=[](Scene&s,bool T){s.cam=T?V(0,12,82):V(0,8,82);s.look=T?V(0,2,0):V(0,2,0);f G=T?-23:-23,k=T?23.5f:30;const V CLAY(.93f,.91f,.87f),BLOCK(.86f,.74f,.57f);
+ Hgt h=[=](f x,f z){return G+(T?22*ss(-60,-130,z):0)+.5f*(noise(V(x*.06f,7,z*.06f))-.5f)*ss(26,44,hy(x,z));};
+ s.add(V(0),1e4,mat(V(.42f,.4f,.37f),2,.22f,.45f,.1f,14),[=](V p){f d=p.y-h(p.x,p.z)+.3f;if(d>2)return d*.6f;f X=p.x/15+.35f*noise(p*.11f),Z=p.z/11+.35f*noise(p*.12f+V(9));int I=floorf(X),J=floorf(Z);f a=9,b=9,id=0;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){f u=len(V(I+i+.15f+.7f*hv(I+i,J+j,1)-X,0,J+j+.15f+.7f*hv(I+i,J+j,2)-Z));if(u<a){b=a;a=u;id=hv(I+i,J+j,3);}else b=mn(b,u);}f g=ss(.085f,.02f,b-a)*(.45f+.55f*ss(-90,-20,p.z));return (d+.55f*g+.22f*(id-.5f))*.6f;});
+ s.mesh=std::make_shared<Mesh>();s.mesh->load("build/savdo.bin",k,V(T?1.7f:2,G,0));s.mesh->first=s.o.size();s.o[0].w=1.2f;
+ auto part=[&](Mat m,f w){int i=s.add(V(0,-1e5f,0),0,m,[](V){return 1e5f;});s.o[i].w=w;};part(mat(CLAY*.8f,0,0,1,.14f,16),1.15f);part(mat(V(.8f,.7f,.58f),0,0,1,.05f,10),1.7f);part(mat(CLAY),1);part(mat(CLAY*1.1f,0,0,1,.14f,16),3.1f);
+ // the three coins, a little larger than in the model so that they can be counted
+ V cn=V(-.352f,1.118f,-.213f)*k+s.mesh->at0;for(int i=0;i<3;i++){V o=V(i==0?-1.05f:i==1?1.05f:.0f,i==2?1.15f:.1f,i==2?-.8f:.5f)*(k/30);Mat m=mat(V(1.f,.6f,.24f),0,0,1,.5f,14);m.emit=V(.3f,.16f,.05f);int c=s.add(cn+o,1.6f,m,[=](V p){V q=rX(p,-.62f)*(30/k);f d=cyl(q,.86f,.13f,.04f);d=mx(d,-(mx(fabsf(hy(q.x,q.z)-.62f)-.05f,.1f-q.y)));return d*(k/30)*.8f;});s.o[c].w=7;}
+ // a low wall, broken off in steps toward both ends
+ f wx=T?0:-2,ww=T?.62f:1;s.add(V(wx,G+14,-40),62,mat(BLOCK,2,.42f,.42f,.04f,10),[=](V q){V p=q+V(0,14,0);f c=6.6f,r=floorf(p.y/c);r=cl(r,0,4);f d=1e9;for(f i=mx(0,r-1);i<=mn(4,r+1);i++){f hl=(50-i*6.8f-3*h1(i+3))*ww,hr=(52-i*6.2f-3*h1(i+8))*ww;f e=box(p-V((hr-hl)*.5f,(i+.5f)*c,0),V((hl+hr)*.5f,c*.5f-.1f,4.4f+.35f*h1(i+20)),.5f);d=mn(d,e);}
+  if(d<1.6f){d+=bricks(p.x+200,p.y+c*20,11.5f,c,.34f,5)*1.1f+.9f*(fbm(p*.3f,4)-.5f);}return d*.6f;});
+ f cx=T?1.5f:1.5f;s.add(V(cx,G+29,-28),36,mat(V(.78f,.7f,.58f),2,.25f,.5f,.05f,10),[=](V p){return column(T?56:60,4.6f)(p+V(0,29,0));});
+ struct J{f x,z,h,r;};std::vector<J> js=T?std::vector<J>{{-22,-24,12,4.6f},{-15.5f,-21,7.5f,3},{8.5f,-20,12.5f,4.8f},{25,-14,10,4}}:std::vector<J>{{-39,-20,14,5.2f},{-31.5f,-15,8,3.3f},{9,-20,14,5.2f},{34,-15,11.5f,4.6f},{42,-21,15,5.4f}};
+ for(auto&j:js)s.add(V(j.x,h(j.x,j.z)-.2f+j.h*.5f,j.z),j.h*.8f,mat(V(.82f,.74f,.63f),2,.14f,.9f,.08f,14),[=](V p){return jar(j.h,j.r)(p+V(0,j.h*.5f,0));});
+ rocks(s,h,9,T?-24:-50,T?26:50,-33,-24,.7f,1.9f,41,BLOCK);
+ // one light from above and in front; the wall behind stays in half shadow
+ V K(1.02f,.99f,.93f);s.lamp(V(-30,66,40),K*2.9f,42,12);s.lamp(V(36,30,60),V(.36f,.38f,.42f)*.9f,46,8);s.lamp(V(T?-6:-10,4,58),K*.85f,30,14);s.lamp(V(-34,44,-30),K*1.1f,30,8);s.lamp(V(40,58,-26),K*1.5f,32,8);
+ s.amb=V(.03f,.031f,.034f);s.exp=1.45f;s.gam=1.9f;s.fog0=118;s.fogK=.014f;s.v.push_back(dust(.018f,V(-50,G,-40),V(50,G+60,24),.14f,V(1,.97f,.9f)));};
 // 12:23 a palace corridor where every door is shut
 S["eshik"]=[](Scene&s,bool T){s.cam=T?V(0,6,76):V(0,0,74);s.look=T?V(0,5,0):V(0,1,0);f G=-21,X=T?22:36,Z1=-54,H=T?62:46;s.clip=true;s.bl=V(-X+.3f,G-3,Z1+.3f);s.bh=V(X-.3f,G+H+30,200);
  tiles(s,G,8,V(.85f,.76f,.64f),.5f);std::vector<f> zs={T?6.f:4.f,-18,-41};f dw=6.6f,dh=T?31:28;
@@ -118,7 +124,7 @@ S["yirtiq"]=[](Scene&s,bool T){f D=T?104/1.f:0;if(T){f as=390.f/844,Th=tanf(27.5
  FILE*g=fopen("build/room.bin","rb");if(g){std::vector<uint8_t> b(4000000);size_t n=fread(b.data(),1,b.size(),g);fclose(g);auto grid=std::make_shared<std::vector<f>>();const int N=72;V c0(5.5f,-20,5.5f);const f R=21;grid->assign(N*N*N,3.f);auto pt=std::make_shared<std::vector<V>>();for(size_t o=0;o+9<=n;o+=27){int16_t q[3];memcpy(q,&b[o],6);f SF=1.3f;pt->push_back(V(5.5f+(q[0]/100.f-5.5f)*SF,-34+(q[1]/100.f+34)*SF,5.5f+(q[2]/100.f-5.5f)*SF)-c0);}
   f cs=2*R/N;for(auto&p:*pt){int X=(p.x+R)/cs,Y=(p.y+R)/cs,Z=(p.z+R)/cs;for(int i=-4;i<=4;i++)for(int j=-4;j<=4;j++)for(int k=-4;k<=4;k++){int x=X+i,y=Y+j,z=Z+k;if(x<0||y<0||z<0||x>=N||y>=N||z>=N)continue;V q((x+.5f)*cs-R,(y+.5f)*cs-R,(z+.5f)*cs-R);f&e=(*grid)[(z*N+y)*N+x];e=mn(e,len(q-p));}}
   s.add(c0,R,mat(V(1)),[=](V p){f x=cl((p.x+R)/cs-.5f,0,N-1.01f),y=cl((p.y+R)/cs-.5f,0,N-1.01f),z=cl((p.z+R)/cs-.5f,0,N-1.01f);int X=x,Y=y,Z=z;f a=x-X,b=y-Y,c=z-Z;auto G=[&](int i,int j,int k){return (*grid)[((Z+k)*N+Y+j)*N+X+i];};f d=mix(mix(mix(G(0,0,0),G(1,0,0),a),mix(G(0,1,0),G(1,1,0),a),b),mix(mix(G(0,0,1),G(1,0,1),a),mix(G(0,1,1),G(1,1,1),a),b),c)-.55f;return d*.8f;});s.o.back().ghost=true;}
- s.lamp(V(-10,-20.5f,5.4f),WL*2.1f,17,7,1);s.add(V(DX-9,G+16,DZ),40,glow(V(1.5f,1.3f,1)),[](V p){return box(p,V(1,30,24));});s.lamp(V(DX-5,G+17,DZ),V(2,1.8f,1.45f)*2.4f,34,9,1);s.sun(V(.2f,1,-.35f),COOL*.65f,10);s.amb=V(.06f,.055f,.05f);s.fog0=130;Scene*q=&s;
+ s.lamp(V(-10,-20.5f,5.4f),WL*2.1f,17,7,1);s.add(V(DX-9,G+16,DZ),40,glow(V(1.5f,1.3f,1)),[](V p){return box(p,V(1,30,24));});s.lamp(V(DX-5,G+17,DZ),V(2,1.8f,1.15f)*2.4f,34,9,1);s.sun(V(.2f,1,-.35f),COOL*.65f,10);s.amb=V(.06f,.055f,.05f);s.fog0=130;Scene*q=&s;
  s.v.push_back({.06f,[=](Rng&r,V&p,f&w,V&c){p=V(DX+r()*52,G+r()*40,DZ+(r()*2-1)*28);V l=V(DX-5,G+17,DZ)-p;f D=len(l);if(q->map(p)<.05f||q->shadow(p,l*(1/D),D-1,20)<.4f)return false;w=.7f*(1-(p.x-DX)/56)*(.4f+noise(p*.25f));c=V(1,.92f,.76f);return true;}});};
 // 12:36 the prison: a barred window, a shaft of light, two dreams
 S["zindon"]=[](Scene&s,bool T){s.cam=T?V(0,8,75):V(0,2,75);s.look=T?V(0,7,0):V(0,3,0);f G=-21,X=T?31:50,wu=T?16:0,ZB=-26,H=T?66:52;s.clip=true;s.bl=V(-X+.6f,G-3,ZB+.6f);s.bh=V(X-.6f,G+H+20,200);V st(.8f,.76f,.7f);

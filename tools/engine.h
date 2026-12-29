@@ -37,26 +37,28 @@ inline f tor(V p,f R,f r){return hy(hy(p.x,p.z)-R,p.y)-r;}
 inline f rc(V p,V a,V b,f ra,f rb){V d=b-a,q=p-a;f t=cl(dot(q,d)/(dot(d,d)+1e-9f));return len(q-d*t)-mix(ra,rb,t);}
 inline f poly(f x,f y,const std::vector<std::pair<f,f>>&v){int n=v.size();f d=1e9,s=1;for(int i=0,j=n-1;i<n;j=i++){f ex=v[j].first-v[i].first,ey=v[j].second-v[i].second,wx=x-v[i].first,wy=y-v[i].second,t=cl((wx*ex+wy*ey)/(ex*ex+ey*ey)),bx=wx-ex*t,by=wy-ey*t;d=mn(d,bx*bx+by*by);
  bool c1=y>=v[i].second,c2=y<v[j].second,c3=ex*wy>ey*wx;if((c1&&c2&&c3)||(!c1&&!c2&&!c3))s=-s;}return s*sqrtf(d);}
+#include "mesh.h"
 struct Mat{V c=V(1);int tex=0;f bump=0,scale=1,spec=0,gloss=20;V emit=V(0);f sss=0;bool self=false;};
 typedef std::function<f(V)> Sdf;typedef std::function<V(V)> Tint;
 struct Obj{V c;f r;Mat m;Sdf d;Tint t;bool ghost=false;f w=1.7f;}; // w: how many of the points this object gets for its brightness
 struct Light{int dir;V p,col;f R;f k;f skip;};
 struct Rng{uint32_t s;f operator()(){s^=s<<13;s^=s>>17;s^=s<<5;return (s&0xffffff)/16777216.f;}};
 struct Vol{f share;std::function<bool(Rng&,V&,f&,V&)> g;};
-struct Scene{std::vector<Obj> o;std::vector<Light> l;std::vector<Vol> v;V amb=V(.05f);f aoS=1.2f,exp=1.6f,fog0=70,fogK=.012f;V cam,look;f fov=55,asp=1.9f;f gam=1.1f;V sky=V(0);bool clip=false;V bl,bh;
+struct Scene{std::vector<Obj> o;std::vector<Light> l;std::vector<Vol> v;V amb=V(.05f);f aoS=1.2f,exp=1.6f,fog0=70,fogK=.012f;V cam,look;f fov=55,asp=1.9f;f gam=1.1f;V sky=V(0);bool clip=false;V bl,bh;std::shared_ptr<Mesh> mesh;
  bool inbox(V ro,V rd,f&a,f&b)const{a=0;b=1e9;for(int k=0;k<3;k++){f o=(&ro.x)[k],d=(&rd.x)[k];d=fabsf(d)<1e-6f?1e-6f:d;f u=((&bl.x)[k]-o)/d,v=((&bh.x)[k]-o)/d;if(u>v)std::swap(u,v);a=mx(a,u);b=mn(b,v);}return a<b;}
  int add(V c,f r,Mat m,Sdf d,Tint t=nullptr){Obj q;q.c=c;q.r=r;q.m=m;q.d=d;q.t=t;o.push_back(q);return o.size()-1;}
  void sun(V d,V c,f soft=10){l.push_back({1,norm(d),c,0,soft,0});}void lamp(V p,V c,f R,f soft=10,f skip=0){l.push_back({0,p,c,R,soft,skip});}
  f map(V p,int*id=nullptr)const{f d=1e9;int k=-1;for(size_t i=0;i<o.size();i++){const Obj&q=o[i];V u=p-q.c;f e=0;if(q.r<900){e=len(u)-q.r;if(e>=d)continue;if(e>1.5f){d=e;k=-1;continue;}}e=q.d(u);if(e<d){d=e;k=i;}}if(id)*id=k;return d;}
- bool march(V ro,V rd,f tmax,f&t,int&id)const{t=.1f;for(int i=0;i<260&&t<tmax;i++){f d=map(ro+rd*t);if(d<.0009f*t+.002f){map(ro+rd*t,&id);if(id>=0)return true;}t+=mx(d*.9f,.012f);}return false;}
+ bool march(V ro,V rd,f tmax,f&t,int&id)const{f mt;int mi;bool mh=mesh&&mesh->see(ro,rd,tmax,mt,mi);if(mh)tmax=mt;if(solid(ro,rd,tmax,t,id))return true;if(mh){t=mt;id=mi;}return mh;}
+ bool solid(V ro,V rd,f tmax,f&t,int&id)const{t=.1f;for(int i=0;i<260&&t<tmax;i++){f d=map(ro+rd*t);if(d<.0009f*t+.002f){map(ro+rd*t,&id);if(id>=0)return true;}t+=mx(d*.9f,.012f);}return false;}
  bool eye(V ro,V rd,f tmax,f&t,int&id)const{if(!clip)return march(ro,rd,tmax,t,id);f a,b;if(!inbox(ro,rd,a,b))return false;if(a>0){a+=.02f;for(int i=0;i<60&&map(ro+rd*a)<.02f;i++)a+=.35f;}bool h=march(ro+rd*a,rd,tmax-a,t,id);t+=a;return h;}
- V nrm(V p,f e)const{const f s=.5773f;V a(s,-s,-s),b(-s,-s,s),c(-s,s,-s),d(s,s,s);return norm(a*map(p+a*e)+b*map(p+b*e)+c*map(p+c*e)+d*map(p+d*e));}
- f shadow(V p,V d,f tmax,f k)const{f r=1,t=.25f;for(int i=0;i<90&&t<tmax;i++){f h=map(p+d*t);if(h<.004f)return 0;r=mn(r,k*h/t);t+=cl(h,.08f,12);}return r*r*(3-2*r);}
+ V nrm(V p,f e)const{if(mesh&&Mesh::at(p))return Mesh::last().n;const f s=.5773f;V a(s,-s,-s),b(-s,-s,s),c(-s,s,-s),d(s,s,s);return norm(a*map(p+a*e)+b*map(p+b*e)+c*map(p+c*e)+d*map(p+d*e));}
+ f shadow(V p,V d,f tmax,f k)const{if(mesh&&mesh->dark(p,d,tmax,k))return 0;f r=1,t=.25f;for(int i=0;i<90&&t<tmax;i++){f h=map(p+d*t);if(h<.004f)return 0;r=mn(r,k*h/t);t+=cl(h,.08f,12);}return r*r*(3-2*r);}
  static f th(int k,V p){switch(k){case 1:return fbm(p*1.7f,4)+.35f*noise(p*9);case 2:{f a=fbm(p*.8f,5);return a+.5f*fabsf(noise(p*2.3f)-.5f);}case 3:return .7f*fbm(V(p.x*4,p.y*.25f,p.z*4),4)+.3f*sinf((p.x+p.z*.7f)*7+4*noise(V(p.x,p.y*.15f,p.z)));
   case 4:return .5f+.12f*sinf(p.x*9)*sinf(p.y*9+p.z*9)+.5f*(fbm(p*1.6f,3)-.45f);case 5:return fbm(p*5,3);case 6:return .3f+.4f*noise(p*2.4f)+.22f*noise(p*6);case 7:return .7f*fbm(V(p.x*.25f,p.y*4,p.z*4),4);}return 0;}
  V shade(V p,V rd,f t,int id)const{const Obj&q=o[id];if(q.m.self)return q.t(p-q.c);V n=nrm(p,.0012f*t+.01f),u=p-q.c;f h0=1;if(q.m.tex){f e=.03f,s=q.m.scale;V a=u*s;h0=th(q.m.tex,a);f gx=th(q.m.tex,a+V(e,0,0))-h0,gy=th(q.m.tex,a+V(0,e,0))-h0,gz=th(q.m.tex,a+V(0,0,e))-h0;V g=V(gx,gy,gz)*(q.m.bump/e);g=g-n*dot(g,n);n=norm(n-g);}
-  V al=q.m.c*(q.m.tex?.55f+.9f*cl(h0):1);if(q.t)al=al*q.t(u);
-  f ao=1;{f s=0,w=1;for(int i=1;i<=5;i++){f h=aoS*i*i*.12f;s+=(h-mx(0,map(p+n*h)))*w/h*.38f;w*=.78f;}ao=cl(1-s);}
+  V al=q.m.c*(q.m.tex?.55f+.9f*cl(h0):1);if(q.t)al=al*q.t(u);if(mesh&&Mesh::at(p))al=al*Mesh::last().c;
+  f ao=1;{f s=0,w=1;for(int i=1;i<=5;i++){f h=aoS*i*i*.12f;s+=(h-mx(0,map(p+n*h)))*w/h*.38f;w*=.78f;}ao=cl(1-s);if(mesh)ao*=mesh->open(p,n,9);}
   V c=amb*(ao*(.55f+.45f*n.y))+q.m.emit;f fr=powf(1-cl(-dot(n,rd)),4);
   for(auto&L:l){V d=L.p;f D=200,at=1;if(!L.dir){d=L.p-p;D=len(d);d=d*(1/D);at=L.R*L.R/(L.R*L.R+D*D);}f nl=dot(n,d);if(q.m.sss>0)nl=nl*(1-q.m.sss)+q.m.sss*fabsf(nl)+q.m.sss*.15f;if(nl<=0)continue;f sh=shadow(p+n*.08f,d,D-L.skip,L.k);if(sh<=0)continue;V hv=norm(d-rd);f sp=q.m.spec*powf(cl(dot(n,hv)),q.m.gloss);
    c=c+(al*nl+V(sp)*mix(V(1),al,.6f)+al*(fr*.6f*(.3f+q.m.spec)))*L.col*(at*sh);}

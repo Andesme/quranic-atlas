@@ -1,6 +1,7 @@
 #!/bin/bash
 # Bakes scenes into scenes/*.json. Usage: tools/build.sh [scene ...]   (no names: all seventeen, about ten minutes on four cores)
 # A quick look at one scene without baking: build/bake karvon p karvon.ppm 640   (karvon-t for the upright layout)
+# baho (12:20) also needs build/savdo.bin, made from the FBX model by tools/fbx-prep/prep.py; without it that scene stops the script
 set -e
 cd "$(dirname "$0")/.."
 mkdir -p build scenes

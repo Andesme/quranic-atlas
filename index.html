@@ -629,15 +629,15 @@ function yusufLight(){const F=x=>Math.floor(N*x),g=()=>(rnd()+rnd()+rnd()+rnd()-
  for(let i=0,n=F(.02);i<n;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.8)*13;put(LIGHT[0]+Math.cos(a)*r*1.3,-33.7,LIGHT[2]+Math.sin(a)*r,WARM,.5*Math.pow(1-r/13.5,1.5)+.03);}
  ptype=0;}
 /* ---------- the story scenes (the well and the torn shirt have their own code above) ----------
-   No prophet is ever drawn as a figure: Yusuf (a.s.) and Ya’qub (a.s.) are present only as formless light.
+   Yusuf (a.s.) and Ya’qub (a.s.) are present only as formless light. The one exception here is 12:20, where the chosen picture shows the boy, seen from behind and without a face.
    cam/look: camera, half: half the width that must fit, focus/range: where the mist begins, glow: soft halos [x,y,z,size,opacity,the moving group it follows] */
 const SCN={
  bori:{cam:[0,0,82],look:[0,-1,0],half:50,size:1.45,focus:[0,-8,0],range:[62,120],glow:[[-28,-11,7,34,.5],[-13,-15,9,20,.4]],
   tall:{cam:[0,8,82],look:[0,5,0],half:27,glow:[[-12,-11,7,32,.5],[-1,-15,9,20,.4]]}},
  karvon:{cam:[0,8,82],look:[2,0,0],half:54,size:1.45,focus:[0,-4,0],range:[90,190],glow:[],
   tall:{cam:[0,12,82],look:[0,2,0],half:27,size:1.45,glow:[]}},
- baho:{cam:[-2,1,84],look:[0,-3,0],half:50,size:1.4,focus:[0,-6,-10],range:[66,125],glow:[[12,-13,-17,32,.55],[20,-10,-54,34,.45]],
-  tall:{cam:[0,10,84],look:[0,1,0],half:27,range:[80,140],glow:[[1,-9,-17,30,.55],[0,-2,-54,28,.45]]}},
+ baho:{cam:[0,8,82],look:[0,2,0],half:50,size:1.45,focus:[0,-4,0],range:[90,190],glow:[],
+  tall:{cam:[0,12,82],look:[0,2,0],half:27,size:1.45,glow:[]}},
  eshik:{cam:[0,0,74],look:[0,1,0],half:44,size:1.4,focus:[0,0,-10],range:[66,125],glow:[[0,-10,0,40,.65],[0,14,0,34,.25]],
   tall:{cam:[0,6,76],look:[0,5,0],half:27,glow:[[0,-10,0,38,.65],[0,18,0,34,.25]]}},
  yillar:{cam:[0,0,82],look:[0,2,0],half:50,size:1.4,focus:[0,0,0],range:[66,125],glow:[[0,-9,-3,30,.65]],
@@ -1056,9 +1056,8 @@ const LIVE={
  qon(){const x=tall?3:31,y=-14.6,z=tall?-26:-18;light(x,y,z,4.4,.03,GOLD,-19.6);sky2(.035);drift(.02,150,-18,8,-50,30,W1,.2);},
  // the water-drawer of the caravan calls out to his companions; the light over the well falls through the dust
  karvon(){const gx=tall?12:0;for(let i=0,n=F(.03);i<n;i++){const t=Math.pow(rnd(),.8),r=(4+t*26)*Math.sqrt(rnd()),a=rnd()*6.283;ptype=4;put(gx-6+Math.cos(a)*r,62-t*80,Math.sin(a)*r*.7,W1,.13*(1-t*.8));}ptype=0;sky2(.008,.5);drift(.02,60,-20,14,-50,30,W1,.14);},
- baho(){const lx=tall?1:12,lz=-16,gx=tall?0:22,ly=tall?-8:-12.6,s0=wi;light(lx,ly,lz,tall?6:7,.055,WARM,ly-8.2);
-  ptype=3;for(let i=0,n=F(.022);i<n;i++){const id=Math.floor(rnd()*22),t=Math.pow(rnd(),1.3),o=hsh(id)*2-1;put(lx-(gx-lx)*t*.8-t*9+o*t*2,ly+(hsh(id+9)*2-1)*(3+t*2)-t*3,lz+t*16,WARM,.42*(1-t));}ptype=0;move(s0,wi,1,[-9,0,11]);mvT=[[.8,10]];mvEnd=wi;
-  sky2(.035);drift(.02,150,-20,-4,-50,20,WARM,.2);},
+ // the sale in Egypt: everything is in the baked model; here only the light that falls on it through the dust
+ baho(){const gx=tall?-3:-6;for(let i=0,n=F(.03);i<n;i++){const t=Math.pow(rnd(),.8),r=(4+t*28)*Math.sqrt(rnd()),a=rnd()*6.283;ptype=4;put(gx+Math.cos(a)*r,62-t*82,Math.sin(a)*r*.7,W1,.13*(1-t*.8));}ptype=0;sky2(.008,.5);drift(.02,60,-20,14,-50,30,W1,.14);},
  eshik(){const X=tall?20:34;light(0,-9.4,0,7.4,.06,WARM,-20.9);ptype=3;for(let i=0,n=F(.07);i<n;i++){const id=Math.floor(rnd()*30),o=hsh(id)*2-1,t=Math.pow(rnd(),1.15);put(o*(2.4+t*(tall?6:9))+gs()*.14,-6+t*(tall?46:30),(hsh(id+50)*2-1)*(2+t*6),WARM,.5*(1-t*.9));}ptype=0;
   for(const s of[-1,1])flame(s*(X-7),-10.6,-46);},
  yirtiq(){womanPoints(.2);tornCloth();yusufLight();flame(28,-20.6,24);},
