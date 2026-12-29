@@ -45,6 +45,19 @@ from scipy.sparse.csgraph import connected_components as cc
 keep=(l==0)&~((V[:,1]>-.02)&(V[:,1]<.14)&(V[:,2]>.78));f=F[keep[F].all(1)];_,c2=cc(coo_matrix((np.ones(2*len(f)),(np.r_[f[:,0],f[:,1]],np.r_[f[:,1],f[:,2]])),(len(V),)*2),directed=False)
 boy=c2==c2[np.argmin(np.linalg.norm(V-[.32,.33,.73],axis=1)+(~keep)*9)];part=np.where(boy,3,part);assert 60000<boy.sum()<90000
 T=np.stack([-V[:,2],V[:,1]+.875,V[:,0]],1);TN=np.stack([-N[:,2],N[:,1],N[:,0]],1)
+# colours of the clothes: Tripo's own texture is one grey clay, so the parts are told apart by where they are (x right, y up, z to the viewer)
+x,y,z=T.T;nx,ny,nz=TN.T;sel=(l==0)&~boy;buy=l==2;a=(x-z)*.7071;fw=(nx+nz)*.7071
+AMBER,WINE,RUST,SKIN,TEAL,BLUE,LINEN,IVORY,HAIR,LEATHER=[np.array(c) for c in((1,.43,.07),(.86,.1,.07),(.62,.2,.07),(.74,.37,.18),(.07,.44,.5),(.16,.3,.8),(1,.78,.42),(.93,.95,1),(.17,.085,.04),(.4,.2,.09))]
+def dye(m,c):C[m]=c
+dye(sel,AMBER);dye(sel&(abs(a+.43)<.08)&(fw>.1)&(y<1.43),RUST);dye(sel&(y<.285),RUST);dye(sel&(abs(a+.43)<.085)&(fw>.1)&(y>1)&(y<1.055),WINE)
+dye(sel&(y>1.425)|sel&(fw<-.1)&(y>1.22)&(abs(a+.43)<.19)&(x<-.72),WINE);dye(sel&(abs(a+.43)<.075)&(y>1.44)&(y<1.617)&(fw>.15),SKIN)
+dye(sel&(x>-.515)&(y<1.062)&(y>.93),SKIN);dye(sel&(x>-.945)&(x<-.79)&(y>.86)&(y<1.01)&(z>.12),SKIN);dye(sel&(y<.142),LEATHER)
+dye(buy,LINEN);dye(buy&(y>1.045),TEAL);dye(buy&(y>1.0)&(y<=1.06),WINE);dye(buy&(x>.0)&(x<.062)&(y>.58)&(y<1.03)&(nz>-.2),WINE)
+dye(buy&(y>1.43),BLUE);dye(buy&(y>1.6)&(y<1.665)&(x<.175),LINEN);dye(buy&(y>1.33)&(y<=1.43)&(x+ .9*(1.43-y)<.12)&(nx<.3),BLUE)
+dye(buy&(y>1.485)&(y<1.615)&(x<.15),SKIN);dye(buy&(x<-.02)&(y>.99)&(y<1.215)&(x<-.03-.2*np.maximum(0,y-1.15)),SKIN)
+dye(buy&(z>-.02)&(y>.735)&(y<1.225)&(x>np.interp(y,[.735,.85,1.0,1.12,1.225],[.20,.225,.292,.29,.262])),SKIN);dye(buy&(y<.522),SKIN);dye(buy&(y<.075),LEATHER)
+dye(boy,IVORY);dye(boy&(y>.985),np.array((.98,.6,.36)));dye(boy&(y>1.06)&~((x>-.70)&(y<1.13)),np.array((.3,.27,.36)));dye(boy&(y>.655)&(y<.70)&(x<-.63),LEATHER);dye(boy&(y<.555)&(x>-.605)&(y>.4),SKIN);dye(boy&(y<.165),SKIN)
+C[l==1]=np.clip(C[l==1]*np.array([1.1,.62,.42]),0,1);
 with open('build/savdo.bin','wb') as f:
   f.write(struct.pack('<II',len(V),len(F)));f.write(np.concatenate([T,TN,C,part[:,None]],1).astype('f4').tobytes());f.write(F.astype('u4').tobytes())
 for p,a in((0,l==0),(2,l==2),(1,l==1)):print(p,T[a].min(0).round(2),T[a].max(0).round(2))

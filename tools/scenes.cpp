@@ -76,23 +76,24 @@ S["karvon"]=[](Scene&s,bool T){s.cam=T?V(0,12,82):V(0,8,82);s.look=T?V(0,2,0):V(
  s.amb=V(.028f,.03f,.034f);s.exp=1.45f;s.gam=1.75f;s.fog0=T?135:125;s.fogK=.012f;s.v.push_back(dust(.02f,V(-50,G,-40),V(40,G+60,24),.14f,V(1,.97f,.9f)));};
 // 12:20 the sale in Egypt, from Andes's picture: the seller with the boy, the buyer with three coins in his palm.
 // The people and the awning are Andes's Tripo model (build/savdo.bin, see tools/fbx-prep); the wall, the column and the jars stand here.
-S["baho"]=[](Scene&s,bool T){s.cam=T?V(0,12,82):V(0,8,82);s.look=T?V(0,2,0):V(0,2,0);f G=T?-23:-23,k=T?23.5f:30;const V CLAY(.93f,.91f,.87f),BLOCK(.86f,.74f,.57f);
+S["baho"]=[](Scene&s,bool T){s.cam=T?V(0,12,82):V(0,8,82);s.look=T?V(0,2,0):V(0,2,0);f G=T?-23:-23,k=T?23.5f:30;const V CLAY(.93f,.91f,.87f),BLOCK(.72f,.36f,.13f);
  Hgt h=[=](f x,f z){return G+(T?22*ss(-60,-130,z):0)+.5f*(noise(V(x*.06f,7,z*.06f))-.5f)*ss(26,44,hy(x,z));};
  s.add(V(0),1e4,mat(V(.42f,.4f,.37f),2,.22f,.45f,.1f,14),[=](V p){f d=p.y-h(p.x,p.z)+.3f;if(d>2)return d*.6f;f X=p.x/15+.35f*noise(p*.11f),Z=p.z/11+.35f*noise(p*.12f+V(9));int I=floorf(X),J=floorf(Z);f a=9,b=9,id=0;for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){f u=len(V(I+i+.15f+.7f*hv(I+i,J+j,1)-X,0,J+j+.15f+.7f*hv(I+i,J+j,2)-Z));if(u<a){b=a;a=u;id=hv(I+i,J+j,3);}else b=mn(b,u);}f g=ss(.085f,.02f,b-a)*(.45f+.55f*ss(-90,-20,p.z));return (d+.55f*g+.22f*(id-.5f))*.6f;});
- s.mesh=std::make_shared<Mesh>();s.mesh->load("build/savdo.bin",k,V(T?1.7f:2,G,0));s.mesh->first=s.o.size();s.o[0].w=1.2f;
- auto part=[&](Mat m,f w){int i=s.add(V(0,-1e5f,0),0,m,[](V){return 1e5f;});s.o[i].w=w;};part(mat(CLAY*.8f,0,0,1,.14f,16),1.15f);part(mat(V(.8f,.7f,.58f),0,0,1,.05f,10),1.7f);part(mat(CLAY),1);part(mat(CLAY*1.1f,0,0,1,.14f,16),3.1f);
+ s.mesh=std::make_shared<Mesh>();s.mesh->load("build/savdo.bin",k,V(T?1.7f:2,G,0));s.mesh->first=s.o.size();s.fine=true;s.o[0].ghost=true; // the ground only gives shade and holds the feet: the page draws streams of light there
+ 
+ auto part=[&](Mat m,f w){int i=s.add(V(0,-1e5f,0),0,m,[](V){return 1e5f;});s.o[i].w=w;};part(mat(V(1),0,0,1,.1f,16),1.7f);part(mat(V(1),0,0,1,.05f,10),1.5f);part(mat(CLAY),1);part(mat(V(1),0,0,1,.1f,16),2.2f);
  // the three coins, a little larger than in the model so that they can be counted
  V cn=V(-.352f,1.118f,-.213f)*k+s.mesh->at0;for(int i=0;i<3;i++){V o=V(i==0?-1.05f:i==1?1.05f:.0f,i==2?1.15f:.1f,i==2?-.8f:.5f)*(k/30);Mat m=mat(V(1.f,.6f,.24f),0,0,1,.5f,14);m.emit=V(.3f,.16f,.05f);int c=s.add(cn+o,1.6f,m,[=](V p){V q=rX(p,-.62f)*(30/k);f d=cyl(q,.86f,.13f,.04f);d=mx(d,-(mx(fabsf(hy(q.x,q.z)-.62f)-.05f,.1f-q.y)));return d*(k/30)*.8f;});s.o[c].w=7;}
  // a low wall, broken off in steps toward both ends
  f wx=T?0:-2,ww=T?.62f:1;s.add(V(wx,G+14,-40),62,mat(BLOCK,2,.42f,.42f,.04f,10),[=](V q){V p=q+V(0,14,0);f c=6.6f,r=floorf(p.y/c);r=cl(r,0,4);f d=1e9;for(f i=mx(0,r-1);i<=mn(4,r+1);i++){f hl=(50-i*6.8f-3*h1(i+3))*ww,hr=(52-i*6.2f-3*h1(i+8))*ww;f e=box(p-V((hr-hl)*.5f,(i+.5f)*c,0),V((hl+hr)*.5f,c*.5f-.1f,4.4f+.35f*h1(i+20)),.5f);d=mn(d,e);}
   if(d<1.6f){d+=bricks(p.x+200,p.y+c*20,11.5f,c,.34f,5)*1.1f+.9f*(fbm(p*.3f,4)-.5f);}return d*.6f;});
- f cx=T?1.5f:1.5f;s.add(V(cx,G+29,-28),36,mat(V(.78f,.7f,.58f),2,.25f,.5f,.05f,10),[=](V p){return column(T?56:60,4.6f)(p+V(0,29,0));});
+ f cx=T?1.5f:1.5f;s.add(V(cx,G+29,-28),36,mat(V(.85f,.5f,.2f),2,.25f,.5f,.05f,10),[=](V p){return column(T?56:60,4.6f)(p+V(0,29,0));});
  struct J{f x,z,h,r;};std::vector<J> js=T?std::vector<J>{{-22,-24,12,4.6f},{-15.5f,-21,7.5f,3},{8.5f,-20,12.5f,4.8f},{25,-14,10,4}}:std::vector<J>{{-39,-20,14,5.2f},{-31.5f,-15,8,3.3f},{9,-20,14,5.2f},{34,-15,11.5f,4.6f},{42,-21,15,5.4f}};
- for(auto&j:js)s.add(V(j.x,h(j.x,j.z)-.2f+j.h*.5f,j.z),j.h*.8f,mat(V(.82f,.74f,.63f),2,.14f,.9f,.08f,14),[=](V p){return jar(j.h,j.r)(p+V(0,j.h*.5f,0));});
+ for(auto&j:js)s.add(V(j.x,h(j.x,j.z)-.2f+j.h*.5f,j.z),j.h*.8f,mat(V(.8f,.3f,.13f),2,.14f,.9f,.08f,14),[=](V p){return jar(j.h,j.r)(p+V(0,j.h*.5f,0));});
  rocks(s,h,9,T?-24:-50,T?26:50,-33,-24,.7f,1.9f,41,BLOCK);
  // one light from above and in front; the wall behind stays in half shadow
  V K(1.02f,.99f,.93f);s.lamp(V(-30,66,40),K*2.9f,42,12);s.lamp(V(36,30,60),V(.36f,.38f,.42f)*.9f,46,8);s.lamp(V(T?-6:-10,4,58),K*.85f,30,14);s.lamp(V(-34,44,-30),K*1.1f,30,8);s.lamp(V(40,58,-26),K*1.5f,32,8);
- s.amb=V(.03f,.031f,.034f);s.exp=1.45f;s.gam=1.9f;s.fog0=118;s.fogK=.014f;s.v.push_back(dust(.018f,V(-50,G,-40),V(50,G+60,24),.14f,V(1,.97f,.9f)));};
+ s.amb=V(.03f,.031f,.034f);s.exp=1.45f;s.gam=1.25f;s.fog0=118;s.fogK=.014f;s.v.push_back(dust(.018f,V(-50,G,-40),V(50,G+60,24),.14f,V(1,.97f,.9f)));};
 // 12:23 a palace corridor where every door is shut
 S["eshik"]=[](Scene&s,bool T){s.cam=T?V(0,6,76):V(0,0,74);s.look=T?V(0,5,0):V(0,1,0);f G=-21,X=T?22:36,Z1=-54,H=T?62:46;s.clip=true;s.bl=V(-X+.3f,G-3,Z1+.3f);s.bh=V(X-.3f,G+H+30,200);
  tiles(s,G,8,V(.85f,.76f,.64f),.5f);std::vector<f> zs={T?6.f:4.f,-18,-41};f dw=6.6f,dh=T?31:28;
@@ -270,4 +271,4 @@ S["royob"]=[](Scene&s,bool T){s.cam=T?V(0,10,84):V(0,1,84);s.look=T?V(0,5,0):V(0
 int main(int c,char**v){build();std::string id=v[1],md=v[2];bool T=id.size()>2&&id.substr(id.size()-2)=="-t";std::string k=T?id.substr(0,id.size()-2):id;if(!S.count(k)){printf("no scene %s\n",k.c_str());return 1;}Scene s;S[k](s,T);if(s.clip||k=="royob"){s.gam=1.75f;s.exp=k=="eshik"?1.7f:k=="zindon"?1.9f:k=="royob"?1.35f:k=="akalar"?1.6f:k=="kechirim"?1.7f:2.3f;}for(auto&o:s.o)if(o.r>900&&o.w>1.5f)o.w=k=="hosil"?1.f:s.clip?.85f:.62f;
  // the page moves an upright camera back until the scene fits; bake from the same place
  f as=T?390.f/844:1.6f;if(T&&k!="yirtiq"){f Th=tanf(27.5f*3.14159f/180);V d=s.cam-s.look;f D=len(d),q=mx(27/(Th*as*D),54/(Th*D));s.cam=s.look+d*q;}s.asp=T?.56f:2.05f;
- if(md=="p"){preview(s,v[3],atoi(v[4]),as,c>5?atof(v[5]):0);}else bake(s,v[3],atoi(v[4]));}
+ if(md=="p"){preview(s,v[3],atoi(v[4]),as,c>5?atof(v[5]):0);}else bake(s,v[3],s.fine?atoi(v[4])*9/5:atoi(v[4]));}
