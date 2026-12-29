@@ -501,7 +501,7 @@ const G={
   [[-300,60,-330,150,TEAL,.05],[330,10,-300,130,DUSK,.04],[30,150,-420,180,TEAL,.03]].forEach(([cx,cy,cz,sp,c,f])=>{const n=Math.floor(N*f);for(let j=0;j<n;j++){const g=()=>rnd()+rnd()+rnd()-1.5;put(cx+g()*sp,cy+g()*sp*.5,cz+g()*sp*.5,c,.03+rnd()*.07);}});
   // a band of distant stars across the sky
   {const n=Math.floor(N*.08);for(let j=0;j<n;j++){const t=rnd()*6.283,w=(rnd()+rnd()-1)*.13,r=520+rnd()*260;const x=Math.cos(t)*r,y0=Math.sin(t)*r;put(x,y0*Math.sin(w+.35)*.4+Math.sin(w)*r*.3,-Math.abs(y0)*.9-160,IV,.02+rnd()*.09);}}
-  bg(.55);},
+  bg(.55);BA.set(tA);},
  planet(){wi=0;const p=PL[sel];sph(0,0,0,15,Math.floor(N*.38),IV,.8);pShell=pRing=wi;mAt.length=0;
   if(sel===YUSUF){const per=Math.floor(N*.42/EV.length);for(let m=0;m<EV.length;m++)for(let i=0;i<per;i++){const u=rnd()*2-1,t=rnd()*6.283,s=Math.sqrt(1-u*u),r=MR*(1+(rnd()-.5)*.08);mLoc[wi*3]=s*Math.cos(t)*r;mLoc[wi*3+1]=u*r;mLoc[wi*3+2]=s*Math.sin(t)*r;const j=wi;put(0,0,0,m===EV.length-1?GOLD:IV,.85);moonOf[j]=m;}}
   bg(1);BA.set(tA);mVis.fill(1);},
@@ -1399,6 +1399,17 @@ function watch(ms){if(document.hidden||ms>400){qT=qF=0;qRest=Math.max(qRest,1);r
  qT+=ms;qF++;if(qT<2500)return;const avg=qT/qF;qT=qF=0;if(avg<26||q>1)return;
  q++;qRest=4;const pr=ratio();R.setPixelRatio(pr);U.uPR.value=nebP.material.uniforms.uPR.value=pr;nebP.geometry.setDrawRange(0,nebP.userData.M*[1,.6,.35][q]);document.body.classList.add('lite');size();
  try{localStorage.setItem(QK,JSON.stringify({q,t:Date.now()}));}catch(e){}}
+/* the planets move along their rings and, like the Earth, each turns on its own tilted axis. The side turned away from the visitor is dimmer:
+   without that, the near and the far particles would cross each other and the turning could not be read */
+const camG=new THREE.Vector3();
+function galaxyTick(dt){const ox=PL.map(p=>p.x),oz=PL.map(p=>p.z);if(!RM){orbT+=dt;orbitPos();}
+ grp.worldToLocal(camG.copy(camP));
+ PL.forEach((p,i)=>{const [a,b]=plRange[i],w=RM?0:(.3+(i*5%7)*.012)*dt,c=Math.cos(w),s=Math.sin(w),q=1-c,tl=.41+(i*3%5-2)*.05,ax=-Math.sin(tl),ay=Math.cos(tl);
+  let vx=camG.x-p.x,vy=camG.y-p.y,vz=camG.z-p.z;const vl=Math.hypot(vx,vy,vz)*p.R;vx/=vl;vy/=vl;vz/=vl;
+  for(let j=a;j<b;j++){const h=j*3;
+   {const x=plLoc[h],y=plLoc[h+1],z=plLoc[h+2],d=(ax*x+ay*y)*q,X=x*c+ay*z*s+ax*d,Y=y*c-ax*z*s+ay*d,Z=z*c+(ax*y-ay*x)*s;plLoc[h]=X;plLoc[h+1]=Y;plLoc[h+2]=Z;tP[h]=p.x+X;tP[h+1]=p.y+Y;tP[h+2]=p.z+Z;
+    tA[j]=BA[j]*(.2+.8*ease(-.28,.3,X*vx+Y*vy+Z*vz));}
+   {const x=P[h]-ox[i],y=P[h+1]-p.y,z=P[h+2]-oz[i],d=(ax*x+ay*y)*q;P[h]=p.x+x*c+ay*z*s+ax*d;P[h+1]=p.y+y*c-ax*z*s+ay*d;P[h+2]=p.z+z*c+(ax*y-ay*x)*s;}}});}
 /* the galaxy camera. A change of planet is one flight, eased in and out: it turns only as far as it must, draws back a little when the way is long,
    and brings the planet to the middle of the screen at the same pace as it comes nearer. A flight begun during another one carries its movement on. */
 const near0=a=>a-Math.round(a/6.2832)*6.2832,smoother=t=>{t=Math.max(0,Math.min(1,t));return t*t*t*(t*(t*6-15)+10);};
@@ -1425,7 +1436,7 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
   for(let i=pRing;i<N;i++){const m=moonOf[i];if(m<0)continue;const c=at[m],d=mv[m],s=m===hovM?1.35:1;P[i*3]+=d[0];P[i*3+1]+=d[1];P[i*3+2]+=d[2];tP[i*3]=c.x+mLoc[i*3]*s;tP[i*3+1]=c.y+mLoc[i*3+1]*s;tP[i*3+2]=c.z+mLoc[i*3+2]*s;}}
  if(state==='ending')endTick();
  if(state==='story')moveTick();
- if(state==='galaxy'&&!RM&&plRange.length){orbT+=dt;const ox=PL.map(p=>p.x),oz=PL.map(p=>p.z);orbitPos();PL.forEach((p,i)=>{if(!p.r)return;const dx=p.x-ox[i],dz=p.z-oz[i],[a,b]=plRange[i];for(let j=a;j<b;j++){tP[j*3]=p.x+plLoc[j*3];tP[j*3+2]=p.z+plLoc[j*3+2];P[j*3]+=dx;P[j*3+2]+=dz;}});}
+ if(state==='galaxy'&&plRange.length)galaxyTick(dt);
  const k=1-Math.pow(.001,dt*speed*.35);
  for(let i=0;i<N*3;i++){P[i]+=(tP[i]-P[i])*k;C[i]+=(tC[i]-C[i])*k;}
  for(let i=0;i<N;i++)A[i]+=(tA[i]-A[i])*k;
