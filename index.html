@@ -94,7 +94,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #list .row.ok{--s:rgba(255,255,255,.24)}#list .row.ok span{--c:#EDEFED}#list .row.ok em{--c:var(--sage)}
 
 /* planet */
-#pl .ttl{position:fixed;left:calc(72*var(--u));top:calc(130*var(--u));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#pl .ttl{position:fixed;left:0;right:0;top:calc(124*var(--u));padding:0 24px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+body:has(#pl.on) #hud{background:none}
 #pn{font-size:max(30px,calc(42*var(--u)))}
 #pd{font-size:max(13px,calc(14*var(--u)))}
 #pl .ml{position:fixed;transform:translate(-50%,0);font:400 max(11px,calc(12*var(--u)))/1.5 var(--mono);white-space:nowrap;pointer-events:auto;border:0;padding:4px 8px}
@@ -182,7 +183,7 @@ body:has(#pl.on) #views{display:none}
 #list.on{pointer-events:auto}
 #list h2{font-size:23px;margin-bottom:18px}
 #list .row{min-height:48px}#list .row span{font-size:16px}
-#pl .ttl{left:var(--pad);right:var(--pad);top:calc(var(--top) + 56px);gap:4px}
+#pl .ttl{top:calc(var(--top) + 56px);gap:4px}
 #pn{font-size:28px}
 #pl .ml{padding:10px 6px}
 #st .top,#st .bot{left:var(--pad);right:var(--pad);gap:8px}
@@ -211,7 +212,7 @@ body:has(#pl.on) #views{display:none}
 #views{top:var(--top)}
 #qa .q{font-size:32px}#qa .a{font-size:23px}#qa .box{gap:14px}
 #card{right:auto;width:250px;gap:8px}#cn{font-size:21px}#enter,#toYusuf{height:40px}
-#pl .ttl{right:auto;max-width:210px}#pn{font-size:25px}#pd{display:none}
+#pl .ttl{top:calc(var(--top) + 4px)}#pn{font-size:23px}#pd{display:none}
 #lk{padding-top:4px;top:calc(var(--top) + 44px)}
 #au{background:linear-gradient(transparent 20%,rgba(8,11,13,.88) 48%,#080B0D)}
 #au>*{max-width:680px}#st{--lo:calc(var(--bot) + 30px)}
