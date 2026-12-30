@@ -1043,7 +1043,7 @@ function bakeTick(dt){const w=state==='story'?detWant:null;
    over the site's own; their black ground hides it, so the site is not drawn meanwhile.
    scenes/<id>-x.json holds the studio's settings; the points are laid out here from its picture (-x.jpg) and depth (-x.png, blue = how thickly the points lie), as many as the studio shows. XSC = view on wide and upright screens: cam and look in the scene's own units. If one cannot be shown, the baked scene is used. */
 const XSC={karvon:{look:[0,0,0],cam:[.008,.008,6.56],tall:{look:[-.15,.05,0],cam:[-.12,.06,11.4]}},
- baho:{look:[0,0,0],cam:[.105,-.14,4.841],tall:{look:[.02,.02,0],cam:[.1,-.12,7.2]}}},xD={};let xLib=null,xBad=false,xs=null;
+ baho:{look:[0,0,0],cam:[-.195,-.112,4.995],tall:{look:[.02,.02,0],cam:[-.26,-.14,7.4]}}},xD={};let xLib=null,xBad=false,xs=null;
 const xOk=id=>!!XSC[id]&&!xBad&&xD[id]!==null;
 function xFail(id){xD[id]=null;if(state==='story'&&EV[curMoon].id===id){G.story();ptype=0;aTy.needsUpdate=true;placeScene();}}
 function xLoad(id){if(id in xD)return;xD[id]=undefined;
