@@ -8,7 +8,7 @@ Qur’onda nomi zikr qilingan payg‘ambarlar qissalari haqidagi interaktiv hiko
 - **Galaktika** — 25 payg‘ambar sayyora ko‘rinishida, chuqurlik effekti bilan. Pastda an’anaviy tartibdagi timeline (linza effekti). Muqobil “Ro‘yxat” ko‘rinishi.
 - **Payg‘ambar sayyorasi** — qissa voqealari yo‘ldoshlar ko‘rinishida (Yusuf surasida 18 voqea).
 - **Qissa sahnalari** — har bir voqea uchun zarrachali 3D sahna, sichqoncha bilan aylantirish mumkin.
-- **Tinglash** — oyatning arabcha matni, o‘zbekcha tarjimasi va tilovat audiosi.
+- **Tinglash** — sahna ostidagi tilovat to‘lqini: bosilsa tilovat boshlanadi, yana bosilsa to‘xtaydi, matn chiqmaydi. Tilovati yo‘q voqealarda o‘rniga “Oyatni o‘qish” (arabcha matn va tarjima). Yangi tilovat qo‘shilganda to‘lqin shakli `PEAKS` ga yoziladi.
 
 ## Manbalar
 
