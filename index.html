@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Qur’oniy Atlas</title>
-<meta name="claude:search" content="Qur’onda nomi zikr qilingan payg‘ambarlar haqidagi interaktiv hikoya sayti prototipi. Zarrachalardan iborat nuqta, sfera va tunnel orqali kirish, aylantirganda savol-javoblar, so‘ng sayyoralar galaktikasi, timeline va Yusuf qissasining o‘n sakkiz voqeasi yo‘ldoshlar ko‘rinishida. Qorong‘i fon, fil suyagi rangidagi zarrachalar, sokin Inter yozuvi; tugmalar faqat ingichka chiziqdan iborat va sichqoncha yaqinlashganda yorishadi, tilovat to‘lqin ko‘rinishidagi tugma bilan tinglanadi.">
+<meta name="claude:search" content="Qur’onda nomi zikr qilingan payg‘ambarlar haqidagi interaktiv hikoya sayti prototipi. Zarrachalardan iborat nuqta, sfera va tunnel orqali kirish, aylantirganda savol-javoblar, so‘ng sayyoralar galaktikasi, timeline va Yusuf qissasining o‘n sakkiz voqeasi yo‘ldoshlar ko‘rinishida. Qorong‘i fon, fil suyagi rangidagi zarrachalar, sokin Inter yozuvi; tugmalar faqat ingichka chiziqdan iborat va sichqoncha yaqinlashganda yorishadi, har bir voqeaning o‘zbekcha audiosi to‘lqin ko‘rinishidagi tugma bilan tinglanadi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Geist+Mono&family=Amiri&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@ body:has(#pl.on) #hud{background:none}
 #st .top,#st .bot{position:fixed;left:calc(72*var(--u));right:calc(72*var(--u));display:flex;justify-content:space-between;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
 #st .top{top:calc(40*var(--u))}#st .bot{bottom:calc(52*var(--u))}
 .wd{margin-left:.28em}
-#st{z-index:6}#au{z-index:5}
+#st{z-index:6}
 #st.up .bot{opacity:1;transform:none}#st.up2 .top{opacity:1;transform:none}
 #st .grp{display:flex;gap:8px;align-items:center}
 #sPill{position:absolute;left:50%;transform:translateX(-50%);font-size:max(12px,calc(13*var(--u)));line-height:var(--h);white-space:nowrap;pointer-events:none}
@@ -128,7 +128,7 @@ body:has(#pl.on) #hud{background:none}
 #st.up:not(.known) .drg{animation:tell 8s ease 1.2s both}
 @keyframes tell{0%,100%{opacity:0}15%,75%{opacity:1}}
 #lk{position:fixed;left:50%;top:calc(104*var(--u));transform:translateX(-50%);width:min(max(520px,calc(720*var(--u))),calc(100vw - 48px));padding:calc(16*var(--u)) calc(40*var(--u)) calc(28*var(--u));text-align:center;opacity:0;transition:opacity 1.4s ease;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(8,11,13,.88),rgba(8,11,13,.65) 50%,rgba(8,11,13,0) 100%)}
-#lk.on{opacity:1}#st.hear #lk,#st.aud #lk{opacity:0}
+#lk.on{opacity:1}#st.hear #lk{opacity:0}
 #lk p{margin:0 0 8px;font-size:max(16px,calc(21*var(--u)));line-height:1.4;letter-spacing:-.012em}
 #lk span{font-size:max(11px,calc(12*var(--u)))}
 #toast{position:fixed;z-index:50;left:50%;bottom:calc(140*var(--u));transform:translateX(-50%);width:max-content;padding:10px 16px;border-radius:10px;background:rgba(12,15,17,.94);border:1px solid rgba(255,255,255,.14);font-size:13px;color:var(--th);max-width:min(520px,90vw);text-align:center}
@@ -138,14 +138,6 @@ body:has(#pl.on) #hud{background:none}
 #hclose{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0}
 #hdot{position:fixed;left:0;top:0;width:calc(34*var(--u));height:calc(34*var(--u));margin:calc(-17*var(--u)) 0 0 calc(-17*var(--u));border:1.5px solid rgba(166,200,180,.95);border-radius:50%;pointer-events:none;z-index:40;transition:background .15s}
 #hdot.on{background:rgba(166,200,180,.38)}
-
-/* ayah text, only for the events that have no recitation yet */
-#au{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 calc(72*var(--u)) calc(78*var(--u) + 44px);background:linear-gradient(transparent 44%,rgba(8,11,13,.86) 70%,#080B0D)}
-#au>*{width:100%;margin:0 auto}
-#au .ar{--c:#E4E6E4;font:calc(36*var(--u))/2 Amiri,serif;direction:rtl;text-align:center;white-space:nowrap;max-width:calc(1300*var(--u))}
-#au .ar .ayn{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;padding:0 .2em;margin-inline-start:.35em;border:1px solid #5A5F5D;border-radius:999px;color:var(--t1);font-size:.55em;font-weight:400;vertical-align:middle;line-height:1}
-#au .tr{--c:#BFC4C1;font-size:max(14px,calc(17*var(--u)));text-align:center;line-height:1.6;margin-top:calc(4*var(--u));max-width:max(580px,calc(860*var(--u)))}
-#noT{font-size:max(11px,calc(12*var(--u)));margin-top:12px;text-align:center}
 
 /* ending */
 #end .el{position:fixed;transform:translate(-50%,0);--c:var(--t1);line-height:1.25;font-size:max(12px,calc(14*var(--u)));white-space:nowrap;opacity:0;transition:opacity 1.6s ease}
@@ -196,12 +188,6 @@ body:has(#pl.on) #views{display:none}
 #lk{top:calc(var(--top) + 48px);width:100%;padding:12px 24px 26px}
 #toast{bottom:90px}
 #hpanel{right:var(--pad);bottom:calc(var(--bot) + 62px);width:168px}
-#au{padding:0 var(--pad) calc(var(--bot) + 62px);background:linear-gradient(transparent 38%,rgba(8,11,13,.88) 54%,#080B0D)}
-#au>*{max-width:560px}
-#au .ar,#au .tr{white-space:normal;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;pointer-events:none;touch-action:pan-y;flex:none}
-#au.on .ar,#au.on .tr{pointer-events:auto}
-#au .ar{font-size:25px;line-height:1.9;max-height:min(214px,28vh)}
-#au .tr{margin:8px auto 0;max-height:min(140px,18vh)}
 #end .fin{bottom:var(--bot)}#end .ln{font-size:min(22px,5.9vw)}
 }
 @media(max-width:700px){#list .grid{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}}
@@ -214,9 +200,6 @@ body:has(#pl.on) #views{display:none}
 #card{right:auto;width:250px;gap:8px}#cn{font-size:21px}#enter,#toYusuf{height:40px}
 #pl .ttl{top:calc(var(--top) + 4px)}#pn{font-size:23px}#pd{display:none}
 #lk{padding-top:4px;top:calc(var(--top) + 44px)}
-#au{background:linear-gradient(transparent 20%,rgba(8,11,13,.88) 48%,#080B0D)}
-#au>*{max-width:680px}#st{--lo:calc(var(--bot) + 30px)}
-#au .ar{font-size:22px;line-height:1.8;max-height:104px}#au .tr{margin-top:0;max-height:66px}#noT{margin-top:4px}
 #end .ln{font-size:19px;max-width:none}#end .fin{gap:6px;bottom:var(--bot)}#end .acts{margin-top:4px}
 }
 </style>
@@ -265,15 +248,9 @@ body:has(#pl.on) #views{display:none}
   <div class="top"><div class="grp"><button class="btn" id="sBack"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg>Orqaga</button><button class="btn sq" id="sHome" title="Asosiy oynaga qaytish" aria-label="Asosiy oynaga qaytish"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button></div><span class="tx mo" id="sPill">YUSUF 12:4</span><button class="btn sq" id="handB" title="Qo‘l bilan boshqarish" aria-label="Qo‘l bilan boshqarish" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button></div>
   <div id="lk" aria-live="polite"><p class="hd tx" id="lkT"></p><span class="tx mo" id="lkS"></span></div>
   <p class="drg tx">Sahnani aylantirish uchun torting</p>
-  <div class="bot"><button class="btn" id="prev" aria-label="Oldingi voqea"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg><span class="nt">Oldingi voqea</span></button><div class="mid"><button class="btn" id="play" aria-label="Tilovatni tinglash"><svg class="i pl" aria-hidden="true"><use href="#i-play"/></svg><svg class="i pa" aria-hidden="true"><use href="#i-stop"/></svg><span class="wv" id="wv"></span></button><button class="btn" id="read" aria-expanded="false">Oyatni o‘qish</button></div><button class="btn" id="next" aria-label="Keyingi voqea"></button></div>
+  <div class="bot"><button class="btn" id="prev" aria-label="Oldingi voqea"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg><span class="nt">Oldingi voqea</span></button><div class="mid"><button class="btn" id="play" aria-label="Audioni tinglash"><svg class="i pl" aria-hidden="true"><use href="#i-play"/></svg><svg class="i pa" aria-hidden="true"><use href="#i-stop"/></svg><span class="wv" id="wv"></span></button></div><button class="btn" id="next" aria-label="Keyingi voqea"></button></div>
 </section>
 <div id="toast" hidden></div>
-
-<section id="au" class="layer">
-  <div class="ar tx" id="arT"></div>
-  <p class="tr tx" id="trT"></p>
-  <span class="tx mo" id="noT">Tilovati hali qo‘shilmagan</span>
-</section>
 
 <section id="end" class="layer">
   <div id="elabels" aria-hidden="true"></div>
@@ -305,24 +282,24 @@ const QA=[
  ['Qur’onda nomi kelgan nechta payg‘ambarni bilasiz?','25 ta: Odam (a.s.)dan Muhammad <bdi>ﷺ</bdi> gacha.','Manba: siyrat.uz, «Qur’onda zikri kelgan payg‘ambarlar»'],
  ['Ularning hayoti bizga nimani o‘rgatadi?','Sabr va matonatni, go‘zal xulqni. Ular «barcha basharga yaxshi o‘rnakdir».','Ahqof 46:35<br>Manba: siyrat.uz, «Payg‘ambarlar ma’sumdirlar», «Ulul azm payg‘ambarlar»']];
 const EV=[
- {id:'tush',t:'Tush',ref:'12:4',h:'Tush: o‘n bir yulduz, quyosh va oy',f:'Yusuf (a.s.) otasi Ya’qub (a.s.)ga tushida o‘n bir yulduz, quyosh va oyning unga sajda qilayotganini ko‘rganini aytdi.',ar:"إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَٰجِدِينَ",uz:"Yusuf otasiga: «Ey otajonim, men o‘n bitta yulduzni ham quyosh va oyni ko‘rdim, ularning menga sajda qilayotganlarini ko‘rdim», deganini esla.",n:"٤",au:'audio/12-4.mp3'},
- {id:'bori',t:'Ota xavotiri',ref:'12:13',h:'Otaning xavotiri',f:'Ya’qub (a.s.) o‘g‘lini uzoqqa yuborishdan xavotir oldi: uni bo‘ri yeb ketishidan qo‘rqdi.',ar:"قَالَ إِنِّى لَيَحْزُنُنِىٓ أَن تَذْهَبُوا۟ بِهِۦ وَأَخَافُ أَن يَأْكُلَهُ ٱلذِّئْبُ وَأَنتُمْ عَنْهُ غَٰفِلُونَ",uz:"U: «Uni olib ketishingiz meni xafa qiladir. Siz undan g‘ofil qolsangiz, uni bo‘ri yeb ketishidan qo‘rqaman», dedi.",n:"١٣"},
- {id:'quduq',t:'Quduq',ref:'12:15',h:'Quduq',f:'Akalari uni quduq tubiga tashlashga kelishdilar. Alloh esa unga vahiy yubordi.',ar:"فَلَمَّا ذَهَبُوا۟ بِهِۦ وَأَجْمَعُوٓا۟ أَن يَجْعَلُوهُ فِى غَيَٰبَتِ ٱلْجُبِّ وَأَوْحَيْنَآ إِلَيْهِ لَتُنَبِّئَنَّهُم بِأَمْرِهِمْ هَٰذَا وَهُمْ لَا يَشْعُرُونَ",uz:"Uni olib ketib, quduq qa’riga tashlashga qaror qilganlarida, biz unga: «Sen, albatta, ularga bu qilmishlarining xabarini berasan, o‘shanda ular seni sezmaslar ham», deb vahiy qildik.",n:"١٥",au:'audio/12-15.mp3'},
- {id:'qon',t:'Qonli ko‘ylak',ref:'12:18',h:'Yolg‘on qonga bo‘yalgan ko‘ylak',f:'Akalari ko‘ylagini yolg‘on qon bilan olib kelishdi. Ya’qub (a.s.) chiroyli sabrni tanladi.',ar:"وَجَآءُو عَلَىٰ قَمِيصِهِۦ بِدَمٍ كَذِبٍ قَالَ بَلْ سَوَّلَتْ لَكُمْ أَنفُسُكُمْ أَمْرًا فَصَبْرٌ جَمِيلٌ وَٱللَّهُ ٱلْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",uz:"Va uning yolg‘on qonga bo‘yalgan ko‘ylagini keltirdilar. U: «Yo‘q! Sizga havoi nafsingiz biror ishni ziynatlab ko‘rsatibdi. Endi chiroyli sabr (dan boshqa choram yo‘q). Siz vasf qilayotgan narsada yordam so‘raladigan zot yolg‘iz Allohning O‘zi», dedi.",n:"١٨",au:'audio/12-18.mp3'},
- {id:'karvon',t:'Karvon',ref:'12:19',h:'Quduq yonidagi karvon',f:'Yo‘lovchilarning suvchisi chelagini quduqqa tashladi va uni topib oldi.',ar:"وَجَآءَتْ سَيَّارَةٌ فَأَرْسَلُوا۟ وَارِدَهُمْ فَأَدْلَىٰ دَلْوَهُۥ قَالَ يَٰبُشْرَىٰ هَٰذَا غُلَٰمٌ وَأَسَرُّوهُ بِضَٰعَةً وَٱللَّهُ عَلِيمٌ بِمَا يَعْمَلُونَ",uz:"Va yo‘lovchilar kelib (quduqqa) suvchilarini yubordilar. Bas, u chelagini tashladi va: «Suyunchi beringlar! Bu bola-ku!», dedi. Uni tijorat moli sifatida yashirib qo‘ydilar. Zotan, Alloh ularning nima qilayotganlarini bilguvchi zotdir",n:"١٩"},
- {id:'baho',t:'Arzon baho',ref:'12:20',h:'Sanoqli dirhamlar',f:'Uni arzon bahoga, sanoqli dirhamlarga sotishdi.',ar:"وَشَرَوْهُ بِثَمَنٍ بَخْسٍ دَرَٰهِمَ مَعْدُودَةٍ وَكَانُوا۟ فِيهِ مِنَ ٱلزَّٰهِدِينَ",uz:"Va uni arzon bahoga, sanoqli dirhamlarga sotdilar. Ular unga qiziqmagan edilar.",n:"٢٠"},
- {id:'eshik',t:'Yopiq eshiklar',ref:'12:23',h:'Yopiq eshiklar',f:'Eshiklar berkitildi. Yusuf (a.s.) Allohdan panoh so‘radi.',ar:"وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ وَغَلَّقَتِ ٱلْأَبْوَٰبَ وَقَالَتْ هَيْتَ لَكَ قَالَ مَعَاذَ ٱللَّهِ إِنَّهُۥ رَبِّىٓ أَحْسَنَ مَثْوَاىَ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّٰلِمُونَ",uz:"U uyida bo‘lgan ayol undan nafsini xohladi. Eshiklarni berkitib: «Bu yoqqa kel!» dedi. U: «Alloh saqlasin! Axir, u joyimni yaxshilab bergan xo‘jam-ku! Albatta, zolimlar najot topmaslar», dedi.",n:"٢٣"},
- {id:'yirtiq',t:'Yirtilgan ko‘ylak',ref:'12:25',h:'Orqadan yirtilgan ko‘ylak',f:'Yusuf (a.s.) eshik tomon qochdi, ko‘ylagi esa orqasidan yirtildi.',ar:"وَٱسْتَبَقَا ٱلْبَابَ وَقَدَّتْ قَمِيصَهُۥ مِن دُبُرٍ وَأَلْفَيَا سَيِّدَهَا لَدَا ٱلْبَابِ قَالَتْ مَا جَزَآءُ مَنْ أَرَادَ بِأَهْلِكَ سُوٓءًا إِلَّآ أَن يُسْجَنَ أَوْ عَذَابٌ أَلِيمٌ",uz:"Ikkovlari eshik tomon chopishdi. Xotin uning ko‘ylagini orqasidan yulib oldi. Eshik oldida u(xotin)ning xo‘jayiniga duch kelishdi. U (xotin): «Sening ahlingga yomonlik xohlaganning jazosi faqatgina qamalmoq yoki alamli azobdir», dedi.",n:"٢٥",au:'audio/12-25.mp3'},
- {id:'zindon',t:'Zindon',ref:'12:36',h:'Zindondagi ikki tush',f:'Zindonda ikki yigit unga tushlarini aytib, ta’birini so‘radilar.',ar:"وَدَخَلَ مَعَهُ ٱلسِّجْنَ فَتَيَانِ قَالَ أَحَدُهُمَآ إِنِّىٓ أَرَىٰنِىٓ أَعْصِرُ خَمْرًا وَقَالَ ٱلْءَاخَرُ إِنِّىٓ أَرَىٰنِىٓ أَحْمِلُ فَوْقَ رَأْسِى خُبْزًا تَأْكُلُ ٱلطَّيْرُ مِنْهُ نَبِّئْنَا بِتَأْوِيلِهِۦٓ إِنَّا نَرَىٰكَ مِنَ ٱلْمُحْسِنِينَ",uz:"U bilan qamoqqa ikkita yigit ham kirdi. Ulardan biri: «Men tushimda, sharob tayyorlab yuribman», dedi. Boshqasi esa: «Men boshimda non ko‘tarib yuribman, qush undan yemoqda», dedi. «Bizga buning ta’birini xabar qil. Biz seni, shubhasiz, yaxshi amal qilguvchilardan, deb bilmoqdamiz»",n:"٣٦",au:'audio/12-36.mp3'},
- {id:'yillar',t:'Unutilgan yillar',ref:'12:42',h:'Zindondagi yillar',f:'Ozod bo‘lgan yigit uni eslatishni unutdi. Yusuf (a.s.) zindonda bir necha yil qoldi.',ar:"وَقَالَ لِلَّذِى ظَنَّ أَنَّهُۥ نَاجٍ مِّنْهُمَا ٱذْكُرْنِى عِندَ رَبِّكَ فَأَنسَىٰهُ ٱلشَّيْطَٰنُ ذِكْرَ رَبِّهِۦ فَلَبِثَ فِى ٱلسِّجْنِ بِضْعَ سِنِينَ",uz:"Va u o‘zi ikkovlaridan najot topguvchi deb bilgan shaxsga: «Xo‘jang huzurida meni esga ol», dedi. Shayton unga xo‘jasiga eslatishni unuttirdi. Bas, u qamoqda bir necha yil qoldi.",n:"٤٢"},
- {id:'podshoh',t:'Podshohning tushi',ref:'12:43',h:'Podshohning tushi',f:'Podshoh yettita semiz sigirni yettita oriq sigir yeyayotganini, yettita yashil va yettita quruq boshoqni ko‘rdi.',ar:"وَقَالَ ٱلْمَلِكُ إِنِّىٓ أَرَىٰ سَبْعَ بَقَرَٰتٍ سِمَانٍ يَأْكُلُهُنَّ سَبْعٌ عِجَافٌ وَسَبْعَ سُنۢبُلَٰتٍ خُضْرٍ وَأُخَرَ يَابِسَٰتٍ يَٰٓأَيُّهَا ٱلْمَلَأُ أَفْتُونِى فِى رُءْيَٰىَ إِن كُنتُمْ لِلرُّءْيَا تَعْبُرُونَ",uz:"Podshoh: «Men tushimda yettita semiz sigirni yettita oriq sigir yeyayotganini va yettita yashil boshoqni va shuncha qurug‘ini ko‘rmoqdaman. Ey a’yonlar, agar tush ta’birini qiladigan bo‘lsangiz, menga tushimning fatvosini bering», dedi.",n:"٤٣",au:'audio/12-43.mp3'},
- {id:'hosil',t:'Yetti yil hosil',ref:'12:47',h:'Yetti yillik hosil',f:'Yusuf (a.s.) tushning ta’birini aytdi: yetti yil ekin ekiladi, hosil boshog‘ida saqlanadi.',ar:"قَالَ تَزْرَعُونَ سَبْعَ سِنِينَ دَأَبًا فَمَا حَصَدتُّمْ فَذَرُوهُ فِى سُنۢبُلِهِۦٓ إِلَّا قَلِيلًا مِّمَّا تَأْكُلُونَ",uz:"U: «Ketma-ket yetti yil ziroat qilasizlar. Yig‘ishtirib olgan hosilingizni boshog‘ida qoldiring. Magar ozgina yeydiganingizni (qoldirmang).",n:"٤٧"},
- {id:'akalar',t:'Akalar Misrda',ref:'12:58',h:'Akalarning kelishi',f:'Akalari uning huzuriga kirishdi. U ularni tanidi, ular esa uni tanishmadi.',ar:"وَجَآءَ إِخْوَةُ يُوسُفَ فَدَخَلُوا۟ عَلَيْهِ فَعَرَفَهُمْ وَهُمْ لَهُۥ مُنكِرُونَ",uz:"Yusufning og‘a-inilari keldilar va uning huzuriga kirdilar. Bas, u ularni tanidi. Ular esa, uni tanimadilar.",n:"٥٨"},
- {id:'idish',t:'Podshohning idishi',ref:'12:72',h:'Podshohning idishi',f:'Podshohning yo‘qolgan idishi qidirildi.',ar:"قَالُوا۟ نَفْقِدُ صُوَاعَ ٱلْمَلِكِ وَلِمَن جَآءَ بِهِۦ حِمْلُ بَعِيرٍ وَأَنَا۠ بِهِۦ زَعِيمٌ",uz:"Ular: «Podshohning idishini yo‘qotdik. Uni keltirgan kishiga bir tuya yuk. Men unga kafilman», dedi.",n:"٧٢"},
- {id:'soginch',t:'Ota sog‘inchi',ref:'12:84',h:'Otaning sog‘inchi',f:'Ya’qub (a.s.)ning ko‘zlariga oq tushdi. U dardini ichiga yutdi.',ar:"وَتَوَلَّىٰ عَنْهُمْ وَقَالَ يَٰٓأَسَفَىٰ عَلَىٰ يُوسُفَ وَٱبْيَضَّتْ عَيْنَاهُ مِنَ ٱلْحُزْنِ فَهُوَ كَظِيمٌ",uz:"Va ulardan yuz o‘girdi hamda: «Oh, Yusuf!!!» deb ko‘zlariga oq tushdi. Bas, u dardini yutuvchidir",n:"٨٤"},
- {id:'kechirim',t:'Kechirim',ref:'12:92',h:'Bugun ayblash yo‘q',f:'Yusuf (a.s.) akalarini kechirdi.',ar:"قَالَ لَا تَثْرِيبَ عَلَيْكُمُ ٱلْيَوْمَ يَغْفِرُ ٱللَّهُ لَكُمْ وَهُوَ أَرْحَمُ ٱلرَّٰحِمِينَ",uz:"U: «Bugungi kunda sizlarni ayblash yo‘q. Sizlarni Alloh mag‘firat qilgay. U rahm qilguvchilarning rahmlirog‘idir.",n:"٩٢"},
- {id:'koz',t:'Ko‘zning ochilishi',ref:'12:96',h:'Ko‘ylak va ko‘zning ochilishi',f:'Xushxabarchi ko‘ylakni Ya’qub (a.s.)ning yuziga tashladi va uning ko‘zlari ochildi.',ar:"فَلَمَّآ أَن جَآءَ ٱلْبَشِيرُ أَلْقَىٰهُ عَلَىٰ وَجْهِهِۦ فَٱرْتَدَّ بَصِيرًا قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّىٓ أَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",uz:"Xushxabarchi kelgan chog‘ida u(ko‘ylak) ni uning yuziga tashlaganida, yana ko‘radigan bo‘ldi. U: «Sizlarga men, Allohdan sizlar bilmaydigan narsani bilaman, demaganmidim?!» dedi",n:"٩٦",au:'audio/12-96.mp3'},
- {id:'royob',t:'Tushning ro‘yobi',ref:'12:100',h:'Tushning ro‘yobga chiqishi',f:'«Bu avvalgi tushimning ta’biridir. Robbim uni haqiqatga aylantirdi.» Alloh xohlagan narsasiga latifdir.',ar:"وَرَفَعَ أَبَوَيْهِ عَلَى ٱلْعَرْشِ وَخَرُّوا۟ لَهُۥ سُجَّدًا وَقَالَ يَٰٓأَبَتِ هَٰذَا تَأْوِيلُ رُءْيَٰىَ مِن قَبْلُ قَدْ جَعَلَهَا رَبِّى حَقًّا وَقَدْ أَحْسَنَ بِىٓ إِذْ أَخْرَجَنِى مِنَ ٱلسِّجْنِ وَجَآءَ بِكُم مِّنَ ٱلْبَدْوِ مِنۢ بَعْدِ أَن نَّزَغَ ٱلشَّيْطَٰنُ بَيْنِى وَبَيْنَ إِخْوَتِىٓ إِنَّ رَبِّى لَطِيفٌ لِّمَا يَشَآءُ إِنَّهُۥ هُوَ ٱلْعَلِيمُ ٱلْحَكِيمُ",uz:"Va ota-onasini taxtga ko‘tardi. Ular unga sajda qilib yiqildilar. U: «Ey otajon, bu avval ko‘rgan tushimning ta’biridir, Robbim uni haqqa aylantirdi. Darhaqiqat, U menga yaxshilik qildi. Meni qamoqdan chiqardi. Shayton men bilan akalarimning orasini buzgandan so‘ng, sizlarni biyobondan olib keldi. Albatta, Robbim nimani xohlasa, o‘shanga latifdir. Albatta, Uning O‘zi bilguvchi va hikmatli zotdir.",n:"١٠٠",au:'audio/12-100.mp3'}];
+ {id:'tush',t:'Tush',ref:'12:4',au:'audio/uz-12-4.mp3',h:'Tush: o‘n bir yulduz, quyosh va oy',f:'Yusuf (a.s.) otasi Ya’qub (a.s.)ga tushida o‘n bir yulduz, quyosh va oyning unga sajda qilayotganini ko‘rganini aytdi.',ar:"إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَٰجِدِينَ",uz:"Yusuf otasiga: «Ey otajonim, men o‘n bitta yulduzni ham quyosh va oyni ko‘rdim, ularning menga sajda qilayotganlarini ko‘rdim», deganini esla.",n:"٤"},
+ {id:'bori',t:'Ota xavotiri',ref:'12:13',au:'audio/uz-12-13.mp3',h:'Otaning xavotiri',f:'Ya’qub (a.s.) o‘g‘lini uzoqqa yuborishdan xavotir oldi: uni bo‘ri yeb ketishidan qo‘rqdi.',ar:"قَالَ إِنِّى لَيَحْزُنُنِىٓ أَن تَذْهَبُوا۟ بِهِۦ وَأَخَافُ أَن يَأْكُلَهُ ٱلذِّئْبُ وَأَنتُمْ عَنْهُ غَٰفِلُونَ",uz:"U: «Uni olib ketishingiz meni xafa qiladir. Siz undan g‘ofil qolsangiz, uni bo‘ri yeb ketishidan qo‘rqaman», dedi.",n:"١٣"},
+ {id:'quduq',t:'Quduq',ref:'12:15',au:'audio/uz-12-15.mp3',h:'Quduq',f:'Akalari uni quduq tubiga tashlashga kelishdilar. Alloh esa unga vahiy yubordi.',ar:"فَلَمَّا ذَهَبُوا۟ بِهِۦ وَأَجْمَعُوٓا۟ أَن يَجْعَلُوهُ فِى غَيَٰبَتِ ٱلْجُبِّ وَأَوْحَيْنَآ إِلَيْهِ لَتُنَبِّئَنَّهُم بِأَمْرِهِمْ هَٰذَا وَهُمْ لَا يَشْعُرُونَ",uz:"Uni olib ketib, quduq qa’riga tashlashga qaror qilganlarida, biz unga: «Sen, albatta, ularga bu qilmishlarining xabarini berasan, o‘shanda ular seni sezmaslar ham», deb vahiy qildik.",n:"١٥"},
+ {id:'qon',t:'Qonli ko‘ylak',ref:'12:18',au:'audio/uz-12-18.mp3',h:'Yolg‘on qonga bo‘yalgan ko‘ylak',f:'Akalari ko‘ylagini yolg‘on qon bilan olib kelishdi. Ya’qub (a.s.) chiroyli sabrni tanladi.',ar:"وَجَآءُو عَلَىٰ قَمِيصِهِۦ بِدَمٍ كَذِبٍ قَالَ بَلْ سَوَّلَتْ لَكُمْ أَنفُسُكُمْ أَمْرًا فَصَبْرٌ جَمِيلٌ وَٱللَّهُ ٱلْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",uz:"Va uning yolg‘on qonga bo‘yalgan ko‘ylagini keltirdilar. U: «Yo‘q! Sizga havoi nafsingiz biror ishni ziynatlab ko‘rsatibdi. Endi chiroyli sabr (dan boshqa choram yo‘q). Siz vasf qilayotgan narsada yordam so‘raladigan zot yolg‘iz Allohning O‘zi», dedi.",n:"١٨"},
+ {id:'karvon',t:'Karvon',ref:'12:19',au:'audio/uz-12-19.mp3',h:'Quduq yonidagi karvon',f:'Yo‘lovchilarning suvchisi chelagini quduqqa tashladi va uni topib oldi.',ar:"وَجَآءَتْ سَيَّارَةٌ فَأَرْسَلُوا۟ وَارِدَهُمْ فَأَدْلَىٰ دَلْوَهُۥ قَالَ يَٰبُشْرَىٰ هَٰذَا غُلَٰمٌ وَأَسَرُّوهُ بِضَٰعَةً وَٱللَّهُ عَلِيمٌ بِمَا يَعْمَلُونَ",uz:"Va yo‘lovchilar kelib (quduqqa) suvchilarini yubordilar. Bas, u chelagini tashladi va: «Suyunchi beringlar! Bu bola-ku!», dedi. Uni tijorat moli sifatida yashirib qo‘ydilar. Zotan, Alloh ularning nima qilayotganlarini bilguvchi zotdir",n:"١٩"},
+ {id:'baho',t:'Arzon baho',ref:'12:20',au:'audio/uz-12-20.mp3',h:'Sanoqli dirhamlar',f:'Uni arzon bahoga, sanoqli dirhamlarga sotishdi.',ar:"وَشَرَوْهُ بِثَمَنٍ بَخْسٍ دَرَٰهِمَ مَعْدُودَةٍ وَكَانُوا۟ فِيهِ مِنَ ٱلزَّٰهِدِينَ",uz:"Va uni arzon bahoga, sanoqli dirhamlarga sotdilar. Ular unga qiziqmagan edilar.",n:"٢٠"},
+ {id:'eshik',t:'Yopiq eshiklar',ref:'12:23',au:'audio/uz-12-23.mp3',h:'Yopiq eshiklar',f:'Eshiklar berkitildi. Yusuf (a.s.) Allohdan panoh so‘radi.',ar:"وَرَٰوَدَتْهُ ٱلَّتِى هُوَ فِى بَيْتِهَا عَن نَّفْسِهِۦ وَغَلَّقَتِ ٱلْأَبْوَٰبَ وَقَالَتْ هَيْتَ لَكَ قَالَ مَعَاذَ ٱللَّهِ إِنَّهُۥ رَبِّىٓ أَحْسَنَ مَثْوَاىَ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّٰلِمُونَ",uz:"U uyida bo‘lgan ayol undan nafsini xohladi. Eshiklarni berkitib: «Bu yoqqa kel!» dedi. U: «Alloh saqlasin! Axir, u joyimni yaxshilab bergan xo‘jam-ku! Albatta, zolimlar najot topmaslar», dedi.",n:"٢٣"},
+ {id:'yirtiq',t:'Yirtilgan ko‘ylak',ref:'12:25',au:'audio/uz-12-25.mp3',h:'Orqadan yirtilgan ko‘ylak',f:'Yusuf (a.s.) eshik tomon qochdi, ko‘ylagi esa orqasidan yirtildi.',ar:"وَٱسْتَبَقَا ٱلْبَابَ وَقَدَّتْ قَمِيصَهُۥ مِن دُبُرٍ وَأَلْفَيَا سَيِّدَهَا لَدَا ٱلْبَابِ قَالَتْ مَا جَزَآءُ مَنْ أَرَادَ بِأَهْلِكَ سُوٓءًا إِلَّآ أَن يُسْجَنَ أَوْ عَذَابٌ أَلِيمٌ",uz:"Ikkovlari eshik tomon chopishdi. Xotin uning ko‘ylagini orqasidan yulib oldi. Eshik oldida u(xotin)ning xo‘jayiniga duch kelishdi. U (xotin): «Sening ahlingga yomonlik xohlaganning jazosi faqatgina qamalmoq yoki alamli azobdir», dedi.",n:"٢٥"},
+ {id:'zindon',t:'Zindon',ref:'12:36',au:'audio/uz-12-36.mp3',h:'Zindondagi ikki tush',f:'Zindonda ikki yigit unga tushlarini aytib, ta’birini so‘radilar.',ar:"وَدَخَلَ مَعَهُ ٱلسِّجْنَ فَتَيَانِ قَالَ أَحَدُهُمَآ إِنِّىٓ أَرَىٰنِىٓ أَعْصِرُ خَمْرًا وَقَالَ ٱلْءَاخَرُ إِنِّىٓ أَرَىٰنِىٓ أَحْمِلُ فَوْقَ رَأْسِى خُبْزًا تَأْكُلُ ٱلطَّيْرُ مِنْهُ نَبِّئْنَا بِتَأْوِيلِهِۦٓ إِنَّا نَرَىٰكَ مِنَ ٱلْمُحْسِنِينَ",uz:"U bilan qamoqqa ikkita yigit ham kirdi. Ulardan biri: «Men tushimda, sharob tayyorlab yuribman», dedi. Boshqasi esa: «Men boshimda non ko‘tarib yuribman, qush undan yemoqda», dedi. «Bizga buning ta’birini xabar qil. Biz seni, shubhasiz, yaxshi amal qilguvchilardan, deb bilmoqdamiz»",n:"٣٦"},
+ {id:'yillar',t:'Unutilgan yillar',ref:'12:42',au:'audio/uz-12-42.mp3',h:'Zindondagi yillar',f:'Ozod bo‘lgan yigit uni eslatishni unutdi. Yusuf (a.s.) zindonda bir necha yil qoldi.',ar:"وَقَالَ لِلَّذِى ظَنَّ أَنَّهُۥ نَاجٍ مِّنْهُمَا ٱذْكُرْنِى عِندَ رَبِّكَ فَأَنسَىٰهُ ٱلشَّيْطَٰنُ ذِكْرَ رَبِّهِۦ فَلَبِثَ فِى ٱلسِّجْنِ بِضْعَ سِنِينَ",uz:"Va u o‘zi ikkovlaridan najot topguvchi deb bilgan shaxsga: «Xo‘jang huzurida meni esga ol», dedi. Shayton unga xo‘jasiga eslatishni unuttirdi. Bas, u qamoqda bir necha yil qoldi.",n:"٤٢"},
+ {id:'podshoh',t:'Podshohning tushi',ref:'12:43',au:'audio/uz-12-43.mp3',h:'Podshohning tushi',f:'Podshoh yettita semiz sigirni yettita oriq sigir yeyayotganini, yettita yashil va yettita quruq boshoqni ko‘rdi.',ar:"وَقَالَ ٱلْمَلِكُ إِنِّىٓ أَرَىٰ سَبْعَ بَقَرَٰتٍ سِمَانٍ يَأْكُلُهُنَّ سَبْعٌ عِجَافٌ وَسَبْعَ سُنۢبُلَٰتٍ خُضْرٍ وَأُخَرَ يَابِسَٰتٍ يَٰٓأَيُّهَا ٱلْمَلَأُ أَفْتُونِى فِى رُءْيَٰىَ إِن كُنتُمْ لِلرُّءْيَا تَعْبُرُونَ",uz:"Podshoh: «Men tushimda yettita semiz sigirni yettita oriq sigir yeyayotganini va yettita yashil boshoqni va shuncha qurug‘ini ko‘rmoqdaman. Ey a’yonlar, agar tush ta’birini qiladigan bo‘lsangiz, menga tushimning fatvosini bering», dedi.",n:"٤٣"},
+ {id:'hosil',t:'Yetti yil hosil',ref:'12:47',au:'audio/uz-12-47.mp3',h:'Yetti yillik hosil',f:'Yusuf (a.s.) tushning ta’birini aytdi: yetti yil ekin ekiladi, hosil boshog‘ida saqlanadi.',ar:"قَالَ تَزْرَعُونَ سَبْعَ سِنِينَ دَأَبًا فَمَا حَصَدتُّمْ فَذَرُوهُ فِى سُنۢبُلِهِۦٓ إِلَّا قَلِيلًا مِّمَّا تَأْكُلُونَ",uz:"U: «Ketma-ket yetti yil ziroat qilasizlar. Yig‘ishtirib olgan hosilingizni boshog‘ida qoldiring. Magar ozgina yeydiganingizni (qoldirmang).",n:"٤٧"},
+ {id:'akalar',t:'Akalar Misrda',ref:'12:58',au:'audio/uz-12-58.mp3',h:'Akalarning kelishi',f:'Akalari uning huzuriga kirishdi. U ularni tanidi, ular esa uni tanishmadi.',ar:"وَجَآءَ إِخْوَةُ يُوسُفَ فَدَخَلُوا۟ عَلَيْهِ فَعَرَفَهُمْ وَهُمْ لَهُۥ مُنكِرُونَ",uz:"Yusufning og‘a-inilari keldilar va uning huzuriga kirdilar. Bas, u ularni tanidi. Ular esa, uni tanimadilar.",n:"٥٨"},
+ {id:'idish',t:'Podshohning idishi',ref:'12:72',au:'audio/uz-12-72.mp3',h:'Podshohning idishi',f:'Podshohning yo‘qolgan idishi qidirildi.',ar:"قَالُوا۟ نَفْقِدُ صُوَاعَ ٱلْمَلِكِ وَلِمَن جَآءَ بِهِۦ حِمْلُ بَعِيرٍ وَأَنَا۠ بِهِۦ زَعِيمٌ",uz:"Ular: «Podshohning idishini yo‘qotdik. Uni keltirgan kishiga bir tuya yuk. Men unga kafilman», dedi.",n:"٧٢"},
+ {id:'soginch',t:'Ota sog‘inchi',ref:'12:84',au:'audio/uz-12-84.mp3',h:'Otaning sog‘inchi',f:'Ya’qub (a.s.)ning ko‘zlariga oq tushdi. U dardini ichiga yutdi.',ar:"وَتَوَلَّىٰ عَنْهُمْ وَقَالَ يَٰٓأَسَفَىٰ عَلَىٰ يُوسُفَ وَٱبْيَضَّتْ عَيْنَاهُ مِنَ ٱلْحُزْنِ فَهُوَ كَظِيمٌ",uz:"Va ulardan yuz o‘girdi hamda: «Oh, Yusuf!!!» deb ko‘zlariga oq tushdi. Bas, u dardini yutuvchidir",n:"٨٤"},
+ {id:'kechirim',t:'Kechirim',ref:'12:92',au:'audio/uz-12-92.mp3',h:'Bugun ayblash yo‘q',f:'Yusuf (a.s.) akalarini kechirdi.',ar:"قَالَ لَا تَثْرِيبَ عَلَيْكُمُ ٱلْيَوْمَ يَغْفِرُ ٱللَّهُ لَكُمْ وَهُوَ أَرْحَمُ ٱلرَّٰحِمِينَ",uz:"U: «Bugungi kunda sizlarni ayblash yo‘q. Sizlarni Alloh mag‘firat qilgay. U rahm qilguvchilarning rahmlirog‘idir.",n:"٩٢"},
+ {id:'koz',t:'Ko‘zning ochilishi',ref:'12:96',au:'audio/uz-12-96.mp3',h:'Ko‘ylak va ko‘zning ochilishi',f:'Xushxabarchi ko‘ylakni Ya’qub (a.s.)ning yuziga tashladi va uning ko‘zlari ochildi.',ar:"فَلَمَّآ أَن جَآءَ ٱلْبَشِيرُ أَلْقَىٰهُ عَلَىٰ وَجْهِهِۦ فَٱرْتَدَّ بَصِيرًا قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّىٓ أَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ",uz:"Xushxabarchi kelgan chog‘ida u(ko‘ylak) ni uning yuziga tashlaganida, yana ko‘radigan bo‘ldi. U: «Sizlarga men, Allohdan sizlar bilmaydigan narsani bilaman, demaganmidim?!» dedi",n:"٩٦"},
+ {id:'royob',t:'Tushning ro‘yobi',ref:'12:100',au:'audio/uz-12-100.mp3',h:'Tushning ro‘yobga chiqishi',f:'«Bu avvalgi tushimning ta’biridir. Robbim uni haqiqatga aylantirdi.» Alloh xohlagan narsasiga latifdir.',ar:"وَرَفَعَ أَبَوَيْهِ عَلَى ٱلْعَرْشِ وَخَرُّوا۟ لَهُۥ سُجَّدًا وَقَالَ يَٰٓأَبَتِ هَٰذَا تَأْوِيلُ رُءْيَٰىَ مِن قَبْلُ قَدْ جَعَلَهَا رَبِّى حَقًّا وَقَدْ أَحْسَنَ بِىٓ إِذْ أَخْرَجَنِى مِنَ ٱلسِّجْنِ وَجَآءَ بِكُم مِّنَ ٱلْبَدْوِ مِنۢ بَعْدِ أَن نَّزَغَ ٱلشَّيْطَٰنُ بَيْنِى وَبَيْنَ إِخْوَتِىٓ إِنَّ رَبِّى لَطِيفٌ لِّمَا يَشَآءُ إِنَّهُۥ هُوَ ٱلْعَلِيمُ ٱلْحَكِيمُ",uz:"Va ota-onasini taxtga ko‘tardi. Ular unga sajda qilib yiqildilar. U: «Ey otajon, bu avval ko‘rgan tushimning ta’biridir, Robbim uni haqqa aylantirdi. Darhaqiqat, U menga yaxshilik qildi. Meni qamoqdan chiqardi. Shayton men bilan akalarimning orasini buzgandan so‘ng, sizlarni biyobondan olib keldi. Albatta, Robbim nimani xohlasa, o‘shanga latifdir. Albatta, Uning O‘zi bilguvchi va hikmatli zotdir.",n:"١٠٠"}];
 
 /* ---------- three setup ---------- */
 const cv=$('c');
@@ -1037,8 +1014,6 @@ function xTick(dt){const id=state==='story'?EV[curMoon].id:null,want=XSC[id]&&!x
  const a=[0,1,2].map(i=>w.cam[i]-w.look[i]),R=Math.hypot(...a),yaw=Math.atan2(a[0],a[2])-sRot*.7,pit=Math.max(-.12,Math.min(.5,Math.asin(a[1]/R)+sPit));
  x.look.set(...w.look);x.cam.position.set(w.look[0]+Math.sin(yaw)*Math.cos(pit)*R,w.look[1]+Math.sin(pit)*R,w.look[2]+Math.cos(yaw)*Math.cos(pit)*R);x.cam.lookAt(x.look);
  P.assemble=RM?1:.35+.65*e;P.count=Math.min(x.count,XN[xLv]);P.size=x.size*Math.pow(x.meta/P.count,.36)*(tall?1.5:1);
- // as in lens3: room for the ayah on an upright screen
- x.m.view.zoom=1-.24*lift;if(lift)x.m.view.setViewOffset(W,H,0,H*.2*lift,W,H);else x.m.view.clearViewOffset();
  c.style.opacity=Math.min(1,e*1.4);x.m.render(x.m.motionCamera(x.cam,x.look,x.t),x.t,x.n++);}
 // the night sky over the open scenes
 const sky2=(n,al=1,lift=.16)=>{ptype=6;for(let i=0,m=F(n);i<m;i++){const a=rnd()*6.283,e=lift+Math.pow(rnd(),1.5)*1.1,r=330;const b=rnd();put(Math.cos(a)*Math.cos(e)*r,Math.sin(e)*r,Math.sin(a)*Math.cos(e)*r,b<.2?WARM:b<.4?SIL:IV,(b>.94?1:.16+rnd()*.4)*al);}ptype=0;};
@@ -1141,7 +1116,7 @@ function planetTick(dt){pClk+=dt;planetCam();tcP.sub(tcL).multiplyScalar(.76+.24
 /* ---------- state machine ---------- */
 let state='point',speed=2.2,sel=YUSUF,curMoon=0,clock=0,introDone=false;
 const camP=new THREE.Vector3(0,0,60),camL=new THREE.Vector3(0,0,0),tcP=camP.clone(),tcL=camL.clone();
-const layers={qa:$('qa'),gal:$('gal'),list:$('list'),pl:$('pl'),st:$('st'),au:$('au'),hint:$('hint'),end:$('end')};
+const layers={qa:$('qa'),gal:$('gal'),list:$('list'),pl:$('pl'),st:$('st'),hint:$('hint'),end:$('end')};
 const show=(...on)=>{for(const k in layers)layers[k].classList.toggle('on',on.includes(k));const inSt=on.includes('st');$('hud').classList.toggle('off',inSt);$('toGal').hidden=!on.includes('pl');$('views').classList.toggle('on',on.includes('gal')||on.includes('list')||on.includes('pl'));};
 let flowT=0,dofT=0,sizeT=1;
 const fly={key:null,t:0,T:1,side:0,bump:0,L:new THREE.Vector3(),o:null,v:null,vL:new THREE.Vector3(),pP:new THREE.Vector3(),pL:new THREE.Vector3(),dt:.016},flL=new THREE.Vector3();
@@ -1270,8 +1245,8 @@ let told=false;
 function openStory(m){curMoon=m;go('story',1.1);sRotT=0;sPitT=0;sVel=0;if(EV[m].id==='quduq'){tcP.set(0,-12,15);tcL.set(2,34,4);U.uFar.value=200;}else if(EV[m].id==='yirtiq'){placeScene();}else placeScene();
  {const s=SCN[EV[m].id];U.uFocusP.value.set(...(s?s.focus:[-19,-22,5.5]));setMist(s);}sayLink(m);if(m<EV.length-1)setTimeout(()=>{if(curMoon===m&&state==='story')getBake(EV[m+1].id);},2500);
  const fin=m===EV.length-1,nx=$('next');nx.innerHTML=`<span class="nt">${fin?'Qissa yakuni':'Keyingi voqea'}</span>`+ICO('r');nx.setAttribute('aria-label',fin?'Qissa yakuni':'Keyingi voqea');nx.classList.toggle('fin',fin);
- const e=EV[m];pill();$('play').hidden=!e.au;$('read').hidden=!!e.au;if(e.au)wave(e.au);
- const st=$('st');st.classList.remove('up','up2','aud');if(told)st.classList.add('known');told=true;show('st');requestAnimationFrame(()=>{st.classList.add('up');setTimeout(()=>st.classList.add('up2'),450);});stopAudio();}
+ const e=EV[m];pill();wave(e.au);
+ const st=$('st');st.classList.remove('up','up2');if(told)st.classList.add('known');told=true;show('st');requestAnimationFrame(()=>{st.classList.add('up');setTimeout(()=>st.classList.add('up2'),450);});stopAudio();}
 const step=d=>{if(d>0&&curMoon===EV.length-1)openEnding();else openStory((curMoon+d+EV.length)%EV.length);sand('o');};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('sBack').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');openPlanet(true);};
 $('sHome').onclick=()=>{stopAudio();$('st').classList.remove('up','up2');$('toGal').onclick();};
@@ -1283,31 +1258,18 @@ $('endAgain').onclick=()=>openStory(0);$('endGal').onclick=()=>$('toGal').onclic
 let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3600);};
 
 
-/* sound of a story: a wave drawn from the recitation itself, one button to play and stop, no text beside it */
+/* sound of a story: the ayah's meaning read in Uzbek; a wave drawn from that recording, one button to play and stop, no text beside it */
 let playing=false,curAudio=false;const aud=new Audio();aud.preload='auto';
 aud.addEventListener('play',()=>{playing=true;clearTimeout(endWait);syncIcon();});aud.addEventListener('pause',()=>{playing=false;syncIcon();});
 aud.addEventListener('ended',()=>{playing=false;syncIcon();$('next').classList.add('hot');if(state==='story'&&curAudio&&curMoon===EV.length-1){clearTimeout(endWait);endWait=setTimeout(openEnding,6000);}});
-// loudness of each recitation in 60 steps, base 36, measured from the files in audio/
-const PEAKS={"12-4":"euwzyqvsvsommkmmkkplnkfgjigfcea43xpjhhfifdb8nklnipktlllikif3","12-15":"aomsttqqpkjppqrttmminrnjicc4rztmspsplkmxpplhjljjjklgikhcbba2","12-18":"gmnnpkfiikkikigh4qnozoprnkllopagjmlllll7fgebedg7jonjmmjhb8a2","12-25":"hprpokjnnprtopqklijgfdb4kkokmnnnpmlmkpzvormmoq9pwmlhfjlkfdb3","12-36":"fkvplnlrnqrjlpie6glpokhlhjm99nuvtuoruzovqslpnjljfeikg8d89882","12-43":"mzmounkmmoniihih9knnmojlfmloml8ssqnhlfage4rqoqkplrqlmgrunjg4","12-96":"gllikrnlpomleekjopolkqonqliidnzvqopppdgigkohibvlggiohpnplji8","12-100":"oyzywlqnmljmljmjecdf4swtqjnmlmklmhokjghk5qswjmrloqu7optxnfi7"};
+// loudness of each recording in 60 steps, base 36, measured from the files in audio/
+const PEAKS={"uz-12-4":"azof445kxbmjpilaj97236crcb5556qqql7tahgc47qgjsj5musgmfgc9843","uz-12-13":"arkeib779aaomdmjga87kmhfcc98879beqvhiedfehfdh97yzlnvsfjeba85","uz-12-15":"4salei74rotsnpffki8ztla988qllb79mkdjagsiefcae9c8itdi9eshfhd5","uz-12-18":"imghdb6mmma756qhf5e95cgblhjeidfa75m9lol8zlc75ktkfnpnhdrycb97","uz-12-19":"6oegb9873hda665pigmiddogbgm7okdznda55botmkge8mba9fphceqffbb8","uz-12-20":"46mugkrgqqka776mhoc5injhhehfdc58433ljbistzspi6pphfpefbaa7663","uz-12-23":"m8dldjiime6qwzljb75mme7b5hp5867grf6cod5gklych6mypmk8tpnddh73","uz-12-25":"9pjkiie66lhs8oe7zrmncumda77aiej8ug64pvj6jnjnjmpjrwjnvvlrqe63","uz-12-36":"fwutlnikfhc7zx9pmdahqernje97tdnnm8nmnfcaopnagnmhadlxqkmkhfb6","uz-12-42":"bzmwplklidg8ir76lkhfbd6rfa957558sttc5zlmfca766mv8avirmhdni86","uz-12-43":"jsihd576tqjqolfbwuqttj47qvkkfhsskqkb688655rsn7zlsmmkfuuomyg7","uz-12-47":"9jpf8a678gqjeeh67kekzmfa988soojifotpopmhb87nnvq6ojmlbi7ia985","uz-12-58":"58qsgizuolc89nqjddi55jp8ljfddce766sjh6c766667omre6fg7c998773","uz-12-72":"34jjllki9543bszjjmhtchlif443dpofjflllf5pbkkcgedb3mphkeb76442","uz-12-84":"4vskqgcnk67fzjidec98986665ifohb8gtmjceb54mg997556topi9agg653","uz-12-92":"8zmiabcbbipnlgkhcfcdeba8888cfihfe9dfc887766trkrhhh8blhgc9774","uz-12-96":"2qi2aonlc5yjzk7xtjmuf2nxg96222mlhg42utpnkgi2yvutpirtopg62c52","uz-12-100":"fbfb8lgafklkimldh4maxcilsjgrtbfikonipmktlvrpvgeehvzoobimlyi8"};
 function wave(src){const v=[...(PEAKS[src.replace(/^.*\/|\.mp3$/g,'')]||'i'.repeat(60))],d=v.map((c,i)=>{const h=1+10.5*Math.pow(parseInt(c,36)/35,1.7);return`M${i*4+2} ${(12-h).toFixed(1)}V${(12+h).toFixed(1)}`;}).join('');
  $('wv').style.setProperty('--w',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'><path d='${d}' stroke='#000' stroke-width='1.5' stroke-linecap='round'/></svg>`)}")`);$('wv').style.setProperty('--p','0%');}
-function syncIcon(){const b=$('play');b.classList.toggle('on',playing);b.setAttribute('aria-label',playing?'Tilovatni to‘xtatish':'Tilovatni tinglash');$('st').classList.toggle('hear',playing);}
-$('play').onclick=()=>{const e=EV[curMoon];if(!e.au)return;if(playing)return aud.pause();if(!curAudio){curAudio=true;aud.src=e.au;}if(aud.ended)aud.currentTime=0;$('next').classList.remove('hot');aud.play().catch(()=>{playing=false;syncIcon();});};
+function syncIcon(){const b=$('play');b.classList.toggle('on',playing);b.setAttribute('aria-label',playing?'Audioni to‘xtatish':'Audioni tinglash');$('st').classList.toggle('hear',playing);}
+$('play').onclick=()=>{const e=EV[curMoon];if(playing)return aud.pause();if(!curAudio){curAudio=true;aud.src=e.au;}if(aud.ended)aud.currentTime=0;$('next').classList.remove('hot');aud.play().catch(()=>{playing=false;syncIcon();});};
 function audioTick(){if(curAudio&&aud.duration)$('wv').style.setProperty('--p',(aud.currentTime/aud.duration*100).toFixed(2)+'%');}
-function stopAudio(){clearTimeout(endWait);aud.pause();curAudio=false;playing=false;syncIcon();$('next').classList.remove('hot');closeText();}
-/* ayah text: only where there is no recitation yet */
-let arW=[];
-const textOn=()=>layers.au.classList.contains('on');
-function closeText(){layers.au.classList.remove('on');$('st').classList.remove('aud');$('read').textContent='Oyatni o‘qish';$('read').setAttribute('aria-expanded',false);}
-function openText(){const e=EV[curMoon],ar=$('arT'),tr=$('trT');
- ar.innerHTML=e.ar?e.ar.split(' ').map(w=>`<span>${w}</span>`).join(' ')+(e.n?`<b class="ayn">${e.n}</b>`:''):'';arW=e.ar?[...ar.querySelectorAll('span')]:[];
- tr.textContent=e.uz||'';tr.hidden=!e.uz;ar.scrollTop=tr.scrollTop=0;requestAnimationFrame(fitAr);
- show('st','au');$('st').classList.add('up','up2','aud');$('read').textContent='Matnni yashirish';$('read').setAttribute('aria-expanded',true);}
-$('read').onclick=()=>textOn()?closeText():openText();
-function fitAr(){const ar=$('arT');ar.querySelectorAll('br').forEach(b=>b.remove());if(getComputedStyle(ar).whiteSpace!=='nowrap'||!arW.length||ar.scrollWidth<=ar.clientWidth+1)return;
- const k=Math.ceil(ar.scrollWidth/ar.clientWidth*1.08),tot=arW.reduce((a,w)=>a+w.textContent.length,0);let acc=0,line=1;
- for(const w of arW){acc+=w.textContent.length;if(line<k&&acc>=tot*line/k){w.after(document.createElement('br'));line++;}}}
-addEventListener('resize',()=>{if(layers.au.classList.contains('on'))fitAr();});
+function stopAudio(){clearTimeout(endWait);aud.pause();curAudio=false;playing=false;syncIcon();$('next').classList.remove('hot');}
 /* light round the pointer: what is near it (text, strokes, the wave) brightens; the particles stay as they are */
 let gtx=-999,gty=0,gx=-999,gy=0,gF=0;
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(gtx<-900){gx=e.clientX;gy=e.clientY;}gtx=e.clientX;gty=e.clientY;},{passive:true});
@@ -1492,12 +1454,8 @@ function frame(now){watch(now-last);const dt=Math.min(.05,(now-last)/1000);last=
  {const rp=0;U.uRepel.value+=(rp-U.uRepel.value)*Math.min(1,dt*4);}
  {const an=(state==='story'&&EV[curMoon].id!=='quduq')?1:0;U.uAnim.value+=(an-U.uAnim.value)*Math.min(1,dt*1.5);if(an&&!drag)grp.rotation.y+=Math.sin(clock*.15)*.015*U.uAnim.value;}
  audioTick();glowTick(dt);
- // on an upright screen the scene moves up and back to leave room for the ayah
- {const to=tall&&state==='story'&&textOn()?1:0;if(Math.abs(to-lift)>.001||lift&&!to){lift=Math.abs(to-lift)<.002?to:lift+(to-lift)*Math.min(1,dt*1.8);lens3();}}
  xTick(dt);if(!(xs&&xs.on>=1))R.render(scene,cam);requestAnimationFrame(frame);}
-let lift=0;
-function lens3(){cam.zoom=1-.24*lift;if(lift)cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.2*lift,innerWidth,innerHeight);else cam.clearViewOffset();cam.updateProjectionMatrix();}
-function size(){R.setSize(innerWidth,innerHeight,false);tall=innerWidth/innerHeight<.8;low=!tall&&innerHeight<500;cam.aspect=innerWidth/innerHeight;lens3();U.uAspect.value=cam.aspect;U.uScale.value=innerHeight*(low?.21:.14);}
+function size(){R.setSize(innerWidth,innerHeight,false);tall=innerWidth/innerHeight<.8;low=!tall&&innerHeight<500;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();U.uAspect.value=cam.aspect;U.uScale.value=innerHeight*(low?.21:.14);}
 addEventListener('resize',()=>{const was=tall+'|'+low;size();lens();if(was!==tall+'|'+low&&['story','ending','planet'].includes(state)){G[state]();ptype=0;aTy.needsUpdate=true;}if(state==='planet')planetCam();if(state==='ending'){endPlace();U.uFar.value=eD*2.3;}if(state==='story')placeScene();});size();
 function restore(){const o=readPlace();if(!o)return;restoring=true;
  introDone=true;document.body.classList.add('lock');$('sp').style.height='0';scrollTo(0,0);$('skip').hidden=true;
