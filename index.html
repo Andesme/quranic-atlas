@@ -1041,8 +1041,9 @@ function bakeTick(dt){const w=state==='story'?detWant:null;
  if(bk&&state==='story'){const {b,s,n}=bk,e=Math.min(s+n,N);for(let j=s;j<e;j++)tA[j]=BA[j]*visOf[b.m[j-s]];}}
 /* scenes made in X-ray Particle Studio: they keep their own player (xray/xray.js, three.js r180) and are drawn on a canvas of their own
    over the site's own; their black ground hides it, so the site is not drawn meanwhile.
-   scenes/<id>-x.json holds the studio's settings; the points are laid out here from its picture (-x.jpg) and depth (-x.png), as many as the studio shows. XSC = view on wide and upright screens: cam and look in the scene's own units. If one cannot be shown, the baked scene is used. */
-const XSC={baho:{look:[0,0,0],cam:[.105,-.14,4.841],tall:{look:[.02,.02,0],cam:[.1,-.12,7.2]}}},xD={};let xLib=null,xBad=false,xs=null;
+   scenes/<id>-x.json holds the studio's settings; the points are laid out here from its picture (-x.jpg) and depth (-x.png, blue = how thickly the points lie), as many as the studio shows. XSC = view on wide and upright screens: cam and look in the scene's own units. If one cannot be shown, the baked scene is used. */
+const XSC={karvon:{look:[0,0,0],cam:[.008,.008,6.56],tall:{look:[-.15,.05,0],cam:[-.12,.06,11.4]}},
+ baho:{look:[0,0,0],cam:[.105,-.14,4.841],tall:{look:[.02,.02,0],cam:[.1,-.12,7.2]}}},xD={};let xLib=null,xBad=false,xs=null;
 const xOk=id=>!!XSC[id]&&!xBad&&xD[id]!==null;
 function xFail(id){xD[id]=null;if(state==='story'&&EV[curMoon].id===id){G.story();ptype=0;aTy.needsUpdate=true;placeScene();}}
 function xLoad(id){if(id in xD)return;xD[id]=undefined;
@@ -1052,13 +1053,13 @@ function xLoad(id){if(id in xD)return;xD[id]=undefined;
  Promise.all([get('json'),get('jpg'),get('png'),xLib]).then(([o,c,z])=>xPoints(o,c,z)).then(d=>{xD[id]=d;}).catch(()=>{xLib=null;xFail(id);}).finally(()=>clearTimeout(to));}
 async function xPix(b){const m=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=document.createElement('canvas');c.width=m.width;c.height=m.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(m,0,0);m.close();return g.getImageData(0,0,c.width,c.height);}
 // every point is a random spot of the picture, pushed back along the line of sight to its depth
-async function xPoints(o,c,z){const n=PHONE?XN[1]:o.count,W=z.width,H=z.height,D=new Float32Array(W*H),pos=new Float32Array(n*3),nrm=new Int8Array(n*3),col=new Uint8Array(n*3),[hx,hy]=o.half,E=o.eye,px=2*hx/W;
+async function xPoints(o,c,z){const n=PHONE?XN[1]:o.count,W=z.width,H=z.height,D=new Float32Array(W*H),pos=new Float32Array(n*3),nrm=new Int8Array(n*3),col=new Uint8Array(n*3),[hx,hy]=o.half,[ex,ey,E]=o.eye,px=2*hx/W;
  for(let i=0;i<W*H;i++)D[i]=o.lo+(z.data[i*4]*16+(z.data[i*4+1]>>4))/4095*(o.hi-o.lo);
  for(let i=0;i<n;i++){if(i%150000===149999)await new Promise(y=>setTimeout(y));
-  const a=Math.random(),b=Math.random(),fx=a*W,fy=b*H,x=Math.min(W-2,Math.max(1,fx|0)),y=Math.min(H-2,Math.max(1,fy|0)),k=y*W+x,d=D[k];
+  let a,b,fx,fy,x,y,k,m=0;do{a=Math.random();b=Math.random();fx=a*W;fy=b*H;x=Math.min(W-2,Math.max(1,fx|0));y=Math.min(H-2,Math.max(1,fy|0));k=y*W+x;}while(Math.random()*248>=z.data[k*4+2]&&++m<200);const d=D[k];
   let sx=(D[k+1]-D[k-1])/2,sy=(D[k+W]-D[k-W])/2;if(Math.abs(sx)>.02)sx=0;if(Math.abs(sy)>.02)sy=0;
   const q=d+sx*(fx-x-.5)+sy*(fy-y-.5),f=(E-q)/E,j=i*3,p=px*f,l=126/Math.hypot(sx,sy,p),t=((b*c.height|0)*c.width+(a*c.width|0))*4;
-  pos[j]=(2*a-1)*hx*f;pos[j+1]=(1-2*b)*hy*f;pos[j+2]=q;nrm[j]=-sx*l;nrm[j+1]=sy*l;nrm[j+2]=p*l;col[j]=c.data[t];col[j+1]=c.data[t+1];col[j+2]=c.data[t+2];}
+  pos[j]=ex+((2*a-1)*hx-ex)*f;pos[j+1]=ey+((1-2*b)*hy-ey)*f;pos[j+2]=q;nrm[j]=-sx*l;nrm[j+1]=sy*l;nrm[j+2]=p*l;col[j]=c.data[t];col[j+1]=c.data[t+1];col[j+2]=c.data[t+2];}
  return{meta:o,data:{count:n,pos,nrm,col}};}
 // how many points are drawn: steps down when the pictures come too slowly, without touching the quality of the other scenes
 const XN=[3394000,1300000,700000,320000];let xLv=PHONE?1:0;
